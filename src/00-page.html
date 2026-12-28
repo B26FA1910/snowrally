@@ -111,7 +111,7 @@ input[type=range]{height:36px;width:100%;margin:0;accent-color:var(--or)}
 .sheet{background:#0a111bf2;overflow-y:auto;touch-action:pan-y;padding-bottom:28px}
 .sheet header{position:sticky;top:0;background:#0a111b;padding-block:12px;align-items:center;z-index:2}.sheet header h2{flex:1}
 .body{width:min(620px,100%);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-weight:600}.opt .seg{flex:0 1 230px}.note+.opt{margin-top:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-weight:600}.opt .seg{flex:0 1 230px}.note+.opt,.cta+.opt{margin-top:10px}
 .note{color:var(--sub);font-size:15px;margin-top:8px}
 .cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:430px}.cols button{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 3px #0a111b,0 0 0 2px #ffffff55}.cols button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #0a111b,0 0 0 3px #fff}
 .tx{width:100%;height:50px;border-radius:12px;border:2px solid #ffffff33;background:#0f1a27;padding:0 14px;font-size:17px;font-weight:600}
@@ -160,7 +160,9 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
    <p class="note" data-t="code"></p><div id="rCode"></div>
    <h3 data-t="players"></h3><div id="rList"></div>
    <h3 id="rCfg"></h3><p class="note" id="rNote"></p>
+   <div class="cta"><button id="rInv" class="go alt" data-t="invite" hidden></button></div>
    <div class="opt" id="rBots"><span data-t="bots"></span><div class="seg" id="oBots"></div></div>
+   <div class="opt" id="rOpen"><span data-t="open"></span><div class="seg" id="oOpen"></div></div>
    <div class="cta"><button id="rGo" class="go" data-t="start"></button><button id="rCh" class="go alt" data-t="change"></button></div>
    <claude-share hidden><button class="go alt" data-t="invite"></button></claude-share>
    <div class="cta"><button id="rCar" class="go alt" data-t="car"></button><button id="rLv" class="go alt" data-t="leave"></button></div>

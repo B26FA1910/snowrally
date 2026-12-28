@@ -119,7 +119,7 @@ input[type=range]{height:36px;width:100%;margin:0;accent-color:var(--or)}
 .sheet{background:#0a111bf2;overflow-y:auto;touch-action:pan-y;padding-bottom:28px}
 .sheet header{position:sticky;top:0;background:#0a111b;padding-block:12px;align-items:center;z-index:2}.sheet header h2{flex:1}
 .body{width:min(620px,100%);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-weight:600}.opt .seg{flex:0 1 230px}.note+.opt{margin-top:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-weight:600}.opt .seg{flex:0 1 230px}.note+.opt,.cta+.opt{margin-top:10px}
 .note{color:var(--sub);font-size:15px;margin-top:8px}
 .cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:430px}.cols button{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 3px #0a111b,0 0 0 2px #ffffff55}.cols button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #0a111b,0 0 0 3px #fff}
 .tx{width:100%;height:50px;border-radius:12px;border:2px solid #ffffff33;background:#0f1a27;padding:0 14px;font-size:17px;font-weight:600}
@@ -168,7 +168,9 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
    <p class="note" data-t="code"></p><div id="rCode"></div>
    <h3 data-t="players"></h3><div id="rList"></div>
    <h3 id="rCfg"></h3><p class="note" id="rNote"></p>
+   <div class="cta"><button id="rInv" class="go alt" data-t="invite" hidden></button></div>
    <div class="opt" id="rBots"><span data-t="bots"></span><div class="seg" id="oBots"></div></div>
+   <div class="opt" id="rOpen"><span data-t="open"></span><div class="seg" id="oOpen"></div></div>
    <div class="cta"><button id="rGo" class="go" data-t="start"></button><button id="rCh" class="go alt" data-t="change"></button></div>
    <claude-share hidden><button class="go alt" data-t="invite"></button></claude-share>
    <div class="cta"><button id="rCar" class="go alt" data-t="car"></button><button id="rLv" class="go alt" data-t="leave"></button></div>
@@ -1441,7 +1443,7 @@ const TXT={mn:{load:'Ертөнцийг үүсгэж байна…',play:'Ура
  steerk:'Жолоо',free:'Чөлөөт харах (дараад чирнэ)',faster:'Хурд нэмэх',slower:'Хурд хасах',space:'Space',mouse:'Хулганы баруун товч',
  paused:'Түр зогссон',cont:'Үргэлжлүүлэх',again:'Дахин уралдах',menu:'Цэс',next:'Дараагийн зам',place:'-р байр',total:'Нийт хугацаа',blap:'Шилдэг тойрог',tsp:'Дээд хурд',record:'Шинэ дээд амжилт!',w1:'Ялалт! Гайхалтай жолоодлоо.',w3:'Тавцанд гарлаа.',w9:'Дахиад оролдоод үзээрэй.',
  netT:'Онлайн уралдаан',nick:'Таны нэр',mk:'Өрөө нээх',jn:'Нэгдэх',code:'Өрөөний код',rooms:'Нээлттэй өрөөнүүд',norooms:'Одоогоор нээлттэй өрөө алга. Өрөө нээгээд найздаа кодоо хэлээрэй.',invite:'Найзаа урих',players:'Уралдагчид',host:'эзэн',you:'та',start:'Эхлүүлэх',change:'Зам солих',done:'Болсон',bots:'Сул байранд компьютер жолооч',leave:'Өрөөнөөс гарах',toroom:'Өрөөнд буцах',
- conn:'Холбогдож байна…',nonet:'Онлайн горим зөвхөн claude.ai дээрх энэ хуудсанд, нэвтэрсэн бөгөөд урилга авсан хүмүүст ажиллана. Энд холбогдож чадсангүй.',lobby:'Холбогдлоо. Хуудсан дээр байгаа хүн: ',waith:'Өрөөний эзэн уралдааныг эхлүүлэхийг хүлээж байна.',youh:'Та өрөөний эзэн. Бүгд ирмэгц эхлүүлээрэй.',racing:'Уралдаж байна',waitp:'Бусдыг ачаалахыг хүлээж байна…',left:'гарлаа',full:'Өрөө дүүрсэн байна.',lost:'Холболт тасарлаа.',nerr:'Өрөөнд орж чадсангүй. Дахин оролдоно уу.',running:'уралдаж байна'},
+ conn:'Холбогдож байна…',nonet:'Онлайн горим зөвхөн claude.ai дээрх энэ хуудсанд, нэвтэрсэн бөгөөд урилга авсан хүмүүст ажиллана. Энд холбогдож чадсангүй.',lobby:'Холбогдлоо. Хуудсан дээр байгаа хүн: ',waith:'Өрөөний эзэн уралдааныг эхлүүлэхийг хүлээж байна.',youh:'Та өрөөний эзэн. Бүгд ирмэгц эхлүүлээрэй.',racing:'Уралдаж байна',waitp:'Бусдыг ачаалахыг хүлээж байна…',left:'гарлаа',full:'Өрөө дүүрсэн байна.',nosrv:'Серверт холбогдож чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.',come:'Snow Rally тоглоомд хамт уралдъя! Өрөөний код: ',copied:'Холбоос хуулагдлаа',open:'Өрөөг жагсаалтад харуулах',lost:'Холболт тасарлаа.',nerr:'Өрөөнд орж чадсангүй. Дахин оролдоно уу.',running:'уралдаж байна'},
 en:{load:'Growing the world…',play:'Race',online:'Online',set:'Settings',back:'Back',less:'Fewer',more:'More',prev:'Previous track',nextt:'Next track',tracks:'Choose a track',laps:'laps',lap:'Lap',km:'km',best:'Best',
  wnum:'Number',wnew:'New world',peaks:'Peak height',rough:'Roughness',steer:'Steering',buttons:'Buttons',wheel:'Wheel',slide:'Slider',tilt:'Tilt',
  nbuttons:'Press the left and right arrows.',nwheel:'Turn the steering wheel with your thumb. A small turn is a small steer.',nslide:'Slide your thumb sideways. The further it goes, the sharper you turn.',ntilt:'Lean the phone left and right.',
@@ -1451,7 +1453,7 @@ en:{load:'Growing the world…',play:'Race',online:'Online',set:'Settings',back:
  steerk:'Steer',free:'Free look (hold and drag)',faster:'Speed up',slower:'Slow down',space:'Space',mouse:'Right mouse button',
  paused:'Paused',cont:'Continue',again:'Race again',menu:'Menu',next:'Next track',place:'',total:'Race time',blap:'Best lap',tsp:'Top speed',record:'New best time!',w1:'You won. Superb driving.',w3:'On the podium.',w9:'Have another go.',
  netT:'Online race',nick:'Your name',mk:'Open a room',jn:'Join',code:'Room code',rooms:'Open rooms',norooms:'No open rooms right now. Open one and tell a friend the code.',invite:'Invite a friend',players:'Drivers',host:'host',you:'you',start:'Start',change:'Change track',done:'Done',bots:'Computer drivers in empty places',leave:'Leave room',toroom:'Back to the room',
- conn:'Connecting…',nonet:'Online play works on this page at claude.ai for people who are signed in and invited. It could not connect here.',lobby:'Connected. People on this page: ',waith:'Waiting for the host to start the race.',youh:'You are the host. Start when everyone is here.',racing:'Racing',waitp:'Waiting for the others to load…',left:'left',full:'That room is full.',lost:'Connection lost.',nerr:'Could not enter the room. Please try again.',running:'racing'}};
+ conn:'Connecting…',nonet:'Online play works on this page at claude.ai for people who are signed in and invited. It could not connect here.',lobby:'Connected. People on this page: ',waith:'Waiting for the host to start the race.',youh:'You are the host. Start when everyone is here.',racing:'Racing',waitp:'Waiting for the others to load…',left:'left',full:'That room is full.',nosrv:'Could not reach the server. Check your internet and try again.',come:'Race me in Snow Rally! Room code: ',copied:'Link copied',open:'Show this room in the list',lost:'Connection lost.',nerr:'Could not enter the room. Please try again.',running:'racing'}};
 const tx=k=>(TXT[SET.lang]||TXT.mn)[k]??TXT.en[k]??k,nm=o=>o[SET.lang]||o.mn;
 const unit=()=>SET.unit==='mph'?[2.23694,'mph']:[3.6,tx('kmh')],placeTx=n=>SET.lang==='mn'?n+'-р байр':'P'+n;
 const LATIN=['Bat','Saraa','Temuulen','Nomin','Ganbaa','Oyu','Erdene','Bold'];
@@ -1471,7 +1473,7 @@ function drawPick(){const t=track(SET.track),n=lapsOf(t),r=route(t),w=t.id==='wo
  $('tName').textContent=nm(t);const bk=SET.best[`${t.id}${w?SET.world.seed:''}|${SET.cls}|${n}`];$('tDesc').textContent=`${(r.L/1000).toFixed(1)} ${tx('km')}.${SET.td==='auto'&&SET.wx==='auto'?` ${SET.lang==='mn'?t.tmn:t.ten}.`:''}${bk?` ${tx('best')} ${time(bk)}`:''}`;
  $('lN').textContent=`${n} ${SET.lang==='en'&&n===1?'lap':tx('laps')}`;$('wBox').hidden=!w;$('wS').textContent=SET.world.seed;$('pk').value=SET.world.peaks;$('ro').value=SET.world.rough;
  seg('classes',Object.keys(CLASS),k=>nm(CLASS[k]),SET.cls,k=>{SET.cls=k;store();CLS=CLASS[k];drawPick();roomCfg()});$('cDesc').textContent=SET.lang==='mn'?CLASS[SET.cls].dmn:CLASS[SET.cls].den;
- $('play').textContent=inRoom()?tx('done'):tx('play');$('bOn').hidden=true}
+ $('play').textContent=inRoom()?tx('done'):tx('play');$('bOn').hidden=inRoom()}
 /* segmented choice, optionally with a picture */
 function seg(id,keys,label,cur,on,icon){const e=$(id);if(e.childElementCount!==keys.length||e.dataset.lg!==SET.lang){e.dataset.lg=SET.lang;e.innerHTML='';for(const k of keys){const b=document.createElement('button');b.type='button';b.dataset.k=k;if(icon)b.innerHTML=ic(icon(k),'0 0 48 32');b.append(label(k));e.append(b)}}for(const b of e.children){b.setAttribute('aria-pressed',b.dataset.k===String(cur));b.onclick=()=>on(b.dataset.k)}}
 const pickTrack=(id,scroll)=>{if(SET.track!==id){SET.track=id;store()}drawPick();roomCfg();wantWorld();if(scroll)$('tracks').querySelector(`[data-id=${id}]`)?.scrollIntoView({behavior:calm?'auto':'smooth',inline:'center',block:'nearest'})};
@@ -1598,10 +1600,35 @@ function hud(dt){if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent=''}hudT-=dt
 /* standings, shared by solo and online */
 function standings(){const e=$('fl');e.innerHTML='';const est1=c=>c.fin||(c.kind==='bot'?clock+Math.max(0,L*LAPS-c.s)/Math.max(18,L*LAPS/Math.max(1,clock)*.96):0),o=order().map(c=>[c,est1(c)]).sort((a,b)=>(a[1]||1e9)-(b[1]||1e9)||b[0].s-a[0].s),lead=o[0][0];o.forEach(([c,est],i)=>{const d=document.createElement('div');d.className='li'+(c===me?' me':'');
   const b=document.createElement('b'),u=document.createElement('u'),s=document.createElement('span'),t=document.createElement('em');b.textContent=i+1;u.style.background=c.k;s.textContent=c.name+(c===me&&netRace?` (${tx('you')})`:'');t.textContent=est?(i&&lead.fin&&est>lead.fin?'+'+(est-lead.fin).toFixed(1):time(est)):tx('racing');d.append(b,u,s,t);e.append(d)})}
+/* ================= Online link for the website ================= */
+/* On claude.ai the page is given rooms by its host. Anywhere else the same rooms are kept by the game's own site (worker/index.js): one WebSocket for the lobby and one for the room you are in.
+   A lost connection is picked up again under the same seat, so a tunnel or a phone call does not end the race. */
+const HOME='https://snowrally.lutnyamotgonsuren.workers.dev',own=()=>!window.claude?.use&&!/claude|anthropic/.test(location.hostname),SITE=location.protocol.startsWith('http')?location.origin:HOME;
+const PAGE=(()=>{const b=crypto.getRandomValues(new Uint8Array(18));return btoa(String.fromCharCode(...b)).replace(/[+/]/g,'-')})();
+function link(name){
+ const P=new Map(),subs=new Set();let ws=null,me='',mine={},delta=null,alive=true,up=false,tries=0,heard=0,sentT=0,sendQ=0,flushQ=0,retry=0,ev={j:new Map,u:new Map,l:new Map},ok,no;const ready=new Promise((a,b)=>{ok=a;no=b});ready.catch(()=>{});
+ const mk=(peer,presence)=>({peer,kind:'viewer',sameTab:peer===me,presence}),list=()=>[...P.values()];
+ const flush=()=>{flushQ=0;if(!alive)return;const c={peers:list(),joined:[...ev.j.values()],updated:[...ev.u.values()],left:[...ev.l.values()]};ev={j:new Map,u:new Map,l:new Map};for(const s of subs){const d=s.first?{peers:c.peers,joined:c.peers,updated:[],left:[]}:c;s.first=false;s.fn(d)}},soon=()=>{if(!flushQ)flushQ=setTimeout(flush,4)};
+ const patch=(o,p)=>{const n={...o};for(const k in p)if(p[k]===null)delete n[k];else n[k]=p[k];return n};
+ const put=(id,p)=>{const old=P.get(id),n=mk(id,p);P.set(id,n);if(old&&!ev.j.has(id))ev.u.set(id,n);else ev.j.set(id,n);ev.l.delete(id);soon()},drop=id=>{const o=P.get(id);if(o){P.delete(id);ev.l.set(id,o);ev.u.delete(id);ev.j.delete(id);soon()}};
+ const send=()=>{sendQ=0;if(up&&delta){sentT=performance.now();ws.send(JSON.stringify({p:delta}));delta=null}},later=()=>{if(!sendQ)sendQ=setTimeout(send,Math.max(0,45-(performance.now()-sentT)))};
+ const end=code=>{if(!alive)return;alive=up=false;clearInterval(beat);clearTimeout(retry);clearTimeout(sendQ);no({code});for(const s of subs)s.err?.({code});subs.clear()};
+ const open=()=>{heard=performance.now();const w=ws=new WebSocket(`${SITE.replace(/^http/,'ws')}/ws/${name}?k=${PAGE}`);
+  w.onmessage=e=>{if(w!==ws||!alive)return;heard=performance.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+   if(m.t==='hi'){up=true;tries=0;me=String(m.me);const now=new Set([me]);put(me,mine);for(const[id,p]of m.peers||[]){now.add(id);put(id,p||{})}for(const id of[...P.keys()])if(!now.has(id))drop(id);delta={...mine};send();ok()}
+   else if(m.t==='j')put(m.i,{});else if(m.t==='u'&&m.p&&typeof m.p==='object')put(m.i,patch(P.get(m.i)?.presence||{},m.p));else if(m.t==='l')drop(m.i)};
+  w.onclose=e=>{if(w!==ws||!alive)return;up=false;if(e.code===4001)return end('limit_reached');if(e.code===4003||++tries>9)return end('lost');retry=setTimeout(open,Math.min(4000,250*2**tries))}};
+ const beat=setInterval(()=>{const q=performance.now()-heard;if(up&&q>8000)ws.send('ping');if(q>21000){const w=ws;w.onclose({code:0});try{w.close()}catch(x){}}},4000);
+ open();
+ return{ready,me:()=>me,async presence(p){if(!alive)throw{code:'lost'};mine=patch(mine,p);delta={...delta,...p};if(me)put(me,mine);later()},onPeers(fn,err){const s={fn,err,first:true};subs.add(s);soon();return()=>subs.delete(s)},
+  async leave(){if(!alive)return;alive=up=false;clearInterval(beat);clearTimeout(retry);clearTimeout(sendQ);subs.clear();try{ws.close(1000)}catch(x){}}}}
+const inTime=(l,ms)=>Promise.race([l.ready,new Promise((_,b)=>setTimeout(()=>b({code:'lost'}),ms))]).then(()=>l,e=>{l.leave();throw e});
+async function ownRooms(){const l=await inTime(link('lobby'),12000);return{...l,join:name=>inTime(link(name),12000)}}
+const getRooms=async()=>own()?ownRooms():window.claude?.use?.('room');
 /* ================= Online rooms ================= */
 /* Everyone with this page open can meet here. Each player publishes only their own presence (name, car, position); nothing else is needed, so invited guests can race too. */
 /* One person hosts: their page picks the track, starts the race and drives the computer cars. What others send is checked before use. */
-const net={room:null,rm:null,st:'idle',code:'',lobby:[],peers:[],host:false,cfg:null,ph:'lobby',rn:0,seen:0,loaded:0,started:0,grid:[],bots:1,noHost:0,tS:0,tL:0,bb:[],boff:null,busy:false,note:'',t0:0,goRn:0,bT:0,bh:'',solo:false};
+const net={room:null,rm:null,st:'idle',code:'',lobby:[],peers:[],host:false,cfg:null,ph:'lobby',rn:0,seen:0,loaded:0,started:0,grid:[],bots:1,noHost:0,tS:0,tL:0,bb:[],boff:null,busy:false,open:1,note:'',t0:0,goRn:0,bT:0,bh:'',solo:false};
 const inRoom=()=>!!net.rm,isNum=v=>typeof v==='number'&&Number.isFinite(v);
 const clean=s=>String(s??'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff<>&]/g,'').trim().slice(0,14);
 if(!clean(SET.name)){SET.name=(SET.lang==='mn'?'Жолооч ':'Driver ')+(10+Math.floor(Math.random()*89));store()}
@@ -1609,13 +1636,13 @@ const cfgOf=()=>({tr:SET.track,sd:SET.world.seed,pk:SET.world.peaks,ro:SET.world
 const readCfg=c=>({tr:track(String(c?.tr)).id,sd:clamp(Math.round(isNum(c?.sd)?c.sd:56),1,9999),pk:clamp(isNum(c?.pk)?c.pk:1,.4,1.7),ro:clamp(isNum(c?.ro)?c.ro:.5,.25,.72),cl:Object.hasOwn(CLASS,c?.cl)?c.cl:'medium',lp:clamp(Math.round(isNum(c?.lp)?c.lp:2),1,9),td:TODS.includes(c?.td)?c.td:'auto',wx:WXS.includes(c?.wx)?c.wx:'auto',bt:c?.bt?1:0});
 const mine=()=>net.peers.find(p=>p.sameTab),hostP=()=>net.peers.filter(p=>p.presence.hs===1).sort((a,b)=>a.peer<b.peer?-1:1)[0];
 const tell=p=>net.rm?.presence(p).catch(()=>{});
-const lobbyTell=()=>net.room?.presence({g:'sr',nm:SET.name,rm:net.rm&&net.host?net.code:null,tr:SET.track,cl:SET.cls,n:net.peers.length,st:net.ph==='lobby'?0:1}).catch(()=>{});
+const lobbyTell=()=>net.room?.presence({g:'sr',nm:SET.name,rm:net.rm&&net.host&&net.open?net.code:null,tr:SET.track,cl:SET.cls,n:net.peers.length,st:net.ph==='lobby'?0:1}).catch(()=>{});
 const roomMe=()=>{tell({nm:SET.name,ci:SET.col,no:SET.num,md:SET.md});lobbyTell()},roomCfg=()=>{if(net.rm&&net.host){net.cfg=cfgOf();tell({cfg:net.cfg});lobbyTell()}};
+const nonet=()=>tx(own()?'nosrv':'nonet');
 async function netOpen(){show('net');drawNet();if(net.st==='ok'||net.st==='wait')return;net.st='wait';drawNet();
- if(!window.claude?.use){net.st='none';drawNet();return}
- const slow=setTimeout(()=>{if(net.st==='wait'){net.note=tx('nonet');drawNet()}},15000);let r=null;try{r=await window.claude.use('room')}catch(e){}clearTimeout(slow);net.note='';
+ const slow=setTimeout(()=>{if(net.st==='wait'){net.note=nonet();drawNet()}},15000);let r=null;try{r=await getRooms()}catch(e){}clearTimeout(slow);net.note='';
  if(!r){net.st='none';drawNet();return}net.room=r;net.st='ok';
- r.onPeers(c=>{net.lobby=c.peers;if(!$('net').hidden&&!net.rm)drawNet()},()=>{net.st='none';leaveRoom(tx('lost'))});lobbyTell();drawNet()}
+ r.onPeers(c=>{net.lobby=c.peers;if(!$('net').hidden&&!net.rm)drawNet()},()=>{net.st='none';net.room=null;if(net.rm)net.note=tx('lost');drawNet()});lobbyTell();drawNet()}
 async function enter(code,own){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!net.room||net.busy||code.length!==4)return;net.busy=true;net.note='';drawNet();audio();
  try{const r=await net.room.join('sr-'+code.toLowerCase());Object.assign(net,{rm:r,code,host:own,peers:[],cfg:own?cfgOf():null,ph:'lobby',rn:0,seen:0,loaded:0,started:0,goRn:0,noHost:performance.now()});
   r.onPeers(onRoom,()=>{if(net.rm===r)leaveRoom(tx('lost'))});tell({nm:SET.name,ci:SET.col,no:SET.num,md:SET.md,hs:own?1:0,ld:0,ph:'lobby',rn:0,cfg:net.cfg,grid:null,s:null,b:null,f:null,q:0});lobbyTell()}
@@ -1638,7 +1665,8 @@ async function loadRace(cfg,rn,grid){net.grid=grid;netRace=true;audio();say('',0
  if(cfg.bt){const n=Math.max(0,Math.min(8,CLS.n+1)-list.length),free=PAINT.map((_,i)=>i).filter(i=>!used.has(i)),h=list.length,no=botNums(list.map(c=>c.num));for(let i=0;i<n;i++)list.push(botDef(i,n,free[i%Math.max(1,free.length)]??i,h+i,no[i],botCars()[i]))}
  Object.assign(net,{bb:[],boff:null,solo:false,bh:'',bT:performance.now()+9000});setCars(list);moldAll();toGrid();settle();mode='hold';paused=false;hudCars();mapBase();show('hud');place(0);camera(1,true);say(tx('waitp'),60);$('msg').style.fontSize='22px';net.loaded=rn;tell({ld:rn,s:null,f:null,q:0});sync()}
 /* what another player told us about their own car */
-function hear(p){const c=cars.find(q=>q.peer===p.peer),d=p.presence,now=performance.now();if(p.presence.hs===1&&!net.host&&Array.isArray(d.b)&&d.b[0]===net.loaded&&isNum(d.b[1])&&Array.isArray(d.b[2])){const t=d.b[1];if(net.bh!==p.peer){net.bh=p.peer;net.bb=[];net.boff=null}if(!net.bb.length||t>net.bb.at(-1).t)net.bT=now;if(!net.bb.length||t>net.bb.at(-1).t){net.boff=net.boff===null?now-t:Math.min(now-t,net.boff+(now-t-net.boff)*.02);net.bb.push({t,l:d.b[2]});if(net.bb.length>24)net.bb.shift()}}
+function hear(p){const c=cars.find(q=>q.peer===p.peer),d=p.presence,now=performance.now();if(p.presence.hs===1&&!net.host&&Array.isArray(d.b)&&d.b[0]===net.loaded&&isNum(d.b[1])&&Array.isArray(d.b[2])){const t=d.b[1];if(net.bh!==p.peer){net.bh=p.peer;net.bb=[];net.boff=null}if(!net.bb.length||t>net.bb.at(-1).t){net.bT=now;if(net.solo){net.solo=false;for(const c of cars)if(c.kind==='bot'){c.free=false;if(c.fin&&c.s<L*LAPS)c.fin=0}}} /* the host can be heard again: take the rivals from there */
+ if(!net.bb.length||t>net.bb.at(-1).t){net.boff=net.boff===null?now-t:Math.min(now-t,net.boff+(now-t-net.boff)*.02);net.bb.push({t,l:d.b[2]});if(net.bb.length>24)net.bb.shift()}}
  if(!c||c.kind!=='net')return;if(d.q===net.loaded){if(!c.gone&&!c.fin){c.gone=true;if(mode==='race')say(c.name+' '+tx('left'),1.4)}return}
  if(Array.isArray(d.f)&&d.f[0]===net.loaded&&isNum(d.f[1])&&d.f[1]>5&&!c.fin)c.fin=d.f[1];
  const s=d.s;if(!Array.isArray(s)||s.length<12||s[0]!==net.loaded||!s.every(isNum))return;if(c.buf.length&&s[1]<=c.buf.at(-1).t)return;
@@ -1654,22 +1682,25 @@ function botMove(c,i,dt){if(!net.bb.length||net.boff===null)return;const t=perfo
  c.s+=(s-c.s)*(Math.abs(s-c.s)>9?1:Math.min(1,dt*22));c.l=clamp(lerp(p[1],q[1],u),-WALL,WALL);c.yo=isNum(p[5])&&isNum(q[5])?p[5]+wrapA(q[5]-p[5])*u:0;c.v=lerp(p[2],q[2],u);c.boost=q[3]&1;c.brk=q[3]&2?1:0;if(q[4]>0&&!c.fin)c.fin=q[4];follow(c,dt,ol)}
 const r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 function netStep(dt){if(!net.rm)return;const now=performance.now();if(!hostP()&&now-net.noHost>2600){const ids=net.peers.map(p=>p.peer).sort(),i=mine();if(i&&ids[0]===i.peer){net.host=true;net.noHost=now;net.cfg=net.cfg||cfgOf();net.ph=net.ph==='load'?'load':'lobby';net.rn=Math.max(net.rn,net.seen);tell({hs:1,cfg:net.cfg,ph:mode==='race'||mode==='count'?'go':'lobby',rn:net.rn});lobbyTell();drawNet()}}
- if(net.host&&net.ph==='load')sync();if(!netRace||!me||!(mode==='race'||mode==='count'||mode==='over'))return;net.tS-=dt;if(net.tS>0)return;net.tS=.066;
+ if(net.host&&net.ph==='load')sync();if(!netRace||!me||!(mode==='race'||mode==='count'||mode==='over'))return;net.tS-=dt;if(net.tS>0)return;net.tS=own()?.08:.066;
  const p={s:[net.loaded,Math.round(now),r2(me.x),r2(me.y),r2(me.z),r3(me.yaw),r2(me.v),r2(me.steer),r3(me.slip),(me.boost?1:0)|(me.brk>.05?2:0)|(me.hb?4:0)|(me.air?8:0),r2(me.s),r2(me.snow)]};
  if(net.host&&cars.some(c=>c.kind==='bot'))p.b=[net.loaded,Math.round(now),cars.filter(c=>c.kind==='bot').map(c=>[r2(c.s),r2(c.l),r2(c.v),(c.boost?1:0)|(c.brk?2:0),r2(c.fin||0),r3(c.free?wrapA(c.yaw-yawAt(c.s)):c.yo)])];tell(p)}
 /* ---- room screens ---- */
 function drawNet(){const ok=net.st==='ok',i=mine(),h=hostP();$('netHome').hidden=inRoom();$('netRoom').hidden=!inRoom();$('nMk').disabled=$('nJn').disabled=!ok||net.busy;if(document.activeElement!==$('nick'))$('nick').value=SET.name;
- const n=net.lobby.filter(p=>p.kind==='viewer').length;$('netS').textContent=net.note||(net.st==='none'?tx('nonet'):net.st==='wait'?tx('conn'):ok&&!inRoom()?tx('lobby')+Math.max(1,n):'');$('netS').hidden=!$('netS').textContent;
+ const n=net.lobby.filter(p=>p.kind==='viewer').length;$('netS').textContent=net.note||(net.st==='none'?nonet():net.st==='wait'?tx('conn'):ok&&!inRoom()?tx('lobby')+Math.max(1,n):'');$('netS').hidden=!$('netS').textContent;
  const row=(col,txt,em,on)=>{const d=document.createElement(on?'button':'div');d.className='li';const u=document.createElement('u'),s=document.createElement('span'),e=document.createElement('em');u.style.background=col;s.textContent=txt;e.textContent=em;d.append(u,s,e);if(on)d.onclick=on;return d};
  if(!inRoom()){const box=$('rooms');box.innerHTML='';const seen=new Set;for(const p of net.lobby){const q=p.presence,code=String(q.rm||'');if(q.g!=='sr'||!/^[A-Z0-9]{4}$/.test(code)||p.sameTab||seen.has(code))continue;seen.add(code);const t=track(String(q.tr)),cl=Object.hasOwn(CLASS,q.cl)?CLASS[q.cl]:CLASS.medium;box.append(row(css(lightOf(t,1).sky[1]),`${clean(q.nm)}, ${nm(t)}, ${nm(cl)}`,q.st?tx('running'):`${code} (${clamp(q.n|0,1,99)})`,()=>enter(code,false)))}
   if(!seen.size){const e=document.createElement('p');e.className='note';e.textContent=tx('norooms');box.append(e)}return}
  $('rCode').textContent=net.code;const li=$('rList');li.innerHTML='';for(const p of net.peers){const q=p.presence;li.append(row(PAINT[clamp(q.ci|0,0,PAINT.length-1)][0],(isNo(q.no)?q.no+'  ':'')+(clean(q.nm)||'…'),[nm(model(q.md)),h&&p.peer===h.peer?tx('host'):'',p.sameTab?tx('you'):''].filter(Boolean).join(', ')))}
  const c=net.host?cfgOf():net.cfg;$('rCfg').textContent=c?`${nm(track(c.tr))}${c.tr==='world'?' '+c.sd:''}, ${nm(CLASS[c.cl])}, ${c.lp} ${tx('laps')}${whenText(c.td,c.wx)?', '+whenText(c.td,c.wx):''}`:'';$('rNote').textContent=net.host?tx('youh'):h&&(h.presence.ph==='go'||h.presence.ph==='load')?tx('racing'):tx('waith');
- $('rGo').hidden=$('rCh').hidden=$('rBots').hidden=!net.host;seg('oBots',['1','0'],k=>tx(k==='1'?'on':'off'),net.bots?1:0,k=>{net.bots=+k;roomCfg();drawNet()})}
+ $('rGo').hidden=$('rCh').hidden=$('rBots').hidden=$('rOpen').hidden=!net.host;$('rInv').hidden=!own();seg('oOpen',['1','0'],k=>tx(k==='1'?'on':'off'),net.open,k=>{net.open=+k;lobbyTell();drawNet()});seg('oBots',['1','0'],k=>tx(k==='1'?'on':'off'),net.bots?1:0,k=>{net.bots=+k;roomCfg();drawNet()})}
 $('nick').oninput=()=>{const v=clean($('nick').value);if(v){SET.name=v;store();roomMe()}};$('nick').onblur=()=>{$('nick').value=SET.name};
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$('nMk').onclick=()=>enter(Array.from({length:4},()=>AB[Math.floor(Math.random()*AB.length)]).join(''),true);
 $('nJn').onclick=()=>enter($('code').value,false);$('code').onkeydown=e=>{if(e.key==='Enter')$('nJn').click()};
 $('bOn').onclick=netOpen;$('netX').onclick=()=>{if(inRoom())leaveRoom();else{show('menu');drawPick()}};$('rLv').onclick=()=>leaveRoom();$('rGo').onclick=hostStart;$('rCh').onclick=()=>{show('menu');drawPick()};
+/* a link that brings a friend straight into this room */
+$('rInv').onclick=async()=>{const url=`${SITE}/?room=${net.code}`,b=$('rInv');try{if(touch&&navigator.share){await navigator.share({title:'Snow Rally',text:tx('come')+net.code,url});return}await navigator.clipboard.writeText(url);b.textContent=tx('copied')}catch(e){if(e?.name==='AbortError')return;b.textContent=url.replace(/^https?:\/\//,'')}setTimeout(()=>{b.textContent=tx('invite')},2600)};
+async function fromLink(){const c=own()&&(new URLSearchParams(location.search).get('room')||'').toUpperCase();if(!c)return;history.replaceState(null,'',location.pathname);if(!/^[A-Z0-9]{4}$/.test(c))return;await netOpen();if(net.st==='ok')enter(c,false)}
 /* name tags float over real people */
 function tag(c){if(!c.m.tag){c.m.tag=new T.Sprite(fx(new T.SpriteMaterial({transparent:true,depthWrite:false,fog:false}),'plain',{key:'tag'}));c.m.tag.scale.set(2.6,.65,1);c.m.tag.position.y=2.75;c.m.tag.renderOrder=8;c.m.add(c.m.tag)}
  const on=c.kind==='net';c.m.tag.visible=on;if(on){c.m.tag.material.map?.dispose();c.m.tag.material.map=cvs(256,64,g=>{g.font='800 34px Inter,Helvetica,Arial';g.textAlign='center';g.textBaseline='middle';g.lineWidth=8;g.strokeStyle='rgba(10,18,28,.75)';g.strokeText(c.name,128,34,240);g.fillStyle='#fff';g.fillText(c.name,128,34,240)});c.m.tag.material.needsUpdate=true}}
@@ -1733,7 +1764,7 @@ let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CL
 function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;netStep(Math.min(raw,.2));if(dbg.hold||document.hidden)return;let d=Math.min(raw,netRace?.3:.1);while(d>1e-4){const h=Math.min(d,1/60);step(h);d-=h}
  engine();if(dbg.nodraw)return;draw();watch(raw)}
 applyLang();padMode();setQuality();$('load').hidden=false;$('tracks').querySelector('[aria-checked=true]')?.scrollIntoView({inline:'center',block:'nearest'});
-await loadWorld(soloCfg());requestAnimationFrame(t=>{last=t;loop(t)});
+await loadWorld(soloCfg());requestAnimationFrame(t=>{last=t;loop(t)});fromLink();
 </script>
 </body>
 </html>

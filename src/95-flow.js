@@ -58,4 +58,4 @@ let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CL
 function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;netStep(Math.min(raw,.2));if(dbg.hold||document.hidden)return;let d=Math.min(raw,netRace?.3:.1);while(d>1e-4){const h=Math.min(d,1/60);step(h);d-=h}
  engine();if(dbg.nodraw)return;draw();watch(raw)}
 applyLang();padMode();setQuality();$('load').hidden=false;$('tracks').querySelector('[aria-checked=true]')?.scrollIntoView({inline:'center',block:'nearest'});
-await loadWorld(soloCfg());requestAnimationFrame(t=>{last=t;loop(t)});
+await loadWorld(soloCfg());requestAnimationFrame(t=>{last=t;loop(t)});fromLink();

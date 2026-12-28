@@ -1,9 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "snowrally",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  // the game is static: one page and three.js
-  "assets": { "directory": "./public" }
+  // the game is static: one page and three.js; only the online rooms under /ws/ run code
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/ws/*"] },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RallyRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RallyRoom"] }],
+  // new connections a minute from one address
+  "ratelimits": [{ "name": "KNOCKS", "namespace_id": "56001", "simple": { "limit": 60, "period": 60 } }]
 }
