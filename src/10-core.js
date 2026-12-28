@@ -9,7 +9,7 @@ try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.modul
 catch(e){$('load').textContent='Three.js ачаалагдсангүй. Интернэтээ шалгаад дахин нээнэ үү. / Three.js could not be loaded.';throw e}
 
 /* ================= Settings kept in this browser ================= */
-const SET={lang:'mn',name:'',col:0,num:'56',steer:'buttons',gas:'pedals',sens:1,assist:1,gfx:'auto',unit:'kmh',sound:1,mirror:0,track:'terelj',cls:'medium',td:'auto',wx:'auto',laps:{},best:{},world:{seed:56,peaks:1,rough:.5}};
+const SET={lang:'mn',name:'',col:0,num:'56',md:'khuleg',steer:'buttons',gas:'pedals',sens:1,assist:1,gfx:'auto',unit:'kmh',sound:1,mirror:0,track:'terelj',cls:'medium',td:'auto',wx:'auto',laps:{},best:{},world:{seed:56,peaks:1,rough:.5}};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('snow-rally-2')||'{}'));if(!localStorage.getItem('snow-rally-2'))Object.assign(SET.world,JSON.parse(localStorage.getItem('snow-rally-world')||'{}'))}catch(e){}
 /* a racing number is one to three digits, kept as written, so 7 and 07 are different plates */
 const isNo=v=>typeof v==='string'&&/^\d{1,3}$/.test(v);if(!isNo(SET.num))SET.num='56';

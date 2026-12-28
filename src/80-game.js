@@ -18,10 +18,10 @@ function readInput(v){const d=key.r-key.l;I.ana=!d&&pad.on;I.st=d||clamp(pad.st,
 
 /* ================= Cars ================= */
 let cars=[],me=null;const pool=[];
-const camP=new T.Vector3(),camL=new T.Vector3();let camA=0,backA=0,garK=0,freeze=0;
+const camP=new T.Vector3(),camL=new T.Vector3();let camA=0,backA=0,garK=0,garA=0,garD=0,freeze=0;
 /* list: {kind:'me'|'bot'|'net',ci,num,name,...}; meshes are reused between races */
 function setCars(list){while(pool.length<list.length){const m=makeCar(0,56);S.add(m);pool.push(m)}pool.forEach((m,i)=>m.visible=i<list.length);
- cars=list.map((c,i)=>{const m=pool[i];paintCar(m,c.ci,c.num);return Object.assign(c,{m,id:i,k:PAINT[c.ci][0]})});me=cars.find(c=>c.kind==='me')}
+ cars=list.map((c,i)=>{const m=pool[i];const sp=c.sp||(c.sp=MODELS[0]);paintCar(m,c.ci,c.num,sp);order1(sp,1);if(c.kind==='me')order1(sp,0);return Object.assign(c,{m,id:i,k:PAINT[c.ci][0],hz:(sp.zn+sp.zt)/2+.13,w:1/sp.h.m})});me=cars.find(c=>c.kind==='me')}
 const gridS=i=>-9-i*6.2,gridL=i=>i%2?RW*.42:-RW*.42;
 function toGrid(){for(const c of cars){const s=gridS(c.slot),l=gridL(c.slot);Object.assign(c,{s,l,lane:l,v:0,vx:0,vz:0,yr:0,slip:0,steer:0,spin:0,rspin:0,roll:0,pit:0,pv:0,acc:0,idx:((Math.round(s/DS)%N)+N)%N,air:false,vy:0,nos:c.kind==='me'?.5:rnd()*.6,boost:0,bT:0,brk:0,fin:0,laps:1,tilt:0,lean:0,snow:c.kind==='me'?.06:.10+c.id*.05,shown:-1,rut:[null,null],rd:0,cd:0,hb:0,eT:0,rv:0,daze:0,free:false,lo:0,yo:0});undent(c.m);
   c.x=at(PX,s)-at(TZ,s)*l;c.z=at(PZ,s)+at(TX,s)*l;c.yaw=yawAt(s);c.y=c.gy=at(PY,s)+.02;c.m.wy.fill(WR)}
@@ -33,7 +33,7 @@ function respawn(){if(mode!=='race'||!me)return;const q=me.idx;me.x=PX[q];me.z=P
 
 /* ================= Player: velocity is a free 2D vector; grip bleeds off sideways speed, low grip is a powerslide ================= */
 function drive(c,dt){
- const fx0=-Math.sin(c.yaw),fz=-Math.cos(c.yaw),rx=-fz,rz=fx0;let vf=c.vx*fx0+c.vz*fz,vl=c.vx*rx+c.vz*rz;const v0=vf,G0=GRIP();readInput(vf);
+ const fx0=-Math.sin(c.yaw),fz=-Math.cos(c.yaw),rx=-fz,rz=fx0;let vf=c.vx*fx0+c.vz*fz,vl=c.vx*rx+c.vz*rz;const v0=vf,H=c.sp.h,G0=GRIP()*H.g;readInput(vf);
  let{st,gas,brk,hb,tb}=I;
  if(auto){const a=yawAt(c.s+9+c.v*.42);st=clamp(-wrapA(a-c.yaw)*3-(c.l-dbg.lane)*.09,-1,1);const vt=at(VT,c.s+c.v*.5)*(auto===true?.985:auto);gas=c.v<vt?1:0;brk=c.v>vt+4?.7:0;hb=0;tb=auto===true&&at(VT,c.s+75)>VMAX*.95&&at(VT,c.s+40)>VMAX*.95?1:0}
  if(mode==='over'){gas=0;brk=vf>1?.5:0;hb=tb=0;st=clamp(wrapA(yawAt(c.s+8)-c.yaw)*-2-c.l*.1,-1,1)}
@@ -41,18 +41,19 @@ function drive(c,dt){
  /* turbo: filled by drifting, slipstream, landings and clean overtakes */
  let draft=0;for(const o of cars)if(o!==c){const d=o.s-c.s;if(d>3&&d<24&&Math.abs(o.l-c.l)<1.7&&vf>20)draft=1}c.draft=draft;
  if(tb&&c.nos>.005&&!brk){if(!c.boost){c.boost=1;whoosh()}c.nos=Math.max(0,c.nos-dt*.34)}else{if(c.boost)psst();c.boost=0;c.nos=Math.min(1,c.nos+dt*(.022+draft*.10+(Math.abs(c.slip)>.12&&vf>13&&!c.air?.10+Math.min(.22,Math.abs(c.slip)*.4):0)))}
- const off=Math.abs(c.l)>RW+.9,soft=clamp((Math.abs(c.l)-RW)/1.3,0,1)*at(BK,c.s),deep=soft>.6,g=c.air?.15:1,vm=c.boost?VTURBO:VMAX+draft*2.5;
- if(gas)vf+=(17.5*(.7+.3*G0)*gas*Math.max(0,1-(vf/vm)**2)+c.boost*9*Math.max(0,1-vf/VTURBO))*g*dt;if(vf>vm)vf-=(vf-vm)*.7*dt;
+ const off=Math.abs(c.l)>RW+.9,soft=clamp((Math.abs(c.l)-RW)/1.3,0,1)*at(BK,c.s),deep=soft>.6,g=c.air?.15:1,vt0=VTURBO*H.v,vm=c.boost?vt0:VMAX*H.v+draft*2.5,
+  tail=H.r*gas*clamp(Math.abs(c.steer)*1.25,0,1)*clamp((vf-4)/8,0,1); /* rear-wheel drive: gas in a bend pushes the tail out */
+ if(gas)vf+=(17.5*H.a*(1-H.r*.30*clamp(1-vf/13,0,1))*(.7+.3*G0)*gas*Math.max(0,1-(vf/vm)**2)+c.boost*9*Math.max(0,1-vf/vt0))*g*dt;if(vf>vm)vf-=(vf-vm)*.7*dt;
  if(brk)vf>.5?vf=Math.max(0,vf-27*brk*(.35+.65*G0)*g*dt):mode==='race'&&(vf=Math.max(-9,vf-9*dt));
- if(gas<.05&&!brk)vf-=vf*.32*dt;if(hb)vf-=vf*.42*dt;if(soft&&Math.abs(vf)>3&&!c.air)vf-=Math.sign(vf)*soft*Math.min(16,2+.015*vf*vf)*dt; /* snow piles up in front of the bumper */
+ if(gas<.05&&!brk)vf-=vf*.32*dt;if(hb)vf-=vf*.42*dt;if(soft&&Math.abs(vf)>3&&!c.air)vf-=Math.sign(vf)*soft*H.s*Math.min(16,2+.015*vf*vf)*dt; /* snow piles up in front of the bumper */
  /* steering: strong at low speed, the handbrake throws the tail out */
- let want=-c.steer*2.35*(.82+.18*G0)*lerp(1,SET.sens,I.ana?.5:0)/(1+Math.abs(vf)/30)*clamp(vf/7,-1,1)*(hb?1.55:1);
+ let want=-c.steer*2.35*H.t*(1+tail*.20)*(.82+.18*G0)*lerp(1,SET.sens,I.ana?.5:0)/(1+Math.abs(vf)/30)*clamp(vf/7,-1,1)*(hb?1.55:1);
  if(SET.assist&&!auto&&mode==='race'){const e=clamp(wrapA(yawAt(c.s+vf*.35)+(off?clamp(c.l*.03,-.4,.4):0)-c.yaw),-.5,.5);want+=e*1.1*(1-Math.min(1,Math.abs(st)*2.5))}
  want-=clamp(Math.atan2(vl,Math.abs(vf)+2),-.7,.7)*.55;
  c.daze=Math.max(0,c.daze-dt*1.5);c.yr+=(want-c.yr)*Math.min(1,dt*lerp(7,1.5,Math.min(1,c.daze*1.6))*g);c.yaw+=c.yr*dt; /* a hard knock takes the steering away for a moment */
  /* sideways friction falls away in sharp turns, with slip and on the handbrake */
- const sharp=clamp(Math.abs(c.steer)*Math.abs(vf)/42,0,1),grip=(hb?1.05:lerp(5.4,2.7,sharp))*G0*(deep?.75:1)*g*(1-.6*Math.min(1,c.daze*1.4));
- const n=vl*Math.exp(-grip*dt),lost=Math.abs(vl)-Math.abs(n);vl=n;if(vf>4&&vf<VMAX*.97)vf+=lost*.42;
+ const sharp=clamp(Math.abs(c.steer)*Math.abs(vf)/42,0,1),grip=(hb?1.05:lerp(5.4,2.7,sharp)*(1-tail*.62))*G0*(deep?lerp(.86,.72,H.s):1)*g*(1-.6*Math.min(1,c.daze*1.4));
+ const n=vl*Math.exp(-grip*dt),lost=Math.abs(vl)-Math.abs(n);vl=n;if(vf>4&&vf<vm*.97)vf+=lost*(.42+H.r*.10);
  c.vx=fx0*vf+rx*vl;c.vz=fz*vf+rz*vl;c.x+=c.vx*dt;c.z+=c.vz*dt;c.v=vf;c.slip=Math.atan2(vl,Math.max(4,Math.abs(vf)));c.hb=hb;c.brk=brk;c.gas=gas;
  c.acc+=((vf-v0)/dt-c.acc)*Math.min(1,dt*8);
  let q=locate(c.x,c.z,c.idx);
@@ -89,28 +90,30 @@ function follow(c,dt,ol){const s=c.s;c.x=at(PX,s)-at(TZ,s)*c.l;c.z=at(PZ,s)+at(T
  c.steer+=(-clamp(k*22,-1,1)*.4-c.steer)*Math.min(1,dt*5);c.slip+=(-dr-c.slip)*Math.min(1,dt*4);
  const b=yawAt(s)-(c.v>1?clamp((c.l-ol)/dt/Math.max(c.v,4),-.3,.3):0);c.yaw=b+c.slip+c.yo;c.vx=-Math.sin(b)*c.v;c.vz=-Math.cos(b)*c.v;c.yr=-k*c.v;c.idx=((Math.round(s/DS)%N)+N)%N;fall(c,ride(c.x,c.z,c.l,at(PY,s),at(BK,s)),dt)}
 /* a rival that has been hit: slides, spins, catches the car and joins the line again */
-function loose(c,dt){c.lo-=dt;c.daze=Math.max(0,c.daze-dt*1.3);c.boost=c.bT=0;const fx0=-Math.sin(c.yaw),fz=-Math.cos(c.yaw),rx=-fz,rz=fx0,k=1-Math.min(1,c.daze*1.3),G0=GRIP(),soft=clamp((Math.abs(c.l)-RW)/1.3,0,1)*at(BK,c.s);let vf=c.vx*fx0+c.vz*fz,vl=c.vx*rx+c.vz*rz;const v0=vf;
- const e=wrapA(yawAt(c.s+7+Math.abs(vf)*.4)+clamp(c.l*.05,-.55,.55)-c.yaw),late=c.lo<-2.2;
+function loose(c,dt){c.lo-=dt;c.lt+=dt;const help=c.lt>7;c.daze=Math.max(0,c.daze-dt*1.3);c.boost=c.bT=0;const fx0=-Math.sin(c.yaw),fz=-Math.cos(c.yaw),rx=-fz,rz=fx0,k=1-Math.min(1,c.daze*1.3),G0=GRIP(),soft=clamp((Math.abs(c.l)-RW)/1.3,0,1)*at(BK,c.s);let vf=c.vx*fx0+c.vz*fz,vl=c.vx*rx+c.vz*rz;const v0=vf;
+ let step1=0;for(const o of cars)if(o!==c&&!o.gone){const d=o.s-c.s;if(d<-1.5&&d>-5.8&&Math.abs(o.l-c.l)<1.9&&o.v>c.v-1.5&&vf>6){step1=c.l>=o.l?1:-1;if(Math.abs(c.l+step1*2)>RW)step1=-step1}} /* being pushed: move over instead of staying on the other bumper */
+ const e=wrapA(yawAt(c.s+7+Math.abs(vf)*.4)+clamp(c.l*.05,-.55,.55)-step1*.16-c.yaw),late=c.lo<-2.2||help;
  const want=clamp(e*2.6,-1.9,1.9)*clamp(Math.abs(vf)/6,late?.8:.2,1);if(!c.air){c.yr+=(want-c.yr)*Math.min(1,dt*lerp(.9,6,k));vl*=Math.exp(-lerp(1.1,4.4,k)*G0*dt);
-  const vt=mode==='race'||mode==='over'&&!c.fin?at(VT,c.s+4)*c.p:0;if(Math.abs(e)<1.1)vf+=clamp((vt-vf)*3,-20,13*k)*dt;else vf-=vf*Math.min(1,1.1*dt);if(soft&&Math.abs(vf)>3)vf-=Math.sign(vf)*soft*Math.min(16,2+.015*vf*vf)*dt}
- if(late&&!c.air){c.yaw+=clamp(e,-1,1)*dt*1.8;if(Math.abs(e)<1&&mode==='race')vf=Math.max(vf,5);const o=Math.sign(c.l)*(Math.abs(c.l)>RW-1.3?2.4*dt:0);c.x+=TZ[c.idx]*o;c.z-=TX[c.idx]*o} /* marshals lend a hand */
+  let vt=mode==='race'||mode==='over'&&!c.fin?at(VT,c.s+4)*c.p:0;for(const o of cars)if(o!==c&&!o.gone){const d=o.s-c.s;if(d>1.5&&d<8&&Math.abs(o.l-c.l)<1.8)vt=Math.min(vt,Math.max(0,o.v-(d<5.4?3:1)))} /* lift off instead of leaning on the car in front */
+  if(Math.abs(e)<1.1)vf+=clamp((vt-vf)*3,-20,13*k)*dt;else vf-=vf*Math.min(1,1.1*dt);if(soft&&Math.abs(vf)>3)vf-=Math.sign(vf)*soft*Math.min(16,2+.015*vf*vf)*dt}
+ if(late&&!c.air){c.yaw+=clamp(e,-1,1)*dt*1.8;if(Math.abs(e)<1&&mode==='race')vf=Math.max(vf,5);const o=Math.sign(c.l)*(Math.abs(c.l)>RW-1.3?(help?5:2.4)*dt:0);c.x+=TZ[c.idx]*o;c.z-=TX[c.idx]*o} /* marshals lend a hand */
  c.yaw+=c.yr*dt;c.steer+=(clamp(-e*1.4,-1,1)-c.steer)*Math.min(1,dt*7);c.vx=fx0*vf+rx*vl;c.vz=fz*vf+rz*vl;c.x+=c.vx*dt;c.z+=c.vz*dt;c.v=vf;c.slip=Math.atan2(vl,Math.max(4,Math.abs(vf)));c.brk=Math.abs(e)>1.1?1:0;c.acc+=((vf-v0)/dt-c.acc)*Math.min(1,dt*8);
  let q=locate(c.x,c.z,c.idx);const o=Math.abs(q.l)-WALL+1;if(o>0){const d=Math.sign(q.l),nx=-TZ[q.i]*d,nz=TX[q.i]*d,vn=c.vx*nx+c.vz*nz;c.x-=nx*o;c.z-=nz*o;if(vn>0){c.vx-=nx*vn;c.vz-=nz*vn;if(vn>4)plume(c,vn)}q=locate(c.x,c.z,q.i)}
  const base=Math.round((c.s-q.s)/L)*L;c.idx=q.i;c.s=q.s+base;c.l=q.l;fall(c,under(c.x,c.z,c),dt);
- const y=wrapA(c.yaw-yawAt(c.s));if(c.lo<=0&&!c.air&&Math.abs(c.l)<RW-.6&&(Math.abs(y)<.4&&Math.abs(vl)<2.2&&vf>2||c.lo<-5&&Math.abs(y)<1.2)){c.free=false;c.yo=y;c.slip=0;c.v=Math.max(0,vf);c.lane=c.l}}
+ const y=wrapA(c.yaw-yawAt(c.s));if((c.lo<=0||help)&&!c.air&&Math.abs(c.l)<RW-.6&&(Math.abs(y)<.4&&Math.abs(vl)<2.2&&vf>2||(c.lo<-5||help)&&Math.abs(y)<1.2)){c.free=false;c.yo=y;c.slip=0;c.v=Math.max(0,vf);c.lane=c.l}}
 /* ================= Crashes: every car is a solid box with weight and spin ================= */
 /* overlap of two boxes gives the direction, the corners inside give the point, and an impulse with friction there turns, throws and slows both cars */
-const HX=.93,HZ=2.12,KI=1/1.75;let rubT=0;
+const HX=.93,KI=1/1.75;let rubT=0;
 const owned=c=>c===me||(c.kind==='bot'&&(!netRace||net.host||net.solo));
 function collide(A,B){const dx=B.x-A.x,dz=B.z-A.z;if(dx*dx+dz*dz>21.5||Math.abs(A.y-B.y)>1.3)return;const oa=owned(A),ob=owned(B);if(!oa&&!ob)return;
  const a0=-Math.sin(A.yaw),a1=-Math.cos(A.yaw),b0=-Math.sin(B.yaw),b1=-Math.cos(B.yaw);let pen=1e9,nx=0,nz=0;
- for(const[x,z]of[[a0,a1],[-a1,a0],[b0,b1],[-b1,b0]]){const d=dx*x+dz*z,q=HZ*(Math.abs(x*a0+z*a1)+Math.abs(x*b0+z*b1))+HX*(Math.abs(z*a0-x*a1)+Math.abs(z*b0-x*b1))-Math.abs(d);if(q<=0)return;if(q<pen){pen=q;const s=d<0?-1:1;nx=x*s;nz=z*s}}
- let px=0,pz=0,n=0;for(const[C,f0,f1,O,g0,g1]of[[A,a0,a1,B,b0,b1],[B,b0,b1,A,a0,a1]])for(const i of[1,-1])for(const k of[1,-1]){const x=C.x+f0*HZ*i-f1*HX*k,z=C.z+f1*HZ*i+f0*HX*k,ux=x-O.x,uz=z-O.z;if(Math.abs(ux*g0+uz*g1)<HZ+.03&&Math.abs(uz*g0-ux*g1)<HX+.03){px+=x;pz+=z;n++}}
+ for(const[x,z]of[[a0,a1],[-a1,a0],[b0,b1],[-b1,b0]]){const d=dx*x+dz*z,q=A.hz*Math.abs(x*a0+z*a1)+B.hz*Math.abs(x*b0+z*b1)+HX*(Math.abs(z*a0-x*a1)+Math.abs(z*b0-x*b1))-Math.abs(d);if(q<=0)return;if(q<pen){pen=q;const s=d<0?-1:1;nx=x*s;nz=z*s}}
+ let px=0,pz=0,n=0;for(const[C,f0,f1,O,g0,g1]of[[A,a0,a1,B,b0,b1],[B,b0,b1,A,a0,a1]])for(const i of[1,-1])for(const k of[1,-1]){const x=C.x+f0*C.hz*i-f1*HX*k,z=C.z+f1*C.hz*i+f0*HX*k,ux=x-O.x,uz=z-O.z;if(Math.abs(ux*g0+uz*g1)<O.hz+.03&&Math.abs(uz*g0-ux*g1)<HX+.03){px+=x;pz+=z;n++}}
  if(n){px/=n;pz/=n}else{px=(A.x+B.x)/2;pz=(A.z+B.z)/2}
  const sep=pen*.85;if(oa){const k=ob?.5:.8;A.x-=nx*sep*k;A.z-=nz*sep*k}if(ob){const k=oa?.5:.8;B.x+=nx*sep*k;B.z+=nz*sep*k}
- const ax=px-A.x,az=pz-A.z,bx=px-B.x,bz=pz-B.z,vx=B.vx+B.yr*bz-A.vx-A.yr*az,vz=B.vz-B.yr*bx-A.vz+A.yr*ax,vn=vx*nx+vz*nz,tx0=-nz,tz=nx,vt=vx*tx0+vz*tz;for(const c of[A,B])if(c.kind==='bot'&&owned(c)&&!c.free){c.free=true;c.lo=.3}
- if(vn>=0)return;const an=az*nx-ax*nz,bn=bz*nx-bx*nz,at0=az*tx0-ax*tz,bt=bz*tx0-bx*tz,both=A.kind==='bot'&&B.kind==='bot',e=clamp(.34+vn*.018,.06,.34),j=-(1+e)*vn/(2+KI*(an*an+bn*bn)),jt=clamp(-vt/(2+KI*(at0*at0+bt*bt)),-.38*j,.38*j),soften=both?.55:1;
- const push=(C,s,r0,rt)=>{C.vx+=s*(nx*j+tx0*jt);C.vz+=s*(nz*j+tz*jt);C.yr=clamp(C.yr+s*KI*(r0*j+rt*jt)*soften,-4.6,4.6);C.daze=Math.min(1,C.daze+Math.max(0,j-.7)*.10*soften);if(C.kind==='bot')C.lo=Math.max(C.lo,Math.min(1.5,.25+j*.13));C.v=-C.vx*Math.sin(C.yaw)-C.vz*Math.cos(C.yaw)};
+ const ax=px-A.x,az=pz-A.z,bx=px-B.x,bz=pz-B.z,vx=B.vx+B.yr*bz-A.vx-A.yr*az,vz=B.vz-B.yr*bx-A.vz+A.yr*ax,vn=vx*nx+vz*nz,tx0=-nz,tz=nx,vt=vx*tx0+vz*tz;for(const c of[A,B])if(c.kind==='bot'&&owned(c)&&!c.free){c.free=true;c.lo=.3;c.lt=0}
+ if(vn>=0)return;const an=az*nx-ax*nz,bn=bz*nx-bx*nz,at0=az*tx0-ax*tz,bt=bz*tx0-bx*tz,both=A.kind==='bot'&&B.kind==='bot',e=clamp(.34+vn*.018,.06,.34),WA=A.w,WB=B.w,j=-(1+e)*vn/(WA*(1+KI*an*an)+WB*(1+KI*bn*bn)),jt=clamp(-vt/(WA*(1+KI*at0*at0)+WB*(1+KI*bt*bt)),-.38*j,.38*j),soften=both?.55:1;
+ const push=(C,s0,r0,rt)=>{const s=s0*C.w;C.vx+=s*(nx*j+tx0*jt);C.vz+=s*(nz*j+tz*jt);C.yr=clamp(C.yr+s*KI*(r0*j+rt*jt)*soften,-4.6,4.6);C.daze=Math.min(1,C.daze+Math.max(0,j-.7)*.10*soften*C.w);if(C.kind==='bot')C.lo=Math.max(C.lo,Math.min(1.5,.25+j*.13));C.v=-C.vx*Math.sin(C.yaw)-C.vz*Math.cos(C.yaw)};
  if(oa)push(A,-1,an,at0);if(ob)push(B,1,bn,bt);
  const near=Math.hypot(px-cam.position.x,pz-cam.position.z)<110;crunch(A,px,pz,-nx,-nz,j,near);crunch(B,px,pz,nx,nz,j,near);if(near){const y=Math.max(A.y,B.y),sx1=(A.vx+B.vx)/2,sz=(A.vz+B.vz)/2,mine=A===me||B===me;
   if(j>1.2){wreck(px,y+.6,pz,sx1,sz,j,A,B);if(mine){hit(Math.min(.8,.08+j*.05));crash(j)}else crash(j*.35)}
@@ -178,7 +181,7 @@ function shed(c,k){if(c.snow<.15)return;c.snow=Math.max(.06,c.snow-k);for(let i=
 function cake(c,dt){const v=Math.min(1,Math.abs(c.v)/28),deep=Math.abs(c.l)>RW+1&&at(BK,c.s)>.4;if(dt&&mode!=='count'){let g=deep&&!c.air?.42*v:0;g+=Math.min(.03,Math.abs(c.slip)*.04)*v+Math.min(1,LT.flakes)*.006;
    for(const o of cars)if(o!==c){const d=o.s-c.s;if(d>2&&d<15&&Math.abs(o.l-c.l)<2.4)g+=.035*v}
    c.snow=clamp(c.snow+(g-(deep?0:.034*v))*dt,.05,1)}
- if(Math.abs(c.snow-c.shown)<.004)return;c.shown=c.snow;c.m.u.uS.value=c.snow;const k=c.m.clump;k.list.forEach((q,i)=>{const e=sm(q[7],q[7]+.2,c.snow);M4.compose(V.set(q[0],q[1],q[2]),QQ.setFromEuler(EU.set(0,q[6],0)),W.set(q[3]*e,q[4]*e,q[5]*e));k.setMatrixAt(i,M4)});k.instanceMatrix.needsUpdate=true}
+ if(Math.abs(c.snow-c.shown)<.004&&!c.m.fresh)return;c.m.fresh=false;c.shown=c.snow;c.m.u.uS.value=c.snow;const k=c.m.clump;k.list.forEach((q,i)=>{const e=sm(q[7],q[7]+.2,c.snow);M4.compose(V.set(q[0],q[1],q[2]),QQ.setFromEuler(EU.set(0,q[6],0)),W.set(q[3]*e,q[4]*e,q[5]*e));k.setMatrixAt(i,M4)});k.instanceMatrix.needsUpdate=true}
 function place(dt){const cx=cam.position.x,cz=cam.position.z,lo=QL===QUAL.low?1:0;
  for(const c of cars){const m=c.m;if(c.gone){m.visible=false;continue}const sn=Math.sin(c.yaw),cs=Math.cos(c.yaw),dist=Math.hypot(c.x-cx,c.z-cz),near=dist<130;carLod(m,Math.min(2,(c===me?0:dist<48?1:2)+lo));
   let pg,rg;{const h=(a,b)=>{const x=c.x-sn*a+cs*b,z=c.z-cs*a-sn*b;return dist<60?under(x,z,locate(x,z,c.idx,4)):0},f=h(1.3,0),b=h(-1.3,0),r=h(0,.8),l=h(0,-.8);pg=c.air?clamp(c.vy*.02,-.2,.2):Math.atan((f-b)/2.6);rg=c.air?0:Math.atan((r-l)/1.6)}
@@ -200,7 +203,8 @@ function place(dt){const cx=cam.position.x,cz=cam.position.z,lo=QL===QUAL.low?1:
  puffStep(dt);if(dt)bitStep(dt);topple()}
 /* night: glowing lamps on every car and a pool of light on the road before the others */
 const poolT=()=>cvs(64,128,c=>{const g=c.createRadialGradient(32,96,2,32,70,60);g.addColorStop(0,'rgba(255,226,170,.75)');g.addColorStop(.5,'rgba(255,214,150,.28)');g.addColorStop(1,'rgba(255,200,130,0)');c.fillStyle=g;c.fillRect(0,0,64,128)});let poolM=null;
-function lamps(c){const m=c.m,on=!!LT.night;if(!m.glow){if(!on)return;m.glow=new T.Group();for(const s of[1,-1]){const a=glowSprite('#ff2a1a',.8,.65);a.position.set(s*.6,.9,2.1);const b=glowSprite('#ffe0a0',1.9,.8);b.position.set(s*.45,.82,-2.35);m.glow.add(a,b)}m.bd.add(m.glow);
+const glowAt=m=>m.glow.children.forEach((g,i)=>{const s=i<2?1:-1,sp=m.sp,y=sp.id==='irves'?.95:sp.open?.77:.88;i%2?g.position.set(s*.45,y-.06,-sp.zn-.36):g.position.set(s*.58,y,sp.zt+.115)});
+function lamps(c){const m=c.m,on=!!LT.night;if(!m.glow){if(!on)return;m.glow=new T.Group();for(let i=0;i<2;i++)m.glow.add(glowSprite('#ff2a1a',.8,.65),glowSprite('#ffe0a0',1.9,.8));glowAt(m);m.bd.add(m.glow);
   poolM=poolM||fx(new T.MeshBasicMaterial({map:poolT(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7}),'plain');m.pool=new T.Mesh(new T.PlaneGeometry(5.5,15).rotateX(-Math.PI/2),poolM);m.pool.position.set(0,.09,-9);m.pool.renderOrder=3;m.add(m.pool)}
  m.glow.visible=on;m.pool.visible=on&&c!==me;m.glow.children.forEach((s,i)=>{if(i%2===0)s.material.opacity=.45+m.u.uBrk.value*.5})}
 
@@ -212,7 +216,7 @@ function flare(dt){const c=cam.position;let open=U.uM.value>5?1:0;for(let d=12;o
 function camera(dt,snap){lookStep(dt);const c=me,race=mode==='race'||mode==='count',sl=c.v>4?Math.atan2(-c.vx,-c.vz):c.yaw;camA+=wrapA(c.yaw+wrapA(sl-c.yaw)*.55-camA)*Math.min(1,dt*5.5);if(snap)camA=c.yaw;
  const bk=race&&(I.back)?1:0;if(bk!==backA){backA=bk;snap=true}
  let a=camA+(bk?Math.PI:0),d=(port?6.1:6.0)+c.v*.012+(c.boost?.5:0),h=port?2.55:2.3,ly=1.15;if(bk){a=c.yaw+Math.PI;d=port?6.6:6.2;h=port?2.35:2.1}
- if(mode==='menu'){const e=sm(2.4,7,menuT);garK+=(($('gar').hidden?0:1)-garK)*Math.min(1,dt*5);a=c.yaw+lerp(.95,.62,e)+Math.sin(menuT*.13)*.22;d=lerp(150,port?10.5:9,e);h=lerp(95,port?3.0:2.5,e);ly=lerp(8,port?-1.5:.9,e);if(garK>.001){d=lerp(d,port?8.6:7.2,garK);h=lerp(h,port?2.7:2.1,garK);ly=lerp(ly,port?-.9:-.35,garK)}}
+ if(mode==='menu'){const e=sm(2.4,7,menuT);garK+=(($('gar').hidden?0:1)-garK)*Math.min(1,dt*5);a=c.yaw+lerp(.95,.62,e)+Math.sin(menuT*.13)*.22;d=lerp(150,port?10.5:9,e);h=lerp(95,port?3.0:2.5,e);ly=lerp(8,port?-1.5:.9,e);if(garK>.001){const sm1=port&&VH<720;if(!$('gar').hidden&&!garD)garA+=dt*(calm?0:.34);a+=wrapA(garA)*garK;d=lerp(d,sm1?9.6:port?8.6:7.2,garK);h=lerp(h,port?2.7:2.1,garK);ly=lerp(ly,sm1?-1.75:port?-.9:VH<520?-.85:-.35,garK)}else garA=0}
  if(mode==='over'){a=c.yaw+Math.PI-.75+overT*.16;d=port?9:8;h=2.2;ly=port?-1.7:.3}
  const fk=look.k;if(fk){a+=look.a;const r=Math.max(3.2,Math.hypot(d,h-1)+look.z),t=clamp(Math.atan2(h-1,d)+look.p,-.12,1.4);d=r*Math.cos(t);h=1+r*Math.sin(t);ly=lerp(ly,1,fk)}
  V.set(c.x+Math.sin(a)*d,c.y+h,c.z+Math.cos(a)*d);const q=mode==='menu'?null:locate(V.x,V.z,c.idx),g=Math.max(terr(V.x,V.z),q?ground(V.x,V.z,q):0)+1;V.y=Math.max(V.y,U.uM.value>5?g:g*.6);

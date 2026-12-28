@@ -50,8 +50,8 @@ h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:800}h3{font-
 .th{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .st{display:flex;align-items:center;gap:2px;background:#0f1a2780;border-radius:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.st button{width:44px;height:40px;border-radius:10px;background:#ffffff2b;font-size:22px;line-height:1}.st span{min-width:84px;text-align:center;font-size:15px}
 .sub{color:var(--sub);font-size:15px}
-#tracks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:10px 0;padding:4px clamp(16px,4vw,48px);touch-action:pan-x}
-#tracks::-webkit-scrollbar{display:none}
+#tracks,#models{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:10px 0;padding:4px clamp(16px,4vw,48px);touch-action:pan-x}
+#tracks::-webkit-scrollbar,#models::-webkit-scrollbar{display:none}
 .tk{flex:none;width:108px;height:112px;border-radius:14px;scroll-snap-align:center;position:relative;overflow:hidden;text-align:left;box-shadow:inset 0 0 0 1px #ffffff40}
 .tk svg{position:absolute;inset:6px 8px auto;width:92px;height:70px;fill:none;stroke:#fff;stroke-width:4.2;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #0008)}
 .tk b{position:absolute;left:9px;bottom:6px;right:6px;font-size:14px;line-height:1.1;text-shadow:0 1px 5px #000c}
@@ -83,7 +83,15 @@ input[type=range]{height:36px;width:100%;margin:0;accent-color:var(--or)}
 @media(max-height:520px){#menu header{padding-top:10px}h1{font-size:30px}h1 span{display:inline}.tk{height:72px;width:100px}.tk svg{height:40px;inset:3px 8px auto}#tracks{margin:4px 0}.pick{max-height:calc(100vh - 44px);padding-bottom:10px}#cDesc{display:none}.when{margin-top:6px}.pk{height:40px}.cta{margin-top:7px}.go{min-height:44px}.seg button{min-height:40px}.nv{top:22px}#menu{background:linear-gradient(#070c1399,#070c1300 22%,#070c13a6 40%,#070c13e6 62%,#070c13f5)}#wBox{grid-template-columns:auto auto auto minmax(60px,1fr) auto minmax(60px,1fr);margin-top:0}#wBox .st span{min-width:44px}}
 #menu .pick{padding-bottom:0}#menu .cta{position:sticky;bottom:0;z-index:2;margin-top:4px;padding-block:8px max(18px,env(safe-area-inset-bottom));background:linear-gradient(#070c1300,#070c13f0 12px)}
 @media(max-height:520px){#menu .cta{padding-block:5px 9px}}@media(max-height:520px) and (max-width:720px){#bCar span{display:none}#bCar{padding-right:6px}h1{font-size:26px}}
-@media(min-width:900px){.pick{width:min(880px,100%)}#tracks{padding-inline:56px}}
+@media(min-width:900px){.pick{width:min(880px,100%)}#tracks,#models{padding-inline:56px}}
+#gar{touch-action:none;cursor:grab}#gar:active{cursor:grabbing}#gar .pick{cursor:default}#garTab{max-width:430px}#gM{margin-inline:0}#gM[hidden],#gP[hidden]{display:none}
+.mk{flex:none;width:122px;height:80px;border-radius:14px;scroll-snap-align:center;position:relative;background:#0f1a27cc;box-shadow:inset 0 0 0 1px #ffffff33}.mk svg{position:absolute;left:10px;top:7px;width:102px;height:45px;fill:#cfd9e4}.mk b{position:absolute;inset:auto 4px 6px;text-align:center;font-size:14px;line-height:1.1}
+.mk[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--or);background:#1b2a3c}.mk[aria-checked=true] svg{fill:#fff}
+.mi{margin-inline:clamp(16px,4vw,48px)}#mDesc{min-height:42px;line-height:1.38}
+#mBars{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:8px;font-size:14px;font-weight:600}#mBars div{display:grid;gap:4px;align-content:end}#mBars i{height:6px;border-radius:3px;background:linear-gradient(#fff,#fff) 0/var(--v) 100% no-repeat #ffffff38}
+@media(min-width:640px){#mDesc{min-height:0}#mBars{grid-template-columns:repeat(3,1fr)}}
+#gM .nv{top:26px}#mL{left:8px}#mR{right:8px}
+@media(max-height:520px){#gar .mk{height:62px;width:104px}.mk svg{top:3px;height:36px;width:84px}.mk b{bottom:4px;font-size:13px}#mBars{grid-template-columns:repeat(6,1fr);gap:4px 14px;margin-top:4px;font-size:13px}#gM .nv{top:18px}#gar #garTab{position:fixed;top:max(10px,env(safe-area-inset-top));right:0;width:min(310px,50vw)}#garTab button{min-height:36px}#gar .pick{max-height:calc(100vh - 60px)}#gar .note{display:none}#gar h3{margin:8px 0 6px}}
 </style>
 <div id="load">…</div>
 <div id="menu" class="scr">
@@ -116,7 +124,10 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
 <div id="gar" class="scr" hidden>
  <header><button class="ib" id="garX" data-l="back"><svg class="i"><use href="#i-back"/></svg></button><h2 data-t="car"></h2></header>
  <div class="pick">
-  <div class="gb"><div><h3><label for="cNum" data-t="num"></label></h3><div class="num"><button id="cM" data-l="numm">−</button><input id="cNum" class="pl" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="done"><button id="cP" data-l="nump">+</button></div><p class="note" data-t="numn"></p></div>
+  <div id="garTab" class="seg"></div>
+  <div id="gM"><div class="wrap" style="margin-inline:0"><button id="mL" class="ib nv" data-l="mprev"><svg class="i"><use href="#i-back"/></svg></button><div id="models" role="radiogroup" data-l="models"></div><button id="mR" class="ib nv" data-l="mnext"><svg class="i"><use href="#i-fwd"/></svg></button></div>
+   <div class="mi"><p id="mDesc" class="sub"></p><div id="mBars"></div></div></div>
+  <div class="gb" id="gP"><div><h3><label for="cNum" data-t="num"></label></h3><div class="num"><button id="cM" data-l="numm">−</button><input id="cNum" class="pl" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="done"><button id="cP" data-l="nump">+</button></div><p class="note" data-t="numn"></p></div>
   <div><h3 data-t="color"></h3><div class="cols" id="oCol"></div></div></div>
   <div class="cta"><button id="garOk" class="go" data-t="done"></button></div>
  </div>

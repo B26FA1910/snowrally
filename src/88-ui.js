@@ -3,7 +3,7 @@ const TXT={mn:{load:'Ертөнцийг үүсгэж байна…',play:'Ура
  wnum:'Дугаар',wnew:'Өөр ертөнц',peaks:'Уулын өндөр',rough:'Барзгар байдал',steer:'Жолоо',buttons:'Товч',wheel:'Хүрд',slide:'Гулсуур',tilt:'Хазайлт',
  nbuttons:'Зүүн, баруун сумыг дарж эргэнэ.',nwheel:'Жолооны хүрдийг хуруугаараа эргүүлнэ. Бага эргүүлбэл бага эргэнэ.',nslide:'Хуруугаа хажуу тийш гулсуулна. Хол гулсуулах тусам хурц эргэнэ.',ntilt:'Утсаа зүүн, баруун тийш хазайлгана.',
  gas:'Хурд',pedals:'Дөрөө',lever:'Хөшүүрэг',auto:'Автомат',npedals:'Газ, тоормосоо өөрөө гишгэнэ. Дөрөөний дээд хэсэгт дарвал газ ихэснэ.',nlever:'Хөшүүргээр хурдаа тогтооно. Машин тэр хурдаа өөрөө барина.',nauto:'Машин үргэлж хурдална. Та зөвхөн тоормослоно.',
- sens:'Жолооны мэдрэмж',assist:'Замаа барихад туслах',gfx:'График',gauto:'Автомат',high:'Өндөр',mid:'Дунд',low:'Хөнгөн',gfxn:'Тоглоом гацвал «Хөнгөн» гэснийг сонгоорой.',mirror:'Арын толь',unit:'Хурдны нэгж',kmh:'км/ц',mph:'mph',sound:'Дуу',on:'Асаах',off:'Унтраах',color:'Машины өнгө',car:'Машин',num:'Машины дугаар',numn:'Дугаар дээр дарж шууд бичиж болно.',numm:'Дугаарыг багасгах',nump:'Дугаарыг нэмэх',
+ sens:'Жолооны мэдрэмж',assist:'Замаа барихад туслах',gfx:'График',gauto:'Автомат',high:'Өндөр',mid:'Дунд',low:'Хөнгөн',gfxn:'Тоглоом гацвал «Хөнгөн» гэснийг сонгоорой.',mirror:'Арын толь',unit:'Хурдны нэгж',kmh:'км/ц',mph:'mph',sound:'Дуу',on:'Асаах',off:'Унтраах',color:'Машины өнгө',car:'Машин',models:'Машины загвар сонгох',mprev:'Өмнөх машин',mnext:'Дараах машин',gt_m:'Загвар',gt_p:'Өнгө, дугаар',h_v:'Дээд хурд',h_a:'Хурдатгал',h_t:'Эргэлт',h_g:'Наалдац',h_s:'Гүн цас',h_m:'Жин',num:'Машины дугаар',numn:'Дугаар дээр дарж шууд бичиж болно.',numm:'Дугаарыг багасгах',nump:'Дугаарыг нэмэх',
  turbo:'Турбо',gasb:'Газ',brake:'Тоормос',drift:'Дрифт',look:'Арагш харах',reset:'Замд буцах',pause:'Түр зогсоох',go:'Яв!',final:'Сүүлийн тойрог',wrong:'Буруу тийш!',draft:'Ар салхинд орлоо',hour:'Цаг',wx:'Агаар',td_auto:'Цаг: авто',td_dawn:'Өглөө',td_day:'Өдөр',td_dusk:'Орой',td_night:'Шөнө',wx_auto:'Агаар: авто',wx_clear:'Цэлмэг',wx_cloudy:'Үүлэрхэг',wx_snow:'Цастай',wx_fog:'Манантай',wx_storm:'Шуурга',
  steerk:'Жолоо',free:'Чөлөөт харах (дараад чирнэ)',faster:'Хурд нэмэх',slower:'Хурд хасах',space:'Space',mouse:'Хулганы баруун товч',
  paused:'Түр зогссон',cont:'Үргэлжлүүлэх',again:'Дахин уралдах',menu:'Цэс',next:'Дараагийн зам',place:'-р байр',total:'Нийт хугацаа',blap:'Шилдэг тойрог',tsp:'Дээд хурд',record:'Шинэ дээд амжилт!',w1:'Ялалт! Гайхалтай жолоодлоо.',w3:'Тавцанд гарлаа.',w9:'Дахиад оролдоод үзээрэй.',
@@ -13,7 +13,7 @@ en:{load:'Growing the world…',play:'Race',online:'Online',set:'Settings',back:
  wnum:'Number',wnew:'New world',peaks:'Peak height',rough:'Roughness',steer:'Steering',buttons:'Buttons',wheel:'Wheel',slide:'Slider',tilt:'Tilt',
  nbuttons:'Press the left and right arrows.',nwheel:'Turn the steering wheel with your thumb. A small turn is a small steer.',nslide:'Slide your thumb sideways. The further it goes, the sharper you turn.',ntilt:'Lean the phone left and right.',
  gas:'Speed',pedals:'Pedals',lever:'Speed lever',auto:'Automatic',npedals:'You work the gas and the brake. Pressing higher on the pedal gives more gas.',nlever:'Set your speed with the lever and the car holds it.',nauto:'The car always accelerates. You only brake.',
- sens:'Steering sensitivity',assist:'Lane assist',gfx:'Graphics',gauto:'Auto',high:'High',mid:'Medium',low:'Light',gfxn:'If the game stutters, choose Light.',mirror:'Rear mirror',unit:'Speed unit',kmh:'km/h',mph:'mph',sound:'Sound',on:'On',off:'Off',color:'Car colour',car:'Car',num:'Car number',numn:'Tap the number to type your own.',numm:'Lower number',nump:'Higher number',
+ sens:'Steering sensitivity',assist:'Lane assist',gfx:'Graphics',gauto:'Auto',high:'High',mid:'Medium',low:'Light',gfxn:'If the game stutters, choose Light.',mirror:'Rear mirror',unit:'Speed unit',kmh:'km/h',mph:'mph',sound:'Sound',on:'On',off:'Off',color:'Car colour',car:'Car',models:'Choose a car',mprev:'Previous car',mnext:'Next car',gt_m:'Model',gt_p:'Colour, number',h_v:'Top speed',h_a:'Acceleration',h_t:'Turning',h_g:'Grip',h_s:'Deep snow',h_m:'Weight',num:'Car number',numn:'Tap the number to type your own.',numm:'Lower number',nump:'Higher number',
  turbo:'Turbo',gasb:'Gas',brake:'Brake',drift:'Drift',look:'Look back',reset:'Back to the road',pause:'Pause',go:'Go!',final:'Final lap',wrong:'Wrong way!',draft:'Slipstream',hour:'Time',wx:'Weather',td_auto:'Time: auto',td_dawn:'Morning',td_day:'Day',td_dusk:'Evening',td_night:'Night',wx_auto:'Weather: auto',wx_clear:'Clear',wx_cloudy:'Cloudy',wx_snow:'Snowfall',wx_fog:'Fog',wx_storm:'Blizzard',
  steerk:'Steer',free:'Free look (hold and drag)',faster:'Speed up',slower:'Slow down',space:'Space',mouse:'Right mouse button',
  paused:'Paused',cont:'Continue',again:'Race again',menu:'Menu',next:'Next track',place:'',total:'Race time',blap:'Best lap',tsp:'Top speed',record:'New best time!',w1:'You won. Superb driving.',w3:'On the podium.',w9:'Have another go.',
@@ -40,7 +40,7 @@ function drawPick(){const t=track(SET.track),n=lapsOf(t),r=route(t),w=t.id==='wo
  seg('classes',Object.keys(CLASS),k=>nm(CLASS[k]),SET.cls,k=>{SET.cls=k;store();CLS=CLASS[k];drawPick();roomCfg()});$('cDesc').textContent=SET.lang==='mn'?CLASS[SET.cls].dmn:CLASS[SET.cls].den;
  $('play').textContent=inRoom()?tx('done'):tx('play');$('bOn').hidden=inRoom()}
 /* segmented choice, optionally with a picture */
-function seg(id,keys,label,cur,on,icon){const e=$(id);if(e.childElementCount!==keys.length||e.dataset.l!==SET.lang){e.dataset.l=SET.lang;e.innerHTML='';for(const k of keys){const b=document.createElement('button');b.type='button';b.dataset.k=k;if(icon)b.innerHTML=ic(icon(k),'0 0 48 32');b.append(label(k));e.append(b)}}for(const b of e.children){b.setAttribute('aria-pressed',b.dataset.k===String(cur));b.onclick=()=>on(b.dataset.k)}}
+function seg(id,keys,label,cur,on,icon){const e=$(id);if(e.childElementCount!==keys.length||e.dataset.lg!==SET.lang){e.dataset.lg=SET.lang;e.innerHTML='';for(const k of keys){const b=document.createElement('button');b.type='button';b.dataset.k=k;if(icon)b.innerHTML=ic(icon(k),'0 0 48 32');b.append(label(k));e.append(b)}}for(const b of e.children){b.setAttribute('aria-pressed',b.dataset.k===String(cur));b.onclick=()=>on(b.dataset.k)}}
 const pickTrack=(id,scroll)=>{if(SET.track!==id){SET.track=id;store()}drawPick();roomCfg();wantWorld();if(scroll)$('tracks').querySelector(`[data-id=${id}]`)?.scrollIntoView({behavior:calm?'auto':'smooth',inline:'center',block:'nearest'})};
 $('tracks').onclick=e=>{const b=e.target.closest('.tk');if(b)pickTrack(b.dataset.id,true)};
 const stepTrack=d=>pickTrack(TRACKS[(TRACKS.findIndex(t=>t.id===SET.track)+d+TRACKS.length)%TRACKS.length].id,true);$('nL').onclick=()=>stepTrack(-1);$('nR').onclick=()=>stepTrack(1);
@@ -50,7 +50,7 @@ $('pk').onchange=e=>{SET.world.peaks=+e.target.value;store();roomCfg();wantWorld
 
 /* ================= Time of day and weather ================= */
 const whenText=(td,wx)=>[td,wx].map((v,i)=>v==='auto'?'':tx((i?'wx_':'td_')+v).toLowerCase()).filter(Boolean).join(', ');
-function drawWhen(){for(const e of document.querySelectorAll('select[data-w]')){const w=e.dataset.w,list=w==='td'?TODS:WXS;if(e.dataset.l!==SET.lang){e.dataset.l=SET.lang;e.replaceChildren(...list.map(k=>new Option(tx(w+'_'+k),k)))}e.value=SET[w]}}
+function drawWhen(){for(const e of document.querySelectorAll('select[data-w]')){const w=e.dataset.w,list=w==='td'?TODS:WXS;if(e.dataset.lg!==SET.lang){e.dataset.lg=SET.lang;e.replaceChildren(...list.map(k=>new Option(tx(w+'_'+k),k)))}e.value=SET[w]}}
 document.addEventListener('change',e=>{const w=e.target.dataset?.w;if(!w)return;SET[w]=e.target.value;store();drawWhen();for(const b of $('tracks').children){const l=skyOf(track(b.dataset.id));b.style.background=`linear-gradient(${css(l[2])},${css(l[1])} 45%,${css(l[0])})`}drawPick();roomCfg();
  if(!netRace&&!busyW&&worldKey===keyOf(soloCfg()))relight(soloCfg());else wantWorld()});
 
@@ -62,18 +62,36 @@ function drawSet(){const st=['buttons','wheel','slide'];if(tiltOK)st.push('tilt'
  const yn=(id,p)=>seg(id,['1','0'],k=>tx(k==='1'?'on':'off'),SET[p]?1:0,k=>{SET[p]=+k;save()});yn('oAssist','assist');yn('oMirror','mirror');yn('oSound','sound');
  seg('oGfx',['auto','high','mid','low'],k=>tx(k==='auto'?'gauto':k),SET.gfx,k=>{SET.gfx=k;save();setQuality()});seg('oUnit',['kmh','mph'],tx,SET.unit,k=>{SET.unit=k;save()});}
 function save(){store();drawSet();padMode();if(AC)mg.gain.value=SET.sound?.5:0}
-/* ================= Your car: number and colour ================= */
-let garFrom='menu',repT=0;
-function drawGar(){$('bNum').textContent=SET.num;if(document.activeElement!==$('cNum'))$('cNum').value=SET.num;
+/* ================= Your car: model, number and colour ================= */
+let garFrom='menu',repT=0,garT='m';
+/* side view drawn from the same numbers that shape the car */
+function sideOf(sp){const{A,B,C,D,zf,zr,zn,zt,top:t}=sp,P=([z,y])=>z.toFixed(2)+' '+(-y).toFixed(2),o=sp.bump[2]*.8,yb=sp.bump[0]+sp.bump[1],a0=A?A[0]:9,d0=D?D[0]:9,r=.53,pt=[[-zn-o,.50],[-zn-o,yb],[-zn+.02,yb],...t.filter(p=>p[0]>-zn+.04&&p[0]<a0),...(A?[A,[B[0]-.10,B[1]-.05],[B[0]+.08,B[1]],[C[0]-.06,C[1]],[C[0]+.07,C[1]-.07],D]:[]),...t.filter(p=>A&&p[0]>d0+.04&&p[0]<zt-.03),[zt,yb],[zt+o,yb],[zt+o,.50]];
+ let d='M'+pt.map(P).join('L')+[zr,zf].map(z=>`L${P([z+r,.50])}A${r} ${r} 0 0 0 ${P([z-r,.50])}`).join('')+'Z',x='';
+ if(A){const y=Math.max(A[1],D[1])+.07,f=(U,V,h)=>U[0]+(V[0]-U[0])*(h-U[1])/(V[1]-U[1]),e=Math.min(B[1],C[1])-.09;d+='M'+[[f(A,B,y)+.13,y],[f(A,B,e)+.08,e],[f(D,C,e)-.06,e],[f(D,C,y)-.14,y]].map(P).join('L')+'Z';for(const p of sp.pil)x+=`M${P([p-.03,y-.03])}h.06V${(-e-.03).toFixed(2)}h-.06Z`}
+ else x+=`M${P([.92,.9])}V-1.42h-.07V-.9ZM.6-1.27a.155.155 0 1 0-.31 0a.155.155 0 1 0 .31 0ZM.27-.95h.34v-.2h-.34Z`;
+ const w={roof:'M1.2-1.84L1.32-2.02L1.8-2.05V-1.86ZM1.2-1.68h.12L1.5-1.9h-.12Z',double:`M${P([C?C[0]:0,1.74])}l.06-.26l.64-.05v.3ZM${P([C?C[0]:0,C?C[1]:0])}h.16l.12-.16h-.16Z`,high:'M1.62-1.5V-1.68L2.12-1.74V-1.52ZM1.7-1.1h.17L1.96-1.55h-.17Z',lip:C&&`M${P([C[0]-.04,C[1]-.02])}l.36-.03v-.06l-.3-.02Z`,blade:'M1.72-1.2L2.06-1.26v-.05L1.72-1.25ZM1.82-1.05h.12L1.98-1.24h-.12Z',boot:'M1.72-1.09L2.07-1.22V-1.05Z'}[sp.wing];if(w)x+=w;if(sp.rails)x+=`M${P([B[0]+.1,B[1]+.05])}H${(C[0]-.05).toFixed(2)}v-.04H${(B[0]+.1).toFixed(2)}Z`;if(sp.bar)x+=`M${P([B[0]+.08,B[1]+.02])}v-.14h.14v.14Z`;
+ return`<svg viewBox="-2.45 -2.12 4.9 2.14" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/><path d="${x}"/>`+[zf,zr].map(z=>`<path fill-rule="evenodd" d="M${z-.41}-.41a.41.41 0 1 0 .82 0a.41.41 0 1 0-.82 0ZM${z-.2}-.41a.2.2 0 1 0 .4 0a.2.2 0 1 0-.4 0Z"/>`).join('')+'</svg>'}
+const BARS=['v','a','t','g','s','m'],HR=BARS.map(k=>{const l=MODELS.map(m=>m.h[k]);return[Math.min(...l),Math.max(...l)]});
+function drawGar(){$('bNum').textContent=SET.num;if(document.activeElement!==$('cNum'))$('cNum').value=SET.num;const sp=model(SET.md),box=$('models');
+ seg('garTab',['m','p'],k=>tx('gt_'+k),garT,k=>{garT=k;drawGar()});$('gM').hidden=garT!=='m';$('gP').hidden=garT!=='p';
+ if(box.dataset.lg!==SET.lang||!box.childElementCount){box.dataset.lg=SET.lang;box.innerHTML=MODELS.map(m=>`<button type="button" class="mk" role="radio" data-id="${m.id}">${sideOf(m)}<b>${nm(m)}</b></button>`).join('')}
+ for(const b of box.children)b.setAttribute('aria-checked',b.dataset.id===sp.id);$('mDesc').textContent=SET.lang==='mn'?sp.tmn:sp.ten;
+ $('mBars').innerHTML=BARS.map((k,i)=>{const[a,b]=HR[i],u=(sp.h[k]-a)/(b-a),v=Math.round(2+8*(k==='s'?1-u:u));return`<div><span>${tx('h_'+k)}</span><i role="img" aria-label="${v}/10" style="--v:${v*10}%"></i></div>`}).join('');
  $('oCol').innerHTML=PAINT.map((p,i)=>`<button type="button" style="background:${p[0]}" aria-pressed="${i===SET.col}" aria-label="${tx('color')} ${i+1}" data-i="${i}"></button>`).join('')}
+const modelIn=smooth=>$('models').querySelector(`[data-id=${SET.md}]`)?.scrollIntoView({behavior:smooth&&!calm?'smooth':'auto',inline:'center',block:'nearest'}),
+ setModel=id=>{if(id!==SET.md){SET.md=model(id).id;carNew()}modelIn(true)},stepModel=d=>setModel(MODELS[(MODELS.indexOf(model(SET.md))+d+MODELS.length)%MODELS.length].id);
+$('models').onclick=e=>{const b=e.target.closest('.mk');if(b)setModel(b.dataset.id)};$('mL').onclick=()=>stepModel(-1);$('mR').onclick=()=>stepModel(1);
 /* the car on screen changes at once, and so does what others in the room see */
-function carNew(){store();drawGar();if(me&&mode==='menu'){soloCars();toGrid();place(0);trimPlates()}roomMe()}
+function carNew(){store();drawGar();if(me&&mode==='menu'){soloCars();toGrid();place(0);trimPlates();alone()}roomMe()}
+/* only your own car stands in the garage, and it turns; drag it to look from any side */
+const alone=()=>{if(U.uM.value>=9&&mode==='menu')for(const c of cars)c.m.visible=!c.gone&&(c===me||$('gar').hidden)};
+$('gar').addEventListener('pointerdown',e=>{if(e.target===$('gar')){garD=1;$('gar').setPointerCapture(e.pointerId)}});$('gar').addEventListener('pointermove',e=>{if(garD)garA-=e.movementX*.010});for(const t of['pointerup','pointercancel'])$('gar').addEventListener(t,()=>garD=0);
 const setNo=v=>{if(isNo(v)&&v!==SET.num){SET.num=v;carNew()}},stepNo=d=>{$('cNum').blur();setNo(String(((+SET.num+d)%1000+1000)%1000));$('cNum').value=SET.num};
 $('oCol').onclick=e=>{const b=e.target.closest('button');if(b){SET.col=+b.dataset.i;carNew()}};
 $('cNum').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,3);if(e.target.value!==v)e.target.value=v;setNo(v)};$('cNum').onfocus=e=>e.target.select();$('cNum').onblur=()=>{$('cNum').value=SET.num};$('cNum').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 for(const[id,d]of[['cM',-1],['cP',1]]){const b=$(id),stop=()=>{clearTimeout(repT);repT=0};let held=false; /* hold to run through the numbers */
  b.onpointerdown=()=>{held=false;stop();const go=w=>{repT=setTimeout(()=>{held=true;stepNo(d);go(Math.max(45,(w>200?160:w)*.9))},w)};go(380)};b.onpointerup=b.onpointercancel=b.onpointerleave=stop;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{stop();if(!held)stepNo(d);held=false}}
-const openGar=from=>{garFrom=from;drawGar();show('gar')},closeGar=()=>{clearTimeout(repT);show(garFrom);if(garFrom==='net')drawNet();else drawPick()};
+const openGar=from=>{garFrom=from;drawGar();show('gar');modelIn();alone()},closeGar=()=>{clearTimeout(repT);garD=0;show(garFrom);alone();if(garFrom==='net')drawNet();else drawPick()};
 $('bCar').onclick=()=>openGar('menu');$('rCar').onclick=()=>openGar('net');$('garX').onclick=$('garOk').onclick=closeGar;
 $('sens').oninput=e=>{SET.sens=+e.target.value;store()};
 const openSet=from=>{setFrom=from;drawSet();show('set')};$('bSet').onclick=()=>openSet('menu');$('setX').onclick=()=>{show(setFrom);if(setFrom==='pau')pause(true)};
@@ -110,7 +128,8 @@ const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',Ar
 addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)&&e.target.type!=='range')return;const race=mode==='race'||mode==='count';
  if(race){if(e.code==='Escape'||e.code==='KeyP'){pause(!paused);return}if(paused)return;const k=KM[e.code];if(k){key[k]=1;e.preventDefault()}if(e.code==='KeyR'&&!e.repeat)respawn()}
  else if(!$('menu').hidden){if(e.target.type==='range')return;if(e.code==='ArrowLeft'){stepTrack(-1);e.preventDefault()}if(e.code==='ArrowRight'){stepTrack(1);e.preventDefault()}if(e.code==='Enter'&&e.target.tagName!=='BUTTON'&&!$('play').disabled)$('play').click()}
- else if(e.code==='Escape'){if(!$('set').hidden)$('setX').click();else if(!$('net').hidden)$('netX').click()}});
+ else if(!$('gar').hidden&&garT==='m'&&(e.code==='ArrowLeft'||e.code==='ArrowRight')){stepModel(e.code==='ArrowLeft'?-1:1);e.preventDefault()}
+ else if(e.code==='Escape'){if(!$('gar').hidden)closeGar();else if(!$('set').hidden)$('setX').click();else if(!$('net').hidden)$('netX').click()}});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)key[k]=0});
 const freeAll=()=>{for(const k in key)key[k]=0;ptr.clear();padRead()};addEventListener('blur',freeAll);
 

@@ -16,13 +16,15 @@ async function loadWorld(c,quick){while(busyW)await busyW;if(worldKey===keyOf(c)
  try{buildWorld(c);soloCars();toGrid();place(0);U.uC.value.set(me.x,me.z);U.uM.value=0;menuT=0;gate.visible=puffs.visible=marks.visible=false;cars.forEach(k=>k.m.visible=false);if(quick||calm){settle();menuT=9}camera(1,true)}
  finally{busyW=null;$('load').hidden=true;$('play').disabled=false;done()}}
 function wantWorld(){clearTimeout(wantT);if(netRace)return;wantT=setTimeout(()=>{if(mode==='menu'||mode==='over'){mode='menu';loadWorld(soloCfg())}},320)}
-function settle(){U.uM.value=9;wires.forEach(w=>w.visible=false);casters.forEach(o=>o.castShadow=true);gate.visible=marks.visible=puffs.visible=true;cars.forEach(c=>c.m.visible=!c.gone)}
+function settle(){U.uM.value=9;wires.forEach(w=>w.visible=false);casters.forEach(o=>o.castShadow=true);gate.visible=marks.visible=puffs.visible=true;cars.forEach(c=>c.m.visible=!c.gone);alone()}
 
 /* ================= Race flow ================= */
-const botDef=(i,n,ci,slot,num)=>({kind:'bot',ci,num,name:SET.lang==='mn'?NAMES[i]:LATIN[i],slot,p:lerp(CLS.p[1],CLS.p[0],n>1?i/(n-1):.5)});
-function soloCars(){const n=CLS.n,free=PAINT.map((_,i)=>i).filter(i=>i!==SET.col),list=[],no=botNums([SET.num]);for(let i=0;i<n;i++)list.push(botDef(i,n,free[i],i,no[i]));list.push({kind:'me',ci:SET.col,num:SET.num,name:SET.lang==='mn'?'Та':'You',slot:n});setCars(list);cars.forEach(tag)}
+/* rivals drive a different mix of cars on every track, the same mix on everyone's screen */
+const botCars=()=>{const k=[...TR.id].reduce((a,c)=>a+c.charCodeAt(0),0);return MODELS.map((_,i)=>MODELS[(k+i*3)%MODELS.length])};
+const botDef=(i,n,ci,slot,num,sp)=>({kind:'bot',ci,num,sp,name:SET.lang==='mn'?NAMES[i]:LATIN[i],slot,p:lerp(CLS.p[1],CLS.p[0],n>1?i/(n-1):.5)});
+function soloCars(){const n=CLS.n,free=PAINT.map((_,i)=>i).filter(i=>i!==SET.col),list=[],no=botNums([SET.num]),me1=model(SET.md),bc=botCars().filter(m=>m!==me1);for(let i=0;i<n;i++)list.push(botDef(i,n,free[i],i,no[i],bc[i]));list.push({kind:'me',ci:SET.col,sp:me1,num:SET.num,name:SET.lang==='mn'?'Та':'You',slot:n});setCars(list);cars.forEach(tag)}
 let cdN=0;function countdown(){mode='count';cd=3.6;cdN=0;paused=false;$('msg').style.fontSize='';say('',0);freeAll();pad.set=0;if(me)cars.forEach(tag)}
-async function start(){audio();netRace=false;await loadWorld(soloCfg());LAPS=lapsOf(TR);CLS=CLASS[SET.cls];genSpeeds();settle();soloCars();toGrid();hudCars();countdown();show('hud');place(0);camera(1,true);document.activeElement?.blur()}
+async function start(){audio();netRace=false;await loadWorld(soloCfg());LAPS=lapsOf(TR);CLS=CLASS[SET.cls];genSpeeds();settle();soloCars();moldAll();toGrid();hudCars();countdown();show('hud');place(0);camera(1,true);document.activeElement?.blur()}
 function finish(){const p=rank(me);me.fin=clock;mode='over';overT=0;if(netRace)tell({f:[net.loaded,r2(clock)]});const k=bestKey(),b=SET.best[k],rec=!netRace&&(!b||clock<b);if(rec){SET.best[k]=r2(clock);store()}
  $('fp').textContent=placeTx(p);$('fn').textContent=rec&&b?tx('record'):tx(p===1?'w1':p<4?'w3':'w9');$('f1').textContent=time(clock);$('f2').textContent=time(bestLap||clock);const[q,u]=unit();$('f3').textContent=Math.round(top*q)+' '+u;
  $('fA').textContent=netRace?tx('toroom'):tx('again');$('fN').hidden=$('fM').hidden=netRace;standings();[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.35),i*130));clock+=0;show('fin')}
@@ -44,7 +46,7 @@ function mirPlace(){const w=Math.min(300,port?VW-182:VW*.4),h=w/3.5,x=port?114+(
 /* ================= Loop ================= */
 let simT=0;function step(dt){hitT-=dt;if(freeze>0){freeze-=dt;dt*=.35} /* the blink of a hard impact */
  U.uT.value+=dt;padStep(dt);if(!me)return;
- if(mode==='menu'){menuT+=dt;if(U.uM.value<9){U.uM.value=Math.max(0,menuT-.7)*.95;if(U.uM.value>3.2)settle()}puffStep(dt);camera(dt);return}
+ if(mode==='menu'){menuT+=dt;if(menuT>4||!$('gar').hidden)moldNext(dt);if(U.uM.value<9){U.uM.value=Math.max(0,menuT-.7)*.95;if(U.uM.value>3.2)settle()}puffStep(dt);camera(dt);return}
  if(paused&&!netRace)return;
  if(mode==='hold'){place(dt);camera(dt);hud(dt);return}
  if(mode==='count'){cd=netRace?clamp((net.t0-performance.now())/1000+.6,0,3.6):cd-dt;const n=Math.ceil(cd-.6);if(n!==cdN&&n>0){cdN=n;say(n,1);tone(440,.2)}readInput(0);if(cd<=.6){mode='race';clock=0;lapT=0;say(tx('go'),.9);tone(880,.5)}}
@@ -52,7 +54,7 @@ let simT=0;function step(dt){hitT-=dt;if(freeze>0){freeze-=dt;dt*=.35} /* the bl
   if(netRace&&!net.host&&!net.solo&&performance.now()-net.bT>2600)net.solo=true;let b=0;for(const c of cars){if(c.gone)continue;if(c.kind==='bot'){const i=b++;if(netRace&&!net.host&&!net.solo)botMove(c,i,dt);else{rival(c,dt);if(!c.fin&&c.s>=L*LAPS)c.fin=clock}}else if(c.kind==='net')netMove(c,dt)}
   drive(me,dt);contact();top=Math.max(top,me.v);if(mode==='race'&&me.s>=L*LAPS)finish();if(mode==='over'){overT+=dt;simT+=dt;if(simT>.5){simT=0;standings()}}}
  place(dt);camera(dt);if(mode!=='over')hud(dt)}
-let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CLASS,LODS,rank,start,loadWorld,soloCfg,pickTrack,useQ,QUAL,show,netStep,rp,rc,marks,S,RN,locate,ground,surf,PY,BK,pp,get me(){return me},get cars(){return cars},get L(){return L},get LAPS(){return LAPS},get mode(){return mode},get clock(){return clock},get q(){return[step0,pr,NEAR]},set auto(v){auto=v},set noRand(v){},lane:0,get RW(){return RW},hold:false,nodraw:false};
+let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CLASS,MODELS,carBody,setModel:(c,sp)=>{c.sp=sp;paintCar(c.m,c.ci,c.num,sp);carLod(c.m,1);carLod(c.m,0);c.snow=.06;cake(c,0);c.m.u.uS.value=.06},rank,start,loadWorld,soloCfg,pickTrack,useQ,QUAL,show,netStep,rp,rc,marks,S,RN,locate,ground,surf,PY,BK,pp,get me(){return me},get cars(){return cars},get L(){return L},get LAPS(){return LAPS},get mode(){return mode},get clock(){return clock},get q(){return[step0,pr,NEAR]},set auto(v){auto=v},set noRand(v){},lane:0,get RW(){return RW},hold:false,nodraw:false};
 function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;netStep(Math.min(raw,.2));if(dbg.hold||document.hidden)return;let d=Math.min(raw,netRace?.3:.1);while(d>1e-4){const h=Math.min(d,1/60);step(h);d-=h}
  engine();if(dbg.nodraw)return;draw();watch(raw)}
 applyLang();padMode();setQuality();$('load').hidden=false;$('tracks').querySelector('[aria-checked=true]')?.scrollIntoView({inline:'center',block:'nearest'});
