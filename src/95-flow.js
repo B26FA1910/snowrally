@@ -2,12 +2,12 @@
 const LAND0={peaks:1,rough:.5,open:104,rw:5.3,bank:1,lump:1,trees:1,mix:[.7,.2,.1],bare:0,grip:1,roll:.75};let worldKey='',busyW=null,wantT=0;
 const soloCfg=()=>({tr:SET.track,sd:SET.world.seed,pk:SET.world.peaks,ro:SET.world.rough,cl:SET.cls,lp:lapsOf(track(SET.track)),td:SET.td,wx:SET.wx});
 const keyOf=c=>c.tr==='world'?`world|${c.sd}|${c.pk}|${c.ro}`:c.tr;
-function genSpeeds(){VT.length=0;for(let i=0;i<N;i++)VT.push(Math.min(VMAX*.97,Math.sqrt(25*GRIP()/Math.max(.001,Math.abs(KA[i])))));for(let i=2*N-1;i>=0;i--){const v=VT[(i+1)%N];VT[i%N]=Math.min(VT[i%N],Math.sqrt(v*v+2*13*GRIP()*DS))}}
+function genSpeeds(){VT.length=0;for(let i=0;i<N;i++)VT.push(Math.min(VMAX*.97,Math.sqrt(LATG*GRIP()/Math.max(.001,Math.abs(KA[i])))));for(let i=2*N-1;i>=0;i--){const v=VT[(i+1)%N];VT[i%N]=Math.min(VT[i%N],Math.sqrt(v*v+2*STOP*GRIP()*DS))}}
 const frame2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0))));
 function buildWorld(c){WG.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose()});WG.clear();wires.length=casters.length=rocks.length=knocks.length=0;
  TR=track(c.tr);LAND={...LAND0,...TR.land};if(TR.id==='world'){LAND.peaks=c.pk;LAND.rough=c.ro}WSEED=c.sd;seed=TR.id==='world'?c.sd:TR.seed;RW=LAND.rw;WALL=RW+(LAND.lake?11:6.6);CLS=CLASS[c.cl];
  U.uLake.value.set(LAND.lake?LAND.lake.y:0,LAND.lake?1:0,0);U.uBare.value.set(LAND.bare,0,0);U.uGlass.value=.55;U.uRLo.value.set(...(LAND.bare>.3?[.16,.118,.08]:[.125,.135,.158]));litKey=(c.td||'auto')+(c.wx||'auto');setLight(lightFor(TR,seed,c.td,c.wx));
- rnd=rng(seed);shuffle();genTrack();genHeight();if(LAND.lake)genCracks();pickSun(LT);genTerrain();genRoad();genScatter();genRoadside();genGate();genLight();genTreeMap();nightly();mapBase();worldKey=keyOf(c)}
+ rnd=rng(seed);shuffle();genTrack();genHeight();if(LAND.lake)genCracks();pickSun(LT);genTerrain();genRoad();genScatter();genRoadside();genRails();genGate();genLight();genTreeMap();nightly();mapBase();worldKey=keyOf(c)}
 /* another hour or other weather over the same land: only the light is worked out again */
 let litKey='';function relight(c){const k=(c.td||'auto')+(c.wx||'auto');if(k===litKey)return;litKey=k;setLight(lightFor(TR,seed,c.td,c.wx));pickSun(LT);genLight();genTreeMap();nightly()}
 /* returns when the asked-for world is standing; quick skips the paper intro */
@@ -52,9 +52,9 @@ let simT=0;function step(dt){hitT-=dt;if(freeze>0){freeze-=dt;dt*=.35} /* the bl
  if(mode==='count'){cd=netRace?clamp((net.t0-performance.now())/1000+.6,0,3.6):cd-dt;const n=Math.ceil(cd-.6);if(n!==cdN&&n>0){cdN=n;say(n,1);tone(440,.2)}readInput(0);if(cd<=.6){mode='race';clock=0;lapT=0;say(tx('go'),.9);tone(880,.5)}}
  else{const dc=netRace?Math.max(0,(performance.now()-net.t0)/1000-clock):dt;clock+=dc;if(mode==='race')lapT+=dc; /* online the clock is real time, the same for everyone */
   if(netRace&&!net.host&&!net.solo&&performance.now()-net.bT>2600)net.solo=true;let b=0;for(const c of cars){if(c.gone)continue;if(c.kind==='bot'){const i=b++;if(netRace&&!net.host&&!net.solo)botMove(c,i,dt);else{rival(c,dt);if(!c.fin&&c.s>=L*LAPS)c.fin=clock}}else if(c.kind==='net')netMove(c,dt)}
-  drive(me,dt);contact();top=Math.max(top,me.v);if(mode==='race'&&me.s>=L*LAPS)finish();if(mode==='over'){overT+=dt;simT+=dt;if(simT>.5){simT=0;standings()}}}
+  drive(me,dt);contact();for(const c of cars)if(!c.gone&&(c===me||c.free&&owned(c)))barrier(c,dt);top=Math.max(top,me.v);if(mode==='race'&&me.s>=L*LAPS)finish();if(mode==='over'){overT+=dt;simT+=dt;if(simT>.5){simT=0;standings()}}}
  place(dt);camera(dt);if(mode!=='over')hud(dt)}
-let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CLASS,MODELS,carBody,setModel:(c,sp)=>{c.sp=sp;paintCar(c.m,c.ci,c.num,sp);carLod(c.m,1);carLod(c.m,0);c.snow=.06;cake(c,0);c.m.u.uS.value=.06},rank,start,loadWorld,soloCfg,pickTrack,useQ,QUAL,show,netStep,rp,rc,marks,S,RN,locate,ground,surf,PY,BK,pp,get me(){return me},get cars(){return cars},get L(){return L},get LAPS(){return LAPS},get mode(){return mode},get clock(){return clock},get q(){return[step0,pr,NEAR]},set auto(v){auto=v},set noRand(v){},lane:0,get RW(){return RW},hold:false,nodraw:false};
+let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CLASS,MODELS,carBody,runs,railAt,KA,VT,pose:(i,l)=>[at(PX,i*DS)-at(TZ,i*DS)*l,at(PZ,i*DS)+at(TX,i*DS)*l,yawAt(i*DS)],get RAIL(){return RAIL},setModel:(c,sp)=>{c.sp=sp;paintCar(c.m,c.ci,c.num,sp);carLod(c.m,1);carLod(c.m,0);c.snow=.06;cake(c,0);c.m.u.uS.value=.06},rank,start,loadWorld,soloCfg,pickTrack,useQ,QUAL,show,netStep,rp,rc,marks,S,RN,locate,ground,surf,PY,BK,pp,get me(){return me},get cars(){return cars},get L(){return L},get LAPS(){return LAPS},get mode(){return mode},get clock(){return clock},get q(){return[step0,pr,NEAR]},set auto(v){auto=v},set noRand(v){},lane:0,get RW(){return RW},hold:false,nodraw:false};
 function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;netStep(Math.min(raw,.2));if(dbg.hold||document.hidden)return;let d=Math.min(raw,netRace?.3:.1);while(d>1e-4){const h=Math.min(d,1/60);step(h);d-=h}
  engine();if(dbg.nodraw)return;draw();watch(raw)}
 applyLang();padMode();setQuality();$('load').hidden=false;$('tracks').querySelector('[aria-checked=true]')?.scrollIntoView({inline:'center',block:'nearest'});

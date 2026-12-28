@@ -39,7 +39,7 @@ function genCamps(spot,surfY){camps=[];glows.length=0;const P=LAND.props||{},ger
   const fl=[],kh=['#2a6fd6','#2a6fd6','#1f5fc4','#3b86e6','#e9b93a','#2a6fd6','#f2f4f6','#2f9a5b'];for(let i=0;i<16;i++)fl.push([x+(r()-.5)*1.3,y+1.2+r()*.9,z+(r()-.5)*1.3,r()*6,.34+r()*.2,1.6]);inst(FLAGG,once('flag',()=>fx(new T.MeshLambertMaterial({color:'#fff',side:T.DoubleSide}),'thing',{vert:'flag',key:'f'})),fl,kh)}}
 /* poles and signs ride on the finished snow surface */
 function genRoadside(){const P=[],SR=[],SL=[],put=(a,s,l,yaw,k=1)=>{const x=at(PX,s)-at(TZ,s)*l,z=at(PZ,s)+at(TX,s)*l;a.push([x,surf(x,z,l,at(PY,s),at(BK,s))-.12,z,yaw,k])};
- for(let s=16;s<L-8;s+=22)for(const d of[1,-1])put(P,s+(d>0?0:4),d*(RW+.85),yawAt(s));
+ for(let s=16;s<L-8;s+=22)for(const d of[1,-1]){const q=s+(d>0?0:4);if(!railAt(Math.round(q/DS),d)&&!railAt(Math.round(q/DS)+2,d)&&!railAt(Math.round(q/DS)-2,d))put(P,q,d*(RW+.85),yawAt(s))}
  for(let k=0;k<P.length;k+=26){const m=inst(POLEG,propM(),P.slice(k,k+26));for(let i=0;i<m.count;i++){const o=new T.Matrix4();m.getMatrixAt(i,o);knocks.push({m,i,o,x:P[k+i][0],y:P[k+i][1],z:P[k+i][2],down:false})}}
  /* arrow boards on the outside of every real corner */
  for(let s=20;s<L-20;){const c=at(KA,s);if(Math.abs(c)>.0145){const d=Math.sign(c);let e=s;while(e<L&&at(KA,e)*d>.010)e+=2;const n=clamp(Math.round((e-s)/17),1,5);for(let i=0;i<=n;i++){const q=s+(e-s)*(i+.3)/(n+.6);put(d>0?SR:SL,q,-d*(RW+2.7),yawAt(q)+d*-.55,.92)}s=e+16}else s+=3}
@@ -52,6 +52,20 @@ function genRoadside(){const P=[],SR=[],SL=[],put=(a,s,l,yaw,k=1)=>{const x=at(P
  {const m=[],f=[],r=rng(4);for(let i=0;i<34;i++){const s=-34+r()*76,d=i%2?1:-1,l=d*(RW+8+r()*2.2);put(m,s,l,yawAt(s)+d*Math.PI/2+(r()-.5)*.6,.92+r()*.16)}for(let i=0;i<8;i++)for(const d of[1,-1])put(f,-26+i*8,d*(RW+3.4),yawAt(0)+(d>0?0:Math.PI),1);
   inst(MANG,once('man',()=>fx(new T.MeshLambertMaterial({vertexColors:true}),'thing',{key:'m',vedit:v=>v.replace('#include <color_vertex>','vColor=color.r>.99?instanceColor:color;')})),m,jacket);
   inst(FLAGG,once('flag',()=>fx(new T.MeshLambertMaterial({color:'#fff',side:T.DoubleSide}),'thing',{vert:'flag',key:'f'})),f,['#ea6410','#1f4f9a','#f2f4f6']);inst(FLAGP,once('pole',()=>fx(new T.MeshLambertMaterial({color:'#2b3038'}),'thing')),f)}}
+/* ---- crash barriers: a steel W-beam on posts against the snowbank, red and white plastic blocks on lake ice ---- */
+const RPOST=(()=>{const m=new Mesher();m.box(.075,.20,0,.09,1.06,.13,'#7f878e');m.box(.02,.60,0,.05,.22,.10,'#8d959c');return m.build()})(),RREF=(()=>{const m=new Mesher();m.box(-.085,.60,0,.012,.06,.10,'#e8252b');m.box(.07,.755,0,.10,.05,.14,'#f4f7fb');return m.build()})(),
+ BLOCK=(()=>{const m=new Mesher();m.fr(0,.16,[.29,-.93,.93],[.29,-.93,.93],'#ffffff');m.fr(.16,.40,[.29,-.93,.93],[.15,-.93,.93],'#ffffff');m.fr(.40,.84,[.15,-.93,.93],[.11,-.93,.93],'#ffffff');m.box(0,.20,-.94,.30,.36,.02,'#20262e');return m.build()})(),
+ BEAM=[[.012,.445],[-.004,.455],[-.076,.497],[-.082,.535],[-.012,.580],[-.012,.606],[-.082,.651],[-.076,.689],[-.004,.731],[.012,.742]];
+function genRails(){for(const[d,i0,c,ice]of runs){const pos=(j,l)=>{const s=(i0+j)*DS;return[at(PX,s)-at(TZ,s)*l,at(PZ,s)+at(TX,s)*l]},gy=j=>at(PY,(i0+j)*DS)+.02,yw=j=>yawAt((i0+j)*DS);
+  if(ice){const a=[];for(let j=0;j<c;j++){const l=d*(RAIL+.29),[x,z]=pos(j,l);a.push([x,surf(x,z,l,gy(j)-.02,at(BK,(i0+j)*DS))-.03,z,yw(j)])}inst(BLOCK,propM(),a,['#d8262c','#f3f5f7']);continue}
+  /* both ends bend back from the road and sink into the snow */
+  const m=new Mesher(),end=j=>sm(-.2,3.2,Math.min(j,c-1-j)),P=(j,[o,y])=>{const e=end(j),l=d*(RAIL+o+(1-e)*(1-e)*.9),[x,z]=pos(j,l);return[x,gy(j)+y-(1-e)*.62,z]},n=c-1,k0=['#a4acb3','#b1b9bf','#9aa2a9'];
+  for(let j=0;j<n;j++){for(let q=0;q<BEAM.length-1;q++){const a=P(j,BEAM[q]),b=P(j+1,BEAM[q]),e=P(j+1,BEAM[q+1]),f=P(j,BEAM[q+1]),t=k0[(j>>1)%3];d>0?m.quad(a,f,e,b,t):m.quad(a,b,e,f,t)}
+   /* snow lying along the top */
+   const h=i=>.030+.045*Math.abs(noise((i0+i)*.9+d*31,4.2)),T0=[[-.075,.690],[-.055,0],[.0,0],[.03,.742]],S=(i,q)=>q===1?P(i,[-.052,.728+h(i)*.7]):q===2?P(i,[.004,.746+h(i)]):P(i,T0[q]);
+   for(let q=0;q<3;q++){const a=S(j,q),b=S(j+1,q),e=S(j+1,q+1),f=S(j,q+1);d>0?m.quad(a,f,e,b,'#eef2f8'):m.quad(a,b,e,f,'#eef2f8')}}
+  const g=new T.Mesh(m.build(40),once('beam',()=>fx(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),'thing',{key:'bm'})));g.castShadow=g.receiveShadow=true;WG.add(g);casters.push(g);
+  const po=[],re=[];for(let j=2;j<c-2;j++){const l=d*RAIL,[x,z]=pos(j,l),y=gy(j),a=yw(j)+(d>0?Math.PI:0);po.push([x,y,z,a]);if(j%2===0)re.push([x,y,z,a])}if(po.length)inst(RPOST,propM(),po);if(re.length)inst(RREF,propM(),re)}}
 /* ---- inflatable start arch ---- */
 const gate=new T.Group();S.add(gate);let gateFor='';
 function genGate(){const key=RW+SET.lang;gate.position.set(PX[0],PY[0],PZ[0]);gate.rotation.y=yawAt(0);if(gateFor===key)return;gateFor=key;gate.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});gate.clear();

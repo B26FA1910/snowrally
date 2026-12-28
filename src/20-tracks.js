@@ -21,7 +21,7 @@ const TRACKS=[
  {id:'khangai',mn:'Хангай',en:'Khangai',tmn:'Шөнийн ой, туйлын туяа, машины гэрэл',ten:'Night forest, northern lights, headlights',light:'night',laps:2,rate:3,seed:31,
   pts:[[-300,60],[-330,-110],[-230,-250],[-80,-200],[10,-300],[170,-330],[270,-230],[210,-100],[310,0],[290,150],[150,190],[90,90],[-30,70],[-60,200],[-170,270],[-300,210]],
   land:{peaks:.9,trees:1.25,mix:[.8,.16,.04],props:{ger:3,ovoo:0}}},
- {id:'gobi',mn:'Говь',en:'Gobi',tmn:'Цасан шуурга, урт шулуун, үсрэлт',ten:'Blizzard, long straights and jumps',light:'storm',laps:1,rate:3,seed:911,
+ {id:'gobi',mn:'Говь',en:'Gobi',tmn:'Цасан шуурга, урт шулуун, намхан давирхай',ten:'Blizzard, long straights and low rises',light:'storm',laps:1,rate:3,seed:911,
   pts:[[-520,120],[-500,-60],[-360,-180],[-80,-240],[200,-330],[420,-390],[520,-300],[480,-160],[300,-100],[230,10],[330,110],[500,160],[510,300],[380,380],[150,330],[-60,220],[-200,250],[-300,370],[-440,330]],
   el:[6,10,17,12,20,14,9,15,22,16,10,8],crest:[[.16,2.3],[.27,2.6],[.62,2.2],[.80,2.4]],land:{peaks:.42,rough:.38,open:118,rw:6.2,trees:.035,mix:[0,1,0],bank:.5,lump:.42,bare:.62,shrubs:1,grip:.94,props:{ger:4,ovoo:1}}},
  {id:'otgon',mn:'Отгонтэнгэр',en:'Otgontenger',tmn:'Үүрийн туяа, манантай хөндий, огцом уруу',ten:'Dawn light, misty valley, steep descents',light:'dawn',laps:1,rate:4,seed:420,
@@ -65,12 +65,26 @@ function route(t,sd){const seed=t.id==='world'?sd||SET.world.seed:t.seed,key=t.i
 /* ================= The current track, sampled every ~2 m ================= */
 let TR=TRACKS[0],LAND={},LT=LIGHT.gold,L=0,N=0,DS=2,RW=5.3,WALL=11.9,seed=56;
 const PX=[],PZ=[],PY=[],TX=[],TZ=[],KA=[],VT=[],BK=[];
+/* crash barriers: RS says on which side of each sample one stands (1 left, 2 right, seen as l>0 and l<0), runs is the list [side, first sample, how many, steel or plastic] */
+let RS=new Uint8Array(1),RAIL=5.72;const runs=[];
 const at=(A,s)=>{s=((s/DS)%N+N)%N;const i=s|0;return lerp(A[i],A[(i+1)%N],s-i)};
 const yawAt=s=>Math.atan2(-at(TX,s),-at(TZ,s));
 /* periodic Catmull-Rom through evenly spaced heights */
 const loopAt=(a,f)=>{const n=a.length,x=((f%1)+1)%1*n,i=x|0,t=x-i,p=k=>a[(i+k+n)%n];return .5*(2*p(0)+(p(1)-p(-1))*t+(2*p(-1)-5*p(0)+4*p(1)-p(2))*t*t+(3*p(0)-p(-1)-3*p(1)+p(2))*t*t*t)};
 /* 1 on the lake, 0 on land */
 function lakeAt(x,z){const k=LAND.lake;if(!k)return 0;const e=k.e;let m=1-sm(.9,1.02,Math.hypot((x-e[0])/e[2],(z-e[1])/e[3])+.16*noise(x/120+3,z/120));for(const[a,b,r]of k.isles)m*=sm(r*.74,r*1.1,Math.hypot(x-a,z-b)+r*.3*noise(x/60,z/60+9));return m}
+/* a barrier on the outside of every sharp corner, from a little before it to a little after */
+function setRails(){const n=N,mod=i=>((i%n)+n)%n;RS=new Uint8Array(n);RAIL=RW+.42;runs.length=0;const on=[new Uint8Array(n),new Uint8Array(n)];
+ for(let i=0;i<n;i++){const k=KA[i];if(Math.abs(k)<.0150)continue;const d=Math.sign(k),w=on[d>0?1:0];let a=i,b=i;while(KA[mod(a-1)]*d>.007&&i-a<40)a--;while(KA[mod(b+1)]*d>.007&&b-i<40)b++;for(let j=a-5;j<=b+5;j++)w[mod(j)]=1}
+ for(const h of[0,1]){const w=on[h];let o=0;while(o<n&&w[o])o++;if(o===n)continue;for(let j=0;j<n;){const i=mod(o+j);if(!w[i]){j++;continue}let c=0;while(j+c<n&&w[mod(o+j+c)])c++;const ice=BK[mod(i+(c>>1))]<.5;
+   /* small gaps are closed, so a barrier never ends in the middle of a bend */
+   const p=runs.at(-1);if(p&&p[0]===(h?-1:1)&&p[3]===ice&&i-(p[1]+p[2])>=0&&i-(p[1]+p[2])<8)p[2]=i+c-p[1];else runs.push([h?-1:1,i,c,ice]);j+=c}}
+ for(const[d,i,c]of runs)for(let j=1;j<c-1;j++)RS[mod(i+j)]|=d>0?1:2}
+const railAt=(i,l)=>RS[((i%N)+N)%N]&(l>0?1:2);
+/* No crest may be sharp enough to throw a car at full speed, and no dip sharp enough to slam it: wherever the road bends too quickly up or down, the height is spread over its neighbours.
+   What is left at top speed is a light moment over a crest, never a flight. */
+const CREST=.0044,DIP=.0065;
+function evenOut(){const n=N,w=DS*DS;for(let q=0;q<3000;q++){let bad=0;for(let i=0;i<n;i++){const a=(i+n-1)%n,b=(i+1)%n,k=(PY[a]-2*PY[i]+PY[b])/w,e=k<-CREST?k+CREST:k>DIP?k-DIP:0;if(e){const d=e*w*.25;PY[i]+=d*1.0;PY[a]-=d*.5;PY[b]-=d*.5;if(Math.abs(e)>2e-4)bad++}}if(!bad)break}}
 function genTrack(){
  const c=route(TR,WSEED).c;L=c.getLength();N=Math.round(L/2);DS=L/N;for(const a of[PX,PZ,PY,TX,TZ,KA,VT,BK])a.length=0;
  const pt=c.getSpacedPoints(N).slice(0,N),n=N,mod=i=>((i%n)+n)%n;
@@ -81,12 +95,14 @@ function genTrack(){
  const w=26,raw=PX.map((x,i)=>{const f=(i+o)/n;let y=TR.el?loopAt(TR.el,f)+(LAND.lake?0:7*fbm(x/170+4,PZ[i]/170,2)):16+34*fbm(x/300+4,PZ[i]/300,2);if(LAND.lake)y=lerp(LAND.lake.y+2.6+3*fbm(x/90,PZ[i]/90,2),LAND.lake.y,lakeAt(x,PZ[i]));return y}),ww=LAND.lake?9:w;
  for(let i=0;i<n;i++){let s=0;for(let j=-ww;j<=ww;j++)s+=raw[mod(i+j)];let y=s/(2*ww+1)+LAND.roll*Math.sin(i/n*Math.PI*2*Math.round(L/117))*sm(20,60,Math.min(i,n-i));
   for(const[f,h]of TR.crest||[]){let d=(((f-(i+o)/n)%1)+1.5)%1-.5;d*=L;y+=h*(d>0?Math.exp(-((d/21)**2)):Math.exp(-((d/11)**2)))}
-  if(LAND.lake&&lakeAt(PX[i],PZ[i])>.97)y=LAND.lake.y;PY.push(y);BK.push(LAND.lake?1-sm(.55,.95,lakeAt(PX[i],PZ[i])):1);
+  if(LAND.lake)y=lerp(y,LAND.lake.y,sm(.55,.95,lakeAt(PX[i],PZ[i])));PY.push(y);BK.push(LAND.lake?1-sm(.55,.95,lakeAt(PX[i],PZ[i])):1);
   const a=mod(i+1),b=mod(i-1),tx=PX[a]-PX[b],tz=PZ[a]-PZ[b],l=Math.hypot(tx,tz);TX.push(tx/l);TZ.push(tz/l)}
+ evenOut();
  for(let i=0;i<n;i++){const a=mod(i+3),b=mod(i-3);KA.push((TX[b]*TZ[a]-TZ[b]*TX[a])/(6*DS))} /* + is a right-hander */
+ setRails();
  /* fastest speed the corner ahead allows, braking included */
- for(let i=0;i<n;i++)VT.push(Math.min(VMAX*.97,Math.sqrt(25*GRIP()/Math.max(.001,Math.abs(KA[i])))));
- for(let i=2*n-1;i>=0;i--){const v=VT[(i+1)%n];VT[i%n]=Math.min(VT[i%n],Math.sqrt(v*v+2*13*GRIP()*DS))}}
+ for(let i=0;i<n;i++)VT.push(Math.min(VMAX*.97,Math.sqrt(LATG*GRIP()/Math.max(.001,Math.abs(KA[i])))));
+ for(let i=2*n-1;i>=0;i--){const v=VT[(i+1)%n];VT[i%n]=Math.min(VT[i%n],Math.sqrt(v*v+2*STOP*GRIP()*DS))}}
 
 /* ================= Height field: ridged peaks with the road carved in ================= */
 const HALF=640,CELL=5,G=HALF*2/CELL+1,H=new Float32Array(G*G),D=new Float32Array(G*G),RI=new Int32Array(G*G),RY=new Float32Array(G*G),RW2=new Float32Array(G*G);
