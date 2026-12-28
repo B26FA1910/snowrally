@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "snowrally",
+  "compatibility_date": "2026-12-01",
+  // the whole game is one static page
+  "assets": { "directory": "./public" }
+}

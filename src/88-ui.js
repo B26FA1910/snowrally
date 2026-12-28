@@ -1,0 +1,124 @@
+/* ================= Words ================= */
+const TXT={mn:{load:'Ертөнцийг үүсгэж байна…',play:'Уралдах',online:'Онлайн',set:'Тохиргоо',back:'Буцах',less:'Цөөлөх',more:'Нэмэх',prev:'Өмнөх зам',nextt:'Дараах зам',tracks:'Зам сонгох',laps:'тойрог',lap:'Тойрог',km:'км',best:'Шилдэг',
+ wnum:'Дугаар',wnew:'Өөр ертөнц',peaks:'Уулын өндөр',rough:'Барзгар байдал',steer:'Жолоо',buttons:'Товч',wheel:'Хүрд',slide:'Гулсуур',tilt:'Хазайлт',
+ nbuttons:'Зүүн, баруун сумыг дарж эргэнэ.',nwheel:'Жолооны хүрдийг хуруугаараа эргүүлнэ. Бага эргүүлбэл бага эргэнэ.',nslide:'Хуруугаа хажуу тийш гулсуулна. Хол гулсуулах тусам хурц эргэнэ.',ntilt:'Утсаа зүүн, баруун тийш хазайлгана.',
+ gas:'Хурд',pedals:'Дөрөө',lever:'Хөшүүрэг',auto:'Автомат',npedals:'Газ, тоормосоо өөрөө гишгэнэ. Дөрөөний дээд хэсэгт дарвал газ ихэснэ.',nlever:'Хөшүүргээр хурдаа тогтооно. Машин тэр хурдаа өөрөө барина.',nauto:'Машин үргэлж хурдална. Та зөвхөн тоормослоно.',
+ sens:'Жолооны мэдрэмж',assist:'Замаа барихад туслах',gfx:'График',gauto:'Автомат',high:'Өндөр',mid:'Дунд',low:'Хөнгөн',gfxn:'Тоглоом гацвал «Хөнгөн» гэснийг сонгоорой.',mirror:'Арын толь',unit:'Хурдны нэгж',kmh:'км/ц',mph:'mph',sound:'Дуу',on:'Асаах',off:'Унтраах',color:'Машины өнгө',car:'Машин',num:'Машины дугаар',numn:'Дугаар дээр дарж шууд бичиж болно.',numm:'Дугаарыг багасгах',nump:'Дугаарыг нэмэх',
+ keys:'Гар дээр: сум эсвэл WASD жолоодно, Space дрифт, Shift турбо, C арагш харна, R замд буцна, Esc түр зогсооно.',turbo:'Турбо',gasb:'Газ',brake:'Тоормос',drift:'Дрифт',look:'Арагш харах',reset:'Замд буцах',pause:'Түр зогсоох',go:'Яв!',final:'Сүүлийн тойрог',wrong:'Буруу тийш!',draft:'Ар салхинд орлоо',
+ paused:'Түр зогссон',cont:'Үргэлжлүүлэх',again:'Дахин уралдах',menu:'Цэс',next:'Дараагийн зам',place:'-р байр',total:'Нийт хугацаа',blap:'Шилдэг тойрог',tsp:'Дээд хурд',record:'Шинэ дээд амжилт!',w1:'Ялалт! Гайхалтай жолоодлоо.',w3:'Тавцанд гарлаа.',w9:'Дахиад оролдоод үзээрэй.',
+ netT:'Онлайн уралдаан',nick:'Таны нэр',mk:'Өрөө нээх',jn:'Нэгдэх',code:'Өрөөний код',rooms:'Нээлттэй өрөөнүүд',norooms:'Одоогоор нээлттэй өрөө алга. Өрөө нээгээд найздаа кодоо хэлээрэй.',invite:'Найзаа урих',players:'Уралдагчид',host:'эзэн',you:'та',start:'Эхлүүлэх',change:'Зам солих',done:'Болсон',bots:'Сул байранд компьютер жолооч',leave:'Өрөөнөөс гарах',toroom:'Өрөөнд буцах',
+ conn:'Холбогдож байна…',nonet:'Онлайн горим зөвхөн claude.ai дээрх энэ хуудсанд, нэвтэрсэн бөгөөд урилга авсан хүмүүст ажиллана. Энд холбогдож чадсангүй.',lobby:'Холбогдлоо. Хуудсан дээр байгаа хүн: ',waith:'Өрөөний эзэн уралдааныг эхлүүлэхийг хүлээж байна.',youh:'Та өрөөний эзэн. Бүгд ирмэгц эхлүүлээрэй.',racing:'Уралдаж байна',waitp:'Бусдыг ачаалахыг хүлээж байна…',left:'гарлаа',full:'Өрөө дүүрсэн байна.',lost:'Холболт тасарлаа.',nerr:'Өрөөнд орж чадсангүй. Дахин оролдоно уу.',running:'уралдаж байна'},
+en:{load:'Growing the world…',play:'Race',online:'Online',set:'Settings',back:'Back',less:'Fewer',more:'More',prev:'Previous track',nextt:'Next track',tracks:'Choose a track',laps:'laps',lap:'Lap',km:'km',best:'Best',
+ wnum:'Number',wnew:'New world',peaks:'Peak height',rough:'Roughness',steer:'Steering',buttons:'Buttons',wheel:'Wheel',slide:'Slider',tilt:'Tilt',
+ nbuttons:'Press the left and right arrows.',nwheel:'Turn the steering wheel with your thumb. A small turn is a small steer.',nslide:'Slide your thumb sideways. The further it goes, the sharper you turn.',ntilt:'Lean the phone left and right.',
+ gas:'Speed',pedals:'Pedals',lever:'Speed lever',auto:'Automatic',npedals:'You work the gas and the brake. Pressing higher on the pedal gives more gas.',nlever:'Set your speed with the lever and the car holds it.',nauto:'The car always accelerates. You only brake.',
+ sens:'Steering sensitivity',assist:'Lane assist',gfx:'Graphics',gauto:'Auto',high:'High',mid:'Medium',low:'Light',gfxn:'If the game stutters, choose Light.',mirror:'Rear mirror',unit:'Speed unit',kmh:'km/h',mph:'mph',sound:'Sound',on:'On',off:'Off',color:'Car colour',car:'Car',num:'Car number',numn:'Tap the number to type your own.',numm:'Lower number',nump:'Higher number',
+ keys:'Keyboard: arrows or WASD to drive, Space to drift, Shift for turbo, C to look back, R to reset, Esc to pause.',turbo:'Turbo',gasb:'Gas',brake:'Brake',drift:'Drift',look:'Look back',reset:'Back to the road',pause:'Pause',go:'Go!',final:'Final lap',wrong:'Wrong way!',draft:'Slipstream',
+ paused:'Paused',cont:'Continue',again:'Race again',menu:'Menu',next:'Next track',place:'',total:'Race time',blap:'Best lap',tsp:'Top speed',record:'New best time!',w1:'You won. Superb driving.',w3:'On the podium.',w9:'Have another go.',
+ netT:'Online race',nick:'Your name',mk:'Open a room',jn:'Join',code:'Room code',rooms:'Open rooms',norooms:'No open rooms right now. Open one and tell a friend the code.',invite:'Invite a friend',players:'Drivers',host:'host',you:'you',start:'Start',change:'Change track',done:'Done',bots:'Computer drivers in empty places',leave:'Leave room',toroom:'Back to the room',
+ conn:'Connecting…',nonet:'Online play works on this page at claude.ai for people who are signed in and invited. It could not connect here.',lobby:'Connected. People on this page: ',waith:'Waiting for the host to start the race.',youh:'You are the host. Start when everyone is here.',racing:'Racing',waitp:'Waiting for the others to load…',left:'left',full:'That room is full.',lost:'Connection lost.',nerr:'Could not enter the room. Please try again.',running:'racing'}};
+const tx=k=>(TXT[SET.lang]||TXT.mn)[k]??TXT.en[k]??k,nm=o=>o[SET.lang]||o.mn;
+const unit=()=>SET.unit==='mph'?[2.23694,'mph']:[3.6,tx('kmh')],placeTx=n=>SET.lang==='mn'?n+'-р байр':'P'+n;
+const LATIN=['Bat','Saraa','Temuulen','Nomin','Ganbaa','Oyu','Erdene','Bold'];
+let msgT=0;const say=(t,d=1)=>{$('msg').textContent=t;msgT=d};
+const show=id=>{if(id==='hud'||!id)document.activeElement?.blur?.();for(const k of['menu','gar','set','net','fin','pau'])$(k).hidden=k!==id;$('hud').hidden=!['hud','pau'].includes(id)};
+const ic=(n,box)=>`<svg class="i"${box?` viewBox="${box}"`:''}><use href="#i-${n}"/></svg>`;
+
+/* ================= Track picker ================= */
+const lapsOf=t=>SET.laps[t.id]||t.laps,bestKey=()=>`${TR.id}${TR.id==='world'?SET.world.seed:''}|${SET.cls}|${LAPS}`;
+const css=c=>`rgb(${c.map(v=>Math.round(v*255)).join()})`;
+function miniPath(t,w,h){const p=route(t).mini;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,z]of p){a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z)}const k=Math.min(w/(c-a),h/(d-b));return'M'+p.map(([x,z])=>((x-(a+c)/2)*k+w/2).toFixed(1)+' '+((z-(b+d)/2)*k+h/2).toFixed(1)).join('L')+'Z'}
+function drawPicker(){const t=track(SET.track),n=lapsOf(t),r=route(t),w=t.id==='world';
+ $('tracks').innerHTML=TRACKS.map(q=>{const l=lightOf(q,q.id==='world'?SET.world.seed:q.seed).sky;return`<button class="tk" role="radio" data-id="${q.id}" aria-checked="${q.id===SET.track}" style="background:linear-gradient(${css(l[2])},${css(l[1])} 45%,${css(l[0])})"><svg viewBox="0 0 92 70"><path d="${miniPath(q,80,58)}" transform="translate(6 6)"/></svg><b>${nm(q)}</b></button>`}).join('');
+ drawPick()}
+function drawPick(){const t=track(SET.track),n=lapsOf(t),r=route(t),w=t.id==='world';for(const b of $('tracks').children)b.setAttribute('aria-checked',b.dataset.id===SET.track);
+ $('tName').textContent=nm(t);const bk=SET.best[`${t.id}${w?SET.world.seed:''}|${SET.cls}|${n}`];$('tDesc').textContent=`${(r.L/1000).toFixed(1)} ${tx('km')}. ${SET.lang==='mn'?t.tmn:t.ten}.${bk?` ${tx('best')} ${time(bk)}`:''}`;
+ $('lN').textContent=`${n} ${SET.lang==='en'&&n===1?'lap':tx('laps')}`;$('wBox').hidden=!w;$('wS').textContent=SET.world.seed;$('pk').value=SET.world.peaks;$('ro').value=SET.world.rough;
+ seg('classes',Object.keys(CLASS),k=>nm(CLASS[k]),SET.cls,k=>{SET.cls=k;store();CLS=CLASS[k];drawPick();roomCfg()});$('cDesc').textContent=SET.lang==='mn'?CLASS[SET.cls].dmn:CLASS[SET.cls].den;
+ $('play').textContent=inRoom()?tx('done'):tx('play');$('bOn').hidden=inRoom()}
+/* segmented choice, optionally with a picture */
+function seg(id,keys,label,cur,on,icon){const e=$(id);if(e.childElementCount!==keys.length||e.dataset.l!==SET.lang){e.dataset.l=SET.lang;e.innerHTML='';for(const k of keys){const b=document.createElement('button');b.type='button';b.dataset.k=k;if(icon)b.innerHTML=ic(icon(k),'0 0 48 32');b.append(label(k));e.append(b)}}for(const b of e.children){b.setAttribute('aria-pressed',b.dataset.k===String(cur));b.onclick=()=>on(b.dataset.k)}}
+const pickTrack=(id,scroll)=>{if(SET.track!==id){SET.track=id;store()}drawPick();roomCfg();wantWorld();if(scroll)$('tracks').querySelector(`[data-id=${id}]`)?.scrollIntoView({behavior:calm?'auto':'smooth',inline:'center',block:'nearest'})};
+$('tracks').onclick=e=>{const b=e.target.closest('.tk');if(b)pickTrack(b.dataset.id,true)};
+const stepTrack=d=>pickTrack(TRACKS[(TRACKS.findIndex(t=>t.id===SET.track)+d+TRACKS.length)%TRACKS.length].id,true);$('nL').onclick=()=>stepTrack(-1);$('nR').onclick=()=>stepTrack(1);
+const stepLaps=d=>{const t=track(SET.track);SET.laps[t.id]=clamp(lapsOf(t)+d,1,9);store();drawPick();roomCfg()};$('lM').onclick=()=>stepLaps(-1);$('lP').onclick=()=>stepLaps(1);
+$('wNew').onclick=()=>{let n;do n=1+Math.floor(Math.random()*9999);while(n===SET.world.seed);SET.world.seed=n;store();drawPicker();roomCfg();wantWorld()};
+$('pk').onchange=e=>{SET.world.peaks=+e.target.value;store();roomCfg();wantWorld()};$('ro').onchange=e=>{SET.world.rough=+e.target.value;store();roomCfg();wantWorld()};
+
+/* ================= Settings ================= */
+let setFrom='menu';const tiltOK=touch&&'DeviceOrientationEvent'in window&&window.top===window.self&&window.isSecureContext;
+function drawSet(){const st=['buttons','wheel','slide'];if(tiltOK)st.push('tilt');if(!st.includes(SET.steer))SET.steer='buttons';
+ seg('oSteer',st,tx,SET.steer,async k=>{if(k==='tilt'){try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')return}catch(e){return}}SET.steer=k;save()},k=>({buttons:'btn',wheel:'wheel',slide:'slide',tilt:'tilt'}[k]));$('nSteer').textContent=tx('n'+SET.steer);
+ seg('oGas',['pedals','lever','auto'],tx,SET.gas,k=>{SET.gas=k;save()},k=>({pedals:'ped',lever:'lev',auto:'auto'}[k]));$('nGas').textContent=tx('n'+SET.gas);$('sens').value=SET.sens;
+ const yn=(id,p)=>seg(id,['1','0'],k=>tx(k==='1'?'on':'off'),SET[p]?1:0,k=>{SET[p]=+k;save()});yn('oAssist','assist');yn('oMirror','mirror');yn('oSound','sound');
+ seg('oGfx',['auto','high','mid','low'],k=>tx(k==='auto'?'gauto':k),SET.gfx,k=>{SET.gfx=k;save();setQuality()});seg('oUnit',['kmh','mph'],tx,SET.unit,k=>{SET.unit=k;save()});}
+function save(){store();drawSet();padMode();if(AC)mg.gain.value=SET.sound?.5:0}
+/* ================= Your car: number and colour ================= */
+let garFrom='menu',repT=0;
+function drawGar(){$('bNum').textContent=SET.num;if(document.activeElement!==$('cNum'))$('cNum').value=SET.num;
+ $('oCol').innerHTML=PAINT.map((p,i)=>`<button type="button" style="background:${p[0]}" aria-pressed="${i===SET.col}" aria-label="${tx('color')} ${i+1}" data-i="${i}"></button>`).join('')}
+/* the car on screen changes at once, and so does what others in the room see */
+function carNew(){store();drawGar();if(me&&mode==='menu'){soloCars();toGrid();place(0);trimPlates()}roomMe()}
+const setNo=v=>{if(isNo(v)&&v!==SET.num){SET.num=v;carNew()}},stepNo=d=>{$('cNum').blur();setNo(String(((+SET.num+d)%1000+1000)%1000));$('cNum').value=SET.num};
+$('oCol').onclick=e=>{const b=e.target.closest('button');if(b){SET.col=+b.dataset.i;carNew()}};
+$('cNum').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,3);if(e.target.value!==v)e.target.value=v;setNo(v)};$('cNum').onfocus=e=>e.target.select();$('cNum').onblur=()=>{$('cNum').value=SET.num};$('cNum').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+for(const[id,d]of[['cM',-1],['cP',1]]){const b=$(id),stop=()=>{clearTimeout(repT);repT=0};let held=false; /* hold to run through the numbers */
+ b.onpointerdown=()=>{held=false;stop();const go=w=>{repT=setTimeout(()=>{held=true;stepNo(d);go(Math.max(45,(w>200?160:w)*.9))},w)};go(380)};b.onpointerup=b.onpointercancel=b.onpointerleave=stop;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{stop();if(!held)stepNo(d);held=false}}
+const openGar=from=>{garFrom=from;drawGar();show('gar')},closeGar=()=>{clearTimeout(repT);show(garFrom);if(garFrom==='net')drawNet();else drawPick()};
+$('bCar').onclick=()=>openGar('menu');$('rCar').onclick=()=>openGar('net');$('garX').onclick=$('garOk').onclick=closeGar;
+$('sens').oninput=e=>{SET.sens=+e.target.value;store()};
+const openSet=from=>{setFrom=from;drawSet();show('set')};$('bSet').onclick=()=>openSet('menu');$('setX').onclick=()=>{show(setFrom);if(setFrom==='pau')pause(true)};
+function applyLang(){document.documentElement.lang=SET.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx(e.dataset.t));document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.l)));$('bLang').textContent=SET.lang==='mn'?'EN':'MN';$('keys').hidden=touch;$('keys').textContent=tx('keys');$('load').textContent=tx('load');drawPicker();drawSet();drawGar();drawNet();if(worldKey)genGate()}
+$('bLang').onclick=()=>{SET.lang=SET.lang==='mn'?'en':'mn';if(SET.unit!=='mph'||SET.lang==='mn')SET.unit='kmh';store();applyLang()};
+
+/* ================= Touch controls ================= */
+const ptr=new Map(),pads=$('pads');let wheelA=0,wheelV=0;
+function padMode(){pads.dataset.steer=SET.steer;pads.dataset.gas=SET.gas;const v={pL:'buttons',pR:'buttons',pW:'wheel',pS:'slide',pT:'tilt'};for(const k in v)$(k).hidden=SET.steer!==v[k];$('pG').hidden=SET.gas!=='pedals';$('pH').hidden=SET.gas!=='lever';ptr.clear();padRead()}
+const rel=(id,e)=>{const b=$(id).getBoundingClientRect();return[(e.x-b.left)/b.width,(e.y-b.top)/b.height,b]};
+/* every finger is read together, so a thumb can roll from gas onto turbo or drift without letting go of the throttle */
+function padRead(){Object.assign(pad,{st:0,on:0,gas:0,brk:0,hb:0,tb:0,back:0});const on={};
+ for(const p of ptr.values()){on[p.k]=1;if(p.k==='l'||p.k==='r')pad.st+=p.k==='l'?-1:1;
+  else if(p.k==='slide'){pad.on=1;const v=clamp((p.x-p.x0)/(62/SET.sens),-1,1);pad.st=Math.sign(v)*Math.pow(Math.abs(v),1.25)}
+  else if(p.k==='wheel'){pad.on=1}
+  else if(p.k==='gas'){const v=rel('pG',p)[1];p.g=clamp(1.18-v*.85,.3,1);pad.gas=Math.max(pad.gas,p.g)}
+  else if(p.k==='brk')pad.brk=Math.max(pad.brk,clamp(1.2-rel('pB',p)[1]*.8,.4,1));
+  else if(p.k==='lev'){const v=rel('pH',p)[1];pad.set=clamp((.89-v)/.78,0,1);if(v>.97)pad.brk=1}
+  else if(p.k==='tb'){pad.tb=1}else if(p.k==='hb'){pad.hb=1;if(p.g)pad.gas=Math.max(pad.gas,p.g)}else if(p.k==='back')pad.back=1}
+ if(SET.steer==='buttons'&&pad.st)pad.on=0;if(SET.steer==='wheel'){pad.on=1;pad.st=clamp(wheelA/(95/SET.sens),-1,1)}if(SET.steer==='tilt'){pad.on=1;pad.st=tiltV}
+ for(const e of pads.querySelectorAll('[data-k]'))e.classList.toggle('on',!!on[e.dataset.k])}
+pads.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-k]');if(!c)return;e.preventDefault();audio();const k=c.dataset.k,p={k,g0:c.dataset.g,x:e.clientX,y:e.clientY,x0:e.clientX};if(k==='reset'){respawn();c.classList.add('on');setTimeout(()=>c.classList.remove('on'),160);return}
+ if(k==='slide'){const[,,b]=rel('pS',p);p.x0=Math.abs(e.clientX-b.left-b.width/2)<34?b.left+b.width/2:e.clientX}if(k==='wheel'){const[,,b]=rel('pW',p);p.a=Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)}ptr.set(e.pointerId,p);padRead()});
+addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;
+ if(p.g0){const c=document.elementFromPoint(p.x,p.y)?.closest?.('[data-g]');if(c)p.k=c.dataset.k}
+ if(p.k==='wheel'){const[,,b]=rel('pW',p),a=Math.atan2(p.y-b.top-b.height/2,p.x-b.left-b.width/2);wheelA=clamp(wheelA+wrapA(a-p.a)*57.3,-130,130);p.a=a}padRead()});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(ptr.delete(e.pointerId))padRead()});
+let tiltV=0,tiltS=0;if(tiltOK)addEventListener('deviceorientation',e=>{if(SET.steer!=='tilt'||e.gamma==null)return;const a=(screen.orientation?.angle??window.orientation??0),g=a===90?e.beta:a===270||a===-90?-e.beta:e.gamma;tiltV=clamp(g/(26/SET.sens),-1,1)});
+function padStep(dt){if(SET.steer==='wheel'){const held=[...ptr.values()].some(p=>p.k==='wheel');if(!held&&wheelA){wheelA*=Math.exp(-dt*13);if(Math.abs(wheelA)<.5)wheelA=0;padRead()}$('pW').firstElementChild.style.transform=`rotate(${wheelA.toFixed(1)}deg)`}
+ if(SET.steer==='slide')$('pS').lastElementChild.style.transform=`translateX(${(pad.st*58).toFixed(0)}px)`;if(SET.steer==='tilt'){padRead();$('pT').firstElementChild.style.transform=`translateX(${(tiltV*74).toFixed(0)}px)`}}
+addEventListener('contextmenu',e=>{if(!/INPUT/.test(e.target.tagName))e.preventDefault()});
+addEventListener('touchmove',e=>{if(!e.target.closest?.('.pick,.sheet,.end'))e.preventDefault()},{passive:false});
+const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'h',ShiftLeft:'t',ShiftRight:'t',KeyN:'t',KeyC:'b',KeyB:'b'};
+addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)&&e.target.type!=='range')return;const race=mode==='race'||mode==='count';
+ if(race){if(e.code==='Escape'||e.code==='KeyP'){pause(!paused);return}if(paused)return;const k=KM[e.code];if(k){key[k]=1;e.preventDefault()}if(e.code==='KeyR'&&!e.repeat)respawn()}
+ else if(!$('menu').hidden){if(e.target.type==='range')return;if(e.code==='ArrowLeft'){stepTrack(-1);e.preventDefault()}if(e.code==='ArrowRight'){stepTrack(1);e.preventDefault()}if(e.code==='Enter'&&e.target.tagName!=='BUTTON'&&!$('play').disabled)$('play').click()}
+ else if(e.code==='Escape'){if(!$('set').hidden)$('setX').click();else if(!$('net').hidden)$('netX').click()}});
+addEventListener('keyup',e=>{const k=KM[e.code];if(k)key[k]=0});
+const freeAll=()=>{for(const k in key)key[k]=0;ptr.clear();padRead()};addEventListener('blur',freeAll);
+
+/* ================= Race display ================= */
+const mapC=$('map').getContext('2d');let mapB=null,mapK=1,mapX=0,mapY=0,dots=[],hudT=0,lastR=0;
+function mapBase(){const c=document.createElement('canvas');c.width=c.height=176;const g=c.getContext('2d');let a=1e9,b=1e9,p=-1e9,q=-1e9;for(let i=0;i<N;i++){a=Math.min(a,PX[i]);b=Math.min(b,PZ[i]);p=Math.max(p,PX[i]);q=Math.max(q,PZ[i])}mapK=150/Math.max(p-a,q-b);mapX=88-(a+p)/2*mapK;mapY=88-(b+q)/2*mapK;
+ for(const[w,s]of[[13,'rgba(12,24,38,.55)'],[6,'#fff']]){g.lineWidth=w;g.strokeStyle=s;g.lineJoin='round';g.beginPath();for(let i=0;i<N;i+=3)g.lineTo(PX[i]*mapK+mapX,PZ[i]*mapK+mapY);g.closePath();g.stroke()}g.fillStyle='#ff7a1a';g.save();g.translate(PX[0]*mapK+mapX,PZ[0]*mapK+mapY);g.rotate(Math.atan2(TZ[0],TX[0]));g.fillRect(-3,-9,6,18);g.restore();mapB=c}
+function hudCars(){$('trk').querySelectorAll('i').forEach(e=>e.remove());dots=cars.map(c=>{const e=document.createElement('i');e.style.background=c.k;if(c===me)e.className='me';$('trk').append(e);return e});lastR=0;$('hint').textContent=''}
+function hud(dt){if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent=''}hudT-=dt;if(hudT>0)return;hudT=.07;const[k,u]=unit(),r=rank(me),live=cars.filter(c=>!c.gone).length;
+ $('pos').firstChild.data=r;$('pos').lastChild.textContent='/'+live;$('spd').firstChild.data=Math.round(Math.abs(me.v)*k)+' ';$('spd').lastChild.textContent=u;
+ if(mode==='race'&&clock>4&&lastR&&r<lastR&&!me.draftP){me.nos=Math.min(1,me.nos+.07)}lastR=r;
+ const f=c=>clamp(clamp(me.s/(L*LAPS),0,1)+clamp((c.s-me.s)/420,-.3,.3),0,1)*100; /* gaps magnified so rivals stay readable */
+ cars.forEach((c,i)=>{dots[i].style.left=f(c)+'%';dots[i].hidden=!!c.gone});$('trk').firstElementChild.style.width=f(me)+'%';
+ $('lap').textContent=`${tx('lap')} ${clamp(Math.floor(me.s/L)+1,1,LAPS)}/${LAPS}`;$('clk').textContent=time(mode==='count'?0:clock);$('hint').textContent=me.draft&&!me.boost&&mode==='race'&&!msgT?tx('draft'):'';
+ $('pN').style.setProperty('--n',me.nos.toFixed(3));$('pN').classList.toggle('full',me.nos>.97);$('tb').style.transform=`scaleX(${me.nos})`;
+ $('pG').firstElementChild.style.height=(I.gas*100).toFixed(0)+'%';$('pB').firstElementChild.style.height=(I.brk*100).toFixed(0)+'%';if(SET.gas==='lever'){$('pH').firstElementChild.style.height=(pad.set*100).toFixed(0)+'%';const e=$('pH').lastElementChild;e.style.bottom=`calc(3px + ${pad.set.toFixed(3)}*(100% - 52px))`;e.textContent=Math.round(pad.set*VMAX*k)}
+ if(mapB){mapC.clearRect(0,0,176,176);mapC.drawImage(mapB,0,0);for(const c of cars.filter(c=>c!==me).concat(me)){if(c.gone)continue;mapC.beginPath();mapC.arc(c.x*mapK+mapX,c.z*mapK+mapY,c===me?9:6.5,0,7);mapC.fillStyle=c.k;mapC.fill();mapC.lineWidth=c===me?3.5:2;mapC.strokeStyle='#fff';mapC.stroke()}}}
+/* standings, shared by solo and online */
+function standings(){const e=$('fl');e.innerHTML='';const est1=c=>c.fin||(c.kind==='bot'?clock+Math.max(0,L*LAPS-c.s)/Math.max(18,L*LAPS/Math.max(1,clock)*.96):0),o=order().map(c=>[c,est1(c)]).sort((a,b)=>(a[1]||1e9)-(b[1]||1e9)||b[0].s-a[0].s),lead=o[0][0];o.forEach(([c,est],i)=>{const d=document.createElement('div');d.className='li'+(c===me?' me':'');
+  const b=document.createElement('b'),u=document.createElement('u'),s=document.createElement('span'),t=document.createElement('em');b.textContent=i+1;u.style.background=c.k;s.textContent=c.name+(c===me&&netRace?` (${tx('you')})`:'');t.textContent=est?(i&&lead.fin&&est>lead.fin?'+'+(est-lead.fin).toFixed(1):time(est)):tx('racing');d.append(b,u,s,t);e.append(d)})}
