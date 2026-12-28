@@ -22,6 +22,8 @@ game = "\n".join(open(p, encoding="utf-8").read().rstrip() for p in sorted(glob.
 page = open("src/00-page.html", encoding="utf-8").read()
 page = one(page, '<meta name="viewport"', HEAD + '<meta name="viewport"')
 game = one(game, "$('bOn').hidden=inRoom()", "$('bOn').hidden=true")
+# three.js is served from this site, so the game does not depend on another server
+game = one(game, "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "./three-0.160.0.module.min.js")
 page = one(page, "/*GAME*/", game)
 open("public/index.html", "w", encoding="utf-8").write(page)
 print("public/index.html", len(page.encode()), "bytes")

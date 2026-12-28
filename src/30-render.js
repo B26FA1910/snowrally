@@ -1,5 +1,6 @@
 /* ================= Renderer and quality levels ================= */
-const R=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'});
+let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'})}
+catch(e){$('menu').hidden=true;$('load').textContent='Энэ хөтөч 3D зураглал (WebGL) дэмжихгүй байна. Chrome эсвэл Safari-н шинэ хувилбараар нээгээрэй. / This browser cannot show 3D graphics (WebGL).';throw e}
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.info.autoReset=false;
 const QUAL={high:{pr:2,ms:4,sh:2048,near:92,fx:1,flakes:1,clods:75},mid:{pr:1.5,ms:4,sh:2048,near:66,fx:1,flakes:.7,clods:50},low:{pr:1,ms:0,sh:1024,near:44,fx:0,flakes:.4,clods:0}};
 let QL=QUAL[SET.gfx]||QUAL.high,pr=Math.min(devicePixelRatio||1,QL.pr),NEAR=QL.near;

@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "snowrally",
   "compatibility_date": "2026-12-01",
-  // the whole game is one static page
+  "workers_dev": true,
+  "preview_urls": false,
+  // the game is static: one page and three.js
   "assets": { "directory": "./public" }
 }

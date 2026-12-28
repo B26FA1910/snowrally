@@ -77,7 +77,7 @@ input[type=range]{height:36px;width:100%;margin:0;accent-color:var(--or)}
 .num{display:flex;gap:10px;align-items:center}.num button{width:60px;height:60px;border-radius:14px;background:#ffffff2b;font-size:28px;line-height:1;touch-action:none;-webkit-user-select:none;user-select:none}.num input{width:132px;height:72px;border:0;border-radius:12px;font-size:44px;letter-spacing:-.02em;padding:0}.num input:focus{outline:3px solid var(--or);outline-offset:2px}
 @media(max-width:519px){#menu header{position:relative}#bCar{position:absolute;right:clamp(16px,4vw,48px);top:70px}}
 @media(min-width:640px){.gb{display:grid;grid-template-columns:auto 1fr;gap:0 40px}}
-#load{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:9;padding:10px 18px;border-radius:12px;background:#0f1a27e6;font-weight:700;white-space:nowrap}
+#load{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:9;padding:10px 18px;border-radius:12px;background:#0f1a27e6;font-weight:700;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .nv{display:none}
 @media(hover:hover) and (pointer:fine){.nv{display:grid;position:absolute;z-index:2;top:36px}.wrap{position:relative;margin-inline:0!important}#nL{left:8px}#nR{right:8px}}
 @media(max-height:520px){#menu header{padding-top:10px}h1{font-size:30px}h1 span{display:inline}.tk{height:84px;width:104px}.tk svg{height:46px;inset:4px 10px auto}.pick{max-height:82vh}#cDesc{display:none}.cta{margin-top:8px}.go{min-height:48px}.seg button{min-height:40px}.nv{top:22px}#menu{background:linear-gradient(#070c1399,#070c1300 22%,#070c13a6 40%,#070c13e6 62%,#070c13f5)}#wBox{grid-template-columns:auto auto auto minmax(60px,1fr) auto minmax(60px,1fr);margin-top:0}#wBox .st span{min-width:44px}}
@@ -235,7 +235,7 @@ const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const time=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
 let T;
-try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')}
+try{T=await import('./three-0.160.0.module.min.js')}
 catch(e){$('load').textContent='Three.js ачаалагдсангүй. Интернэтээ шалгаад дахин нээнэ үү. / Three.js could not be loaded.';throw e}
 
 /* ================= Settings kept in this browser ================= */
@@ -360,7 +360,8 @@ function surf(x,z,l,ry,bk){const a=Math.abs(l);if(a<RW)return ry+.02;let y=0,i=0
  return bk>.99?y:bk<.01?i:lerp(i,y,bk)}
 const ground=(x,z,q)=>surf(x,z,q.l,at(PY,q.s),at(BK,q.s));
 /* ================= Renderer and quality levels ================= */
-const R=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'});
+let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'})}
+catch(e){$('menu').hidden=true;$('load').textContent='Энэ хөтөч 3D зураглал (WebGL) дэмжихгүй байна. Chrome эсвэл Safari-н шинэ хувилбараар нээгээрэй. / This browser cannot show 3D graphics (WebGL).';throw e}
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.info.autoReset=false;
 const QUAL={high:{pr:2,ms:4,sh:2048,near:92,fx:1,flakes:1,clods:75},mid:{pr:1.5,ms:4,sh:2048,near:66,fx:1,flakes:.7,clods:50},low:{pr:1,ms:0,sh:1024,near:44,fx:0,flakes:.4,clods:0}};
 let QL=QUAL[SET.gfx]||QUAL.high,pr=Math.min(devicePixelRatio||1,QL.pr),NEAR=QL.near;
