@@ -79,7 +79,19 @@ function roadTex(kind){if(ROADT[kind])return ROADT[kind];const w=512,h=1024,z=ne
   if(ice)s=clamp(.16+1.1*Math.max(0,smp(x*.75,y*.0625+20)-.10)+.5*Math.max(0,smp(x*.0625+3,y*.125)-.1)+.75*sm(4.7,5.9,Math.abs((x+.5)/U1-6.2)),0,1);
   o[k*4]=clamp(128+dx*127/1.6,0,255);o[k*4+1]=clamp(128+dy*127/1.6,0,255);o[k*4+2]=s*255;o[k*4+3]=clamp((1-s)*255*(.55+n),0,255)}
  const t=new T.DataTexture(o,w,h);t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;t.keep=1;return ROADT[kind]=t}
-function genRoad(){const tex=roadTex(LAND.lake?'ice':LAND.bare>.3?'dry':'snow'),E=RW+.9;
+/* ---- a car in the bank presses its own trench into the snow; the mesh keeps it until the next start ---- */
+const banks=[];
+function carve(c){const al=Math.abs(c.l);if(al<RW-1.05||at(BK,c.s)<.5)return;const b=banks[c.l>0?0:1];if(!b)return;const{p,n,M,w}=b,sn=Math.sin(c.yaw),cs=Math.cos(c.yaw),i0=Math.round((((c.s%L)+L)%L)/L*M);let hit=false;
+ for(let d=-4;d<=4;d++){const i=((i0+d)%M+M)%M,s=i/M*L,ry=at(PY,s),bk=at(BK,s),x0=at(PX,s),z0=at(PZ,s),tx=at(TX,s),tz=at(TZ,s);
+  for(let k=1;k<w-1;k++){const o=(i*w+k)*3,x=p[o],z=p[o+2],dx=x-c.x,dz=z-c.z,e=Math.abs(dx*cs-dz*sn);if(e>2)continue;const f=Math.abs(dx*sn+dz*cs);if(f>2.6)continue;
+   const y=ride(x,z,-(x-x0)*tz+(z-z0)*tx,ry,bk)-.04+Math.max(0,e-1.06)*.8+Math.max(0,f-2.05)*.6;if(p[o+1]>y){p[o+1]=y;hit=true;if(!i)p[(M*w+k)*3+1]=y}}}
+ if(!hit)return;b.dirty=true;
+ for(let d=-5;d<=5;d++){const i=((i0+d)%M+M)%M,u=((i-1+M)%M)*w,v=((i+1)%M)*w;for(let k=1;k<w-1;k++){const o=(i*w+k)*3,a=o-3,e=o+3,q=(u+k)*3,r=(v+k)*3,ax=p[e]-p[a],ay=p[e+1]-p[a+1],az=p[e+2]-p[a+2],bx=p[r]-p[q],by=p[r+1]-p[q+1],bz=p[r+2]-p[q+2];
+   let X=ay*bz-az*by,Y=az*bx-ax*bz,Z=ax*by-ay*bx;const m=(Y<0?-1:1)/(Math.hypot(X,Y,Z)||1);n[o]=X*m;n[o+1]=Y*m;n[o+2]=Z*m;if(!i){const g=(M*w+k)*3;n[g]=n[o];n[g+1]=n[o+1];n[g+2]=n[o+2]}}}
+ const lo=i0-5,hi=i0+5,all=lo<1||hi>=M;for(const t of[b.pa,b.na]){if(all)b.full=true;if(b.full)t.clearUpdateRanges();else t.addUpdateRange(lo*w*3,11*w*3);t.needsUpdate=true}}
+/* fresh snow for the next race */
+function healBanks(){for(const b of banks)if(b.dirty){b.p.set(b.p0);b.n.set(b.n0);b.dirty=false;b.full=true;for(const t of[b.pa,b.na]){t.clearUpdateRanges();t.needsUpdate=true}}}
+function genRoad(){banks.length=0;const tex=roadTex(LAND.lake?'ice':LAND.bare>.3?'dry':'snow'),E=RW+.9;
  {const cs=[-E,-RW,-3.2,-2.9,-2.6,-1.5,-1.2,-.9,.05,.35,.65,1.75,2.05,2.35,RW,E],dip=l=>LAND.lake?0:[.35,2.05].some(k=>Math.abs(k-l)<.1)?-.035:0,p=[],u=[],dr=[],ix=[],w=cs.length,rep=Math.round(L/24);
  for(let i=0;i<=N;i++){const q=i%N;cs.forEach((l,k)=>{dr.push(TX[q],TZ[q]);p.push(PX[q]-TZ[q]*l,PY[q]+.02+dip(l)-(Math.abs(l)>RW+.5?.12:0),PZ[q]+TX[q]*l);u.push(Math.abs(l)<RW-1?(l+6.2)/12.4:l>0?1-(E-l)/12.4:(l+E)/12.4,i/N*rep);if(i<N&&k<w-1){const o=i*w+k;ix.push(o,o+1,o+w,o+1,o+w+1,o+w)}})}
  const per=60*(w-1)*6,full=new T.BufferGeometry(),pa=new T.Float32BufferAttribute(p,3),ua=new T.Float32BufferAttribute(u,2);full.setAttribute('position',pa);full.setIndex(ix);full.computeVertexNormals();const rmat=once('road',()=>fx(new T.MeshLambertMaterial({map:tex}),'road'));rmat.map=tex;chunked(ix,per,pa,full.attributes.normal,rmat,{uv:ua,aT:new T.Float32BufferAttribute(dr,2)})}
@@ -90,6 +102,7 @@ function genRoad(){const tex=roadTex(LAND.lake?'ice':LAND.bare>.3?'dry':'snow'),
    cs.forEach((l0,k)=>{const l=Math.min(l0,Math.max(RW+.7+k*.1,lim))*sd,x=x0-tz*l,z=z0+tx*l,o=(i*w+k)*3;p[o]=x;p[o+1]=surf(x,z,l,y0,b0)-(k===0?.12:k===w-1?1.3:0);p[o+2]=z;if(i<M&&k<w-1){const a=i*w+k;sd>0?ix.push(a,a+1,a+w,a+1,a+w+1,a+w):ix.push(a,a+w,a+1,a+1,a+w,a+w+1)}})}
   const full=new T.BufferGeometry(),pa=new T.BufferAttribute(p,3);full.setAttribute('position',pa);full.setIndex(ix);full.computeVertexNormals();const na=full.attributes.normal;
   for(let k=0;k<w;k++){const a=k,b=M*w+k;V.fromBufferAttribute(na,a).add(W.fromBufferAttribute(na,b)).normalize();na.setXYZ(a,V.x,V.y,V.z);na.setXYZ(b,V.x,V.y,V.z)}
+  pa.setUsage(T.DynamicDrawUsage);na.setUsage(T.DynamicDrawUsage);banks.push({p,n:na.array,pa,na,M,w,p0:p.slice(),n0:na.array.slice(),dirty:false,full:false});
   chunked(ix,60*(w-1)*6,pa,na,mat,null,true)}}
 /* one long strip as many small meshes, so what is behind the camera costs nothing */
 function chunked(ix,per,pa,na,mat,ua,cast){for(let a=0;a<ix.length;a+=per){const g=new T.BufferGeometry(),sl=ix.slice(a,a+per),b=new T.Box3();g.setAttribute('position',pa);g.setAttribute('normal',na);for(const k in ua||{})g.setAttribute(k,ua[k]);g.setIndex(sl);for(let q=0;q<sl.length;q+=37)b.expandByPoint(V.fromBufferAttribute(pa,sl[q]));g.boundingSphere=b.getBoundingSphere(new T.Sphere());g.boundingSphere.radius+=3;

@@ -107,7 +107,14 @@ function wheel(fine){const m=new Mesher(),n=fine?26:12,pr=[[.25,-.13],[.34,-.147
 const H3=`float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float n3d(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 `;
-KIND.car={decl:'uniform float uS,uBrk,uHd;uniform vec3 uPnt,uStr;varying vec3 vO,vN;varying float vP;\n'+H3,
+/* up to five dents per car: where (car space), how deep, and which way the panel was pushed */
+const DN=5,DENT=`uniform vec4 uD[${DN}];uniform vec2 uE[${DN}];varying float vDn;
+void dentIt(inout vec3 p){vDn=0.;for(int i=0;i<${DN};i++){if(uD[i].w<=0.)continue;vec3 q=p-uD[i].xyz;q.y*=.8;float w=smoothstep(1.05,.05,length(q));if(w<=0.)continue;float h=fract(sin(dot(floor(p*7.),vec3(12.99,78.23,37.7)))*43758.5);p.xz+=uE[i]*uD[i].w*w*(.62+.7*h);p.y-=uD[i].w*w*.22*h;vDn+=uD[i].w*w*4.;}}
+`;
+const dents=()=>({uD:{value:Array.from({length:DN},()=>new T.Vector4())},uE:{value:Array.from({length:DN},()=>new T.Vector2())}});
+function dent(m,x,y,z,ex,ez,k){const D=m.u.uD.value,E=m.u.uE.value;let b=0;for(let i=0;i<DN;i++){if(D[i].w>0&&Math.hypot(D[i].x-x,D[i].z-z)<.75){D[i].w=Math.min(.34,D[i].w+k*.6);return}if(D[i].w<D[b].w)b=i}D[b].set(x,y,z,k);E[b].set(ex,ez)}
+const undent=m=>m.u.uD.value.forEach(d=>d.w=0);
+KIND.car={decl:'varying float vDn;uniform float uS,uBrk,uHd;uniform vec3 uPnt,uStr;varying vec3 vO,vN;varying float vP;\n'+H3,
  color:`shade(cameraPosition+vFogD,.8);float is1=step(.5,vP)*step(vP,1.5),is2=step(1.5,vP)*step(vP,2.5),is3=step(2.5,vP)*step(vP,3.5),is4=step(3.5,vP)*step(vP,4.5),is5=step(4.5,vP)*step(vP,5.5);
  diffuseColor.rgb*=mix(vec3(1.),uPnt,is1)*mix(vec3(1.),uStr,is2);
  /* wheel wells, their rubber lip and the belly are black, cut per pixel */
@@ -123,21 +130,31 @@ KIND.car={decl:'uniform float uS,uBrk,uHd;uniform vec3 uPnt,uStr;varying vec3 vO
  #else
  k+=max(vN.y,0.)*.1+smoothstep(1.12,.55,vO.y)*(.34+.2*max(vN.z,0.))-is3*.10-(is4+is5)*.18-.34*step(vO.y,.40)*step(.76,abs(vO.x))-.45*step(vO.y,.495)*step(1.6,vO.z)*(1.-is1);
  #endif
- float t=1.02-uS*.42;frost=smoothstep(t-.06,t+.05,k)*.96;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.845,.91),frost);}
+ float t=1.02-uS*.42;frost=smoothstep(t-.06,t+.05,k)*.96;
+ #ifndef WHEEL
+ frost*=1.-.7*min(1.,vDn);{float sc=smoothstep(.52,.66,n3d(vec3(vO.x*4.,vO.y*26.,vO.z*4.))*.7+vDn*.22)*min(1.,vDn*1.5)*(is1+is2);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.105,.11),sc*.8);} /* scraped to bare metal */
+ #endif
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.845,.91),frost);}
  specularStrengthK=(is1*.9+is2*.6+is3*1.3+.12)*(1.-frost);`,
- normal:'{float a=n3d(vO*70.)-.5;normal=normalize(normal+frost*.35*vec3(a,n3d(vO*70.+9.)-.5,a*.5));}',
+ normal:'{float a=n3d(vO*70.)-.5;normal=normalize(normal+frost*.35*vec3(a,n3d(vO*70.+9.)-.5,a*.5));\n#ifndef WHEEL\nif(vDn>.02){vec3 c=vec3(n3d(vO*5.+3.),n3d(vO*5.+21.),n3d(vO*5.+47.))-.5;normal=normalize(normal+c*min(vDn,1.2)*1.9);}\n#endif\n}',
  out:`{vec3 V=normalize(vViewPosition),Rv=reflect(-V,normal),Rw=normalize((vec4(Rv,0.)*viewMatrix).xyz);vec3 wp=cameraPosition+vFogD;float fr=pow(1.-max(dot(V,normal),0.),4.);
  float tl=.07+.15*texture2D(uN,vec2(atan(Rw.z,Rw.x)*.55+dot(wp.xz,vec2(.006,.004)),.3)).b;vec3 en=envL(vec3(Rw.x,max(Rw.y,.02),Rw.z));en=mix(uS1*uS1*.10*vec3(.8,1.,.9),en,smoothstep(tl-.03,tl+.03,Rw.y));en=mix(uS1*uS1*.42+gLit*.03,en,smoothstep(-.05,.02,Rw.y));
  float rf=(is1*(.055+.55*fr)+is2*(.04+.4*fr)+(is3+is5*.8)*(.13+.72*fr)+(1.-is1-is2-is3)*.22*fr)*(1.-frost);outgoingLight=mix(outgoingLight,en*mix(.35,1.,gAO),rf);
- outgoingLight+=diffuseColor.rgb*(is4*(.28+uBrk*3.4)+is5*(.06+uHd*2.9))*(1.-frost*.6);}`};
-const carMat=(u,wheelOnly)=>fx(new T.MeshPhongMaterial({vertexColors:true,specular:'#ffffff',shininess:90}),'car',{u,sharp:1,key:wheelOnly?'w':'b',vedit:v=>'attribute float aP;varying float vP;varying vec3 vO,vN;\n'+v.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vN=normal;vP=aP;'),
+ float lit=1.;
+ #ifndef WHEEL
+ lit=1.-smoothstep(.45,.8,vDn);
+ #endif
+ outgoingLight+=diffuseColor.rgb*(is4*(.28+uBrk*3.4)+is5*(.06+uHd*2.9))*(1.-frost*.6)*lit;}`};
+const carMat=(u,wheelOnly)=>fx(new T.MeshPhongMaterial({vertexColors:true,specular:'#ffffff',shininess:90}),'car',{u,sharp:1,key:wheelOnly?'w':'b',vedit:v=>'attribute float aP;varying float vP;varying vec3 vO,vN;\n'+(wheelOnly?'varying float vDn;\n':DENT)+v.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vN=normal;vP=aP;'+(wheelOnly?'vDn=0.;':'dentIt(transformed);')),
  edit:f=>(wheelOnly?'#define WHEEL\n':'')+f.replace('void main() {','float specularStrengthK=1.;\nvoid main() {').replace('#include <specularmap_fragment>','float specularStrength=specularStrengthK;')});
 const LODS=[{b:carBody(.056,true),w:wheel(true)},{b:carBody(.09,false),w:wheel(false)},{b:carBody(.16,false),w:wheel(false)}];
 const clumpG=lumpy(2,.5,.17,2,180),clumpM=fx(new T.MeshLambertMaterial({color:'#d9dee7'}),'thing',{sharp:1});
 const aoTex=cvs(128,256,c=>{for(let i=0;i<22;i++){c.fillStyle='rgba(13,28,48,.075)';const k=i*1.25;c.beginPath();c.roundRect(12+k,14+k,104-2*k,228-2*k,26);c.fill()}});
 const aoG=new T.PlaneGeometry(2.7,5.0).rotateX(-Math.PI/2),aoM=fx(new T.MeshBasicMaterial({map:aoTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),'plain');
 const plates=new Map();
-function plateMat(num){if(!plates.has(num)){const t=cvs(128,128,c=>{c.fillStyle='#f6f8f9';c.fillRect(0,0,128,128);c.strokeStyle='#10161d';c.lineWidth=5;c.strokeRect(5,5,118,118);c.fillStyle='#10161d';c.textAlign='center';c.textBaseline='middle';c.font=`800 ${num.length>2?66:82}px Inter,Helvetica,Arial`;c.fillText(num,64,70,108);const r=rng(parseInt(num,10)+3||9);for(let i=0;i<70;i++){c.fillStyle=`rgba(214,221,232,${.3+r()*.6})`;c.beginPath();c.ellipse(r()*128,128-r()*r()*60,2+r()*8,1+r()*5,r()*3,0,7);c.fill()}});plates.set(num,fx(new T.MeshLambertMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-1}),'thing',{sharp:1}))}return plates.get(num)}
+function plateMat(num){if(!plates.has(num)){const t=cvs(128,128,c=>{c.fillStyle='#f6f8f9';c.fillRect(0,0,128,128);c.strokeStyle='#10161d';c.lineWidth=5;c.strokeRect(5,5,118,118);c.fillStyle='#10161d';c.textAlign='center';c.textBaseline='middle';c.font=`800 ${num.length>2?66:82}px Inter,Helvetica,Arial`;c.fillText(num,64,70,108);const r=rng(parseInt(num,10)+3||9);for(let i=0;i<70;i++){c.fillStyle=`rgba(214,221,232,${.3+r()*.6})`;c.beginPath();c.ellipse(r()*128,128-r()*r()*60,2+r()*8,1+r()*5,r()*3,0,7);c.fill()}});const u=dents(),m=fx(new T.MeshLambertMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-1}),'thing',{sharp:1,u,key:'pl',vedit:v=>DENT+v.replace('#include <begin_vertex>','#include <begin_vertex>\ndentIt(transformed);')});m.du=u;plates.set(num,m)}return plates.get(num)}
+/* a number plate bends with the panel it is stuck to */
+const plateFor=(u,num)=>{const m=plateMat(String(num));m.du.uD.value=u.uD.value;m.du.uE.value=u.uE.value;return m};
 const plateG=(()=>{const p=[],n=[],u=[],ix=[],S1=new Skin();const put=(nu,nv,q,dir,off)=>{const o=S1.p.length/3;S1.lay(bodyF,nu,nv,q,dir,off,'#fff',0);for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)u.push(i/nu,j/nv);return o};
  for(const s of[1,-1])put(4,4,(a,v)=>[s*1.05,lerp(.69,1.03,v),-.11+s*lerp(.17,-.17,a)],[-s,0,0],.007);
  put(4,4,(a,v)=>[lerp(-.21,.21,a),2.1,lerp(.98,.52,v)],[0,-1,0],.007);
@@ -148,9 +165,9 @@ const flameT=cvs(64,128,c=>{const g=c.createLinearGradient(0,0,0,128);g.addColor
 const flameG=(()=>{const g=new T.BufferGeometry(),p=[],u=[],ix=[];for(const x of[.36,.49])for(const a of[0,Math.PI/3,Math.PI*2/3]){const o=p.length/3,c=Math.cos(a)*.13,s=Math.sin(a)*.13;for(const[e,t]of[[-1,0],[1,0],[1,1],[-1,1]]){p.push(x+c*e,.43+s*e,t);u.push(e*.5+.5,1-t)}ix.push(o,o+1,o+2,o,o+2,o+3)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);return g})();
 const PAINT=[['#dd5a14','#f4f6f8'],['#c81e25','#f4f6f8'],['#1f5fc4','#f6c21c'],['#eef1f3','#1f62c4'],['#1b7a55','#f4f6f8'],['#f0b418','#1a1f26'],['#343c47','#e0252b'],['#6b3aa8','#f4f6f8']];
 /* one car: sprung body over four free wheels, plates, frozen clumps, contact shadow, lamps and exhaust flame */
-function makeCar(ci,num){const g=new T.Group(),bd=new T.Group(),u={uS:{value:.1},uBrk:{value:0},uHd:{value:0},uPnt:{value:new T.Color(PAINT[ci][0])},uStr:{value:new T.Color(PAINT[ci][1])}};
+function makeCar(ci,num){const g=new T.Group(),bd=new T.Group(),u={uS:{value:.1},uBrk:{value:0},uHd:{value:0},uPnt:{value:new T.Color(PAINT[ci][0])},uStr:{value:new T.Color(PAINT[ci][1])},...dents()};
  const body=new T.Mesh(LODS[0].b,carMat(u)),wh=new T.InstancedMesh(LODS[0].w,carMat(u,1),4);for(const m of[body,wh]){m.castShadow=m.receiveShadow=true;m.frustumCulled=false}bd.add(body);
- const pl=new T.Mesh(plateG,plateMat(String(num)));pl.receiveShadow=true;bd.add(pl);
+ const pl=new T.Mesh(plateG,plateFor(u,num));pl.receiveShadow=true;bd.add(pl);
  const q=rng(parseInt(num,10)+90||7),list=[],A=(x,y,z)=>{const e=.045+q()*.065;list.push([x,y-.012,z,e*(1.2+q()*1.1),e*(.42+q()*.3),e*(.9+q()*.8),q()*6,.10+q()*.66])};
  for(let i=0;i<11;i++)A((q()-.5)*1.5,.69,2.03+q()*.06);for(let i=0;i<8;i++)A((q()-.5)*1.4,.69,-2.05);for(let i=0;i<9;i++)A((q()-.5)*1.3,2.0,1.4+q()*.26);for(let i=0;i<8;i++)A((q()-.5)*1.2,1.13,1.76+q()*.1);
  for(let i=0;i<10;i++)A((q()-.5)*.9,1.72,q()*1.05);for(let i=0;i<10;i++)A((q()-.5)*1.3,1.075-q()*.02,-.82-q()*.4);for(const s of[1,-1])for(const z of[ZF,ZR])for(let i=0;i<6;i++){const a=q()*Math.PI;A(s*(.90+q()*.05),AX+Math.sin(a)*.59,z+Math.cos(a)*.59)}for(const s of[1,-1])for(let i=0;i<6;i++)A(s*.83,.51+q()*.04,-.6+q()*1.2);
@@ -158,7 +175,7 @@ function makeCar(ci,num){const g=new T.Group(),bd=new T.Group(),u={uS:{value:.1}
  const fl=new T.Mesh(flameG,fx(new T.MeshBasicMaterial({map:flameT,transparent:true,depthWrite:false,side:T.DoubleSide,color:new T.Color(2.6,2.1,1.7)}),'plain'));fl.position.z=2.2;fl.visible=false;fl.renderOrder=6;fl.frustumCulled=false;bd.add(fl);
  bd.position.y=.04;g.add(bd);g.add(wh);const ao=new T.Mesh(aoG,aoM);ao.position.y=.05;ao.renderOrder=2;g.add(ao);g.rotation.order='YXZ';
  Object.assign(g,{bd,wh,body,clump:cl,plate:pl,flame:fl,ao,u,lodN:0,wy:[WR,WR,WR,WR]});return g}
-const paintCar=(g,ci,num)=>{g.u.uPnt.value.set(PAINT[ci][0]);g.u.uStr.value.set(PAINT[ci][1]);if(num!==undefined)g.plate.material=plateMat(String(num))};
+const paintCar=(g,ci,num)=>{g.u.uPnt.value.set(PAINT[ci][0]);g.u.uStr.value.set(PAINT[ci][1]);if(num!==undefined)g.plate.material=plateFor(g.u,num)};
 const trimPlates=()=>{if(plates.size<20)return;const on=new Set(pool.map(m=>m.plate.material));for(const[k,m]of plates)if(!on.has(m)){m.map.dispose();m.dispose();plates.delete(k)}};
 const carLod=(g,n)=>{if(g.lodN===n)return;g.lodN=n;g.body.geometry=LODS[n].b;g.wh.geometry=LODS[n].w;g.clump.visible=n<2;g.plate.visible=n<2};
 const WPOS=[[HW,ZF],[-HW,ZF],[HW,ZR],[-HW,ZR]];

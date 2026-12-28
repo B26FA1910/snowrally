@@ -5,7 +5,7 @@ const LIGHT={
  noon:{sv:[.42,.50,-.72],sun:['#fff0d8',4.9],hemi:['#93bdf0','#b7c6da',1.45],sky:[[.80,.88,.94],[.52,.73,.92],[.13,.36,.70],[1,.97,.90]],gk:[.5,.7],fog:.00115,mist:[2,.2,.0],cloud:.32,exp:1.08,flakes:.12,wind:5,sat:1.04,ts:[.95,.99,1.05],th:[1.01,1,.985]},
  peak:{sv:[-.58,.42,-.66],sun:['#ffe9cc',5.3],hemi:['#9fb8dc','#b3bac8',1.4],sky:[[.72,.82,.92],[.40,.62,.87],[.08,.24,.55],[1,.95,.85]],gk:[.5,.7],fog:.0017,mist:[20,.06,.35],cloud:.4,exp:1.2,flakes:.2,wind:7,sat:.88,ts:[.95,.985,1.05],th:[1.02,1,.97]},
  night:{sv:[-.38,.46,-.76],sun:['#a9c2f2',1.15],hemi:['#5673ab','#34436a',1.3],sky:[[.105,.15,.255],[.055,.09,.19],[.012,.022,.075],[.42,.52,.72]],gk:[.35,.4],fog:.0036,mist:[8,.05,.25],cloud:.3,exp:1.42,flakes:.5,wind:2,sat:1.02,ts:[.92,.98,1.08],th:[1.03,1,.95],night:1,aurora:1},
- storm:{sv:[.5,.42,-.72],sun:['#fff2e2',1.5],hemi:['#c9d0da','#a9a6a4',2.15],sky:[[.80,.795,.79],[.77,.775,.785],[.66,.68,.71],[.90,.87,.82]],gk:[.4,.2],fog:.0072,mist:[0,.02,1.2],cloud:.9,exp:1.02,flakes:1,wind:21,sat:.78,ts:[.98,.99,1.02],th:[1.01,1,.98]},
+ storm:{sv:[.5,.42,-.72],sun:['#fff2e2',1.5],hemi:['#c9d0da','#a9a6a4',2.15],sky:[[.80,.795,.79],[.77,.775,.785],[.66,.68,.71],[.90,.87,.82]],gk:[.4,.2],fog:.0092,mist:[0,.02,1.3],cloud:.9,exp:1.02,flakes:2.8,wind:21,dim:.7,k:.95,sat:.78,ts:[.98,.99,1.02],th:[1.01,1,.98]},
  dawn:{sv:[.80,.21,-.46],sun:['#ff9c72',6.2],hemi:['#a3a8d0','#b09ca6',1.42],sky:[[.95,.74,.69],[.74,.64,.76],[.29,.35,.60],[1,.70,.48]],gk:[.75,.8],fog:.0021,mist:[10,.045,1.1],cloud:.6,exp:1.26,flakes:.2,wind:3,sat:.86,ts:[.96,.97,1.06],th:[1.04,1,.96]},
  dusk:{sv:[.74,.18,-.62],sun:['#ff8440',6.4],hemi:['#969fc6','#a08c92',1.36],sky:[[.98,.65,.40],[.70,.53,.55],[.22,.27,.46],[1,.60,.26]],gk:[.85,.9],fog:.0029,mist:[8,.05,.45],cloud:.62,exp:1.32,flakes:.3,wind:2,sat:.86,ts:[.96,.975,1.06],th:[1.05,1,.93]}};
 /* land: peaks height, rough, open = how far the valley floor reaches, rw road half width, bank and lump = snowbank height, trees density, kinds spruce/larch/birch, bare = dry ground showing, grip */
@@ -33,6 +33,22 @@ const TRACKS=[
  {id:'world',mn:'Шинэ ертөнц',en:'New world',tmn:'Дугаар бүр өөр уул, өөр зам',ten:'Every number grows new peaks and a new road',light:'',laps:2,rate:0,polar:1,land:{trees:1,mix:[.6,.28,.12],props:{ger:2,ovoo:1}}}];
 const track=id=>TRACKS.find(t=>t.id===id)||TRACKS[0];
 const lightOf=(t,seed)=>LIGHT[t.light||['gold','peak','dusk','dawn','noon','night'][seed===56?0:seed%6]];
+/* Time of day and weather can be chosen; 'auto' is the track's own. Weather greys the sky of any hour, hides the sun and thickens the air.
+   k how overcast, sun and hem light left, cloud, flakes, fog (times) or haze (at least), wind, dim = headlights on */
+const TODS=['auto','dawn','day','dusk','night'],WXS=['auto','clear','cloudy','snow','fog','storm'],HOUR={dawn:'dawn',day:'noon',dusk:'dusk',night:'night'};
+const WX={clear:{k:0,sun:1.04,hem:1,cloud:.14,flakes:.05,fog:.8,haze:0,mist:.35,wind:4,dim:0},
+ cloudy:{k:.74,sun:.20,hem:1.42,cloud:1,flakes:.12,fog:1.2,haze:.0022,mist:.7,wind:6,dim:0},
+ snow:{k:.84,sun:.17,hem:1.44,cloud:1,flakes:2.4,fog:1.4,haze:.0074,mist:.9,wind:4,dim:.7},
+ fog:{k:.9,sun:.13,hem:1.40,cloud:.95,flakes:.08,fog:1.6,haze:.0205,mist:1.3,wind:1,dim:.8},
+ storm:{k:.95,sun:.13,hem:1.44,cloud:1,flakes:2.9,fog:1.7,haze:.0118,mist:1.4,wind:24,dim:.8}};
+const lum=c=>c[0]*.3+c[1]*.59+c[2]*.11,greyed=(c,v,k)=>[lerp(c[0],v*.985,k),lerp(c[1],v,k),lerp(c[2],v*1.035,k)],lights=new Map();
+function lightFor(t,seed,td='auto',wx='auto'){const own=lightOf(t,seed),hour=HOUR[td];if(!hour&&!WX[wx])return own;
+ if(!WX[wx]&&own===LIGHT.storm)wx='storm';const base=hour?LIGHT[hour]:own===LIGHT.storm?LIGHT.noon:own;if(!WX[wx])return base;
+ if(wx==='storm'&&(base===LIGHT.noon))return LIGHT.storm;
+ const id=Object.keys(LIGHT).find(k=>LIGHT[k]===base)+wx;if(lights.has(id))return lights.get(id);const w=WX[wx],k=w.k,[a,b,c,g]=base.sky,A=lum(a),B=lum(b),C=lum(c),nt=!!base.night,q=nt?.72:1;
+ const hx=(h,v)=>'#'+new T.Color(h).lerp(new T.Color(v,v,v*1.03),k*.62).getHexString(),l={...base,sun:[hx(base.sun[0],.86),base.sun[1]*w.sun],hemi:[hx(base.hemi[0],nt?.17:.62),hx(base.hemi[1],nt?.09:.5),base.hemi[2]*(nt?lerp(1,w.hem,.45):w.hem)],
+  sky:[greyed(a,A*q,k),greyed(b,lerp(B,A,.45)*q,k),greyed(c,lerp(C,B,.8)*q,k),greyed(g,A*q*1.06,k)],gk:base.gk.map(v=>v*(1-.8*k)),fog:Math.max(base.fog*w.fog,w.haze),mist:[base.mist[0],base.mist[1],Math.max(base.mist[2],.12)*w.mist],
+  cloud:w.cloud,flakes:w.flakes,wind:w.wind,sat:base.sat*(1-.14*k),aurora:k<.3?base.aurora:0,dim:w.dim,k};lights.set(id,l);return l}
 
 /* the route of a track as a closed spline; random worlds re-roll until every corner is drivable */
 const routes=new Map();
@@ -97,7 +113,13 @@ function locate(x,z,hint,R=14){let b=0,bd=1e9;if(hint<0){for(let i=0;i<N;i++){co
 const lumps=(x,z)=>{const u=x+noise(x/5,z/5+9)*1.6,v=z+noise(x/5+9,z/5)*1.6;return 1.3*Math.pow(Math.abs(noise(u/2.9,v/2.9)),.75)+.42*Math.pow(Math.abs(noise(u/1.25+5,v/1.25)),.8)};
 /* height at offset l from a road of height ry; bk 1 = deep snowbanks, 0 = open lake ice with a low ploughed rim */
 function surf(x,z,l,ry,bk){const a=Math.abs(l);if(a<RW)return ry+.02;let y=0,i=0;
- if(bk>.01)y=lerp(ry+.02+.85*LAND.bank*sm(RW,RW+2.3,a),Math.max(ry-.4,terr(x,z))+.12,sm(RW+3.2,RW+10.7,a))+LAND.lump*lumps(x,z)*sm(RW+.1,RW+2.5,a)*(1-.75*sm(RW+7.7,RW+14.7,a));
+ if(bk>.01)y=lerp(ry+.02+.85*LAND.bank*sm(RW,RW+2.3,a),Math.max(ry-.4,terr(x,z))+.12,sm(RW+3.2,RW+10.7,a))+LAND.lump*lumps(x,z)*sm(RW+.2,RW+3.1,a)*(1-.75*sm(RW+7.7,RW+14.7,a));
  if(bk<.99)i=ry+.02+.4*Math.exp(-(((a-RW-1.2)/.72)**2))*(.72+.7*Math.abs(noise(x/1.7,z/1.7)))+.34*Math.max(0,noise(x/13,z/19)-.12)*sm(RW+2,RW+6,a);
  return bk>.99?y:bk<.01?i:lerp(i,y,bk)}
 const ground=(x,z,q)=>surf(x,z,q.l,at(PY,q.s),at(BK,q.s));
+/* what the wheels stand on: a car ploughs through the loose pillows and rides on the even, packed layer under them */
+function ride(x,z,l,ry,bk){const a=Math.abs(l);if(a<RW)return ry+.02;let y=0,i=0;
+ if(bk>.01)y=lerp(ry+.02+.46*LAND.bank*sm(RW,RW+3.2,a),Math.max(ry-.4,terr(x,z))-.08,sm(RW+3.2,RW+10.7,a))+LAND.lump*.32*sm(RW+.5,RW+3.6,a)*(1-.75*sm(RW+7.7,RW+14.7,a));
+ if(bk<.99)i=ry+.02+.13*Math.exp(-(((a-RW-1.2)/.95)**2))+.34*Math.max(0,noise(x/13,z/19)-.12)*sm(RW+2,RW+6,a);
+ return bk>.99?y:bk<.01?i:lerp(i,y,bk)}
+const under=(x,z,q)=>ride(x,z,q.l,at(PY,q.s),at(BK,q.s));

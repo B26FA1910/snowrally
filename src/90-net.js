@@ -5,8 +5,8 @@ const net={room:null,rm:null,st:'idle',code:'',lobby:[],peers:[],host:false,cfg:
 const inRoom=()=>!!net.rm,isNum=v=>typeof v==='number'&&Number.isFinite(v);
 const clean=s=>String(s??'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff<>&]/g,'').trim().slice(0,14);
 if(!clean(SET.name)){SET.name=(SET.lang==='mn'?'Жолооч ':'Driver ')+(10+Math.floor(Math.random()*89));store()}
-const cfgOf=()=>({tr:SET.track,sd:SET.world.seed,pk:SET.world.peaks,ro:SET.world.rough,cl:SET.cls,lp:lapsOf(track(SET.track)),bt:net.bots});
-const readCfg=c=>({tr:track(String(c?.tr)).id,sd:clamp(Math.round(isNum(c?.sd)?c.sd:56),1,9999),pk:clamp(isNum(c?.pk)?c.pk:1,.4,1.7),ro:clamp(isNum(c?.ro)?c.ro:.5,.25,.72),cl:Object.hasOwn(CLASS,c?.cl)?c.cl:'medium',lp:clamp(Math.round(isNum(c?.lp)?c.lp:2),1,9),bt:c?.bt?1:0});
+const cfgOf=()=>({tr:SET.track,sd:SET.world.seed,pk:SET.world.peaks,ro:SET.world.rough,cl:SET.cls,lp:lapsOf(track(SET.track)),td:SET.td,wx:SET.wx,bt:net.bots});
+const readCfg=c=>({tr:track(String(c?.tr)).id,sd:clamp(Math.round(isNum(c?.sd)?c.sd:56),1,9999),pk:clamp(isNum(c?.pk)?c.pk:1,.4,1.7),ro:clamp(isNum(c?.ro)?c.ro:.5,.25,.72),cl:Object.hasOwn(CLASS,c?.cl)?c.cl:'medium',lp:clamp(Math.round(isNum(c?.lp)?c.lp:2),1,9),td:TODS.includes(c?.td)?c.td:'auto',wx:WXS.includes(c?.wx)?c.wx:'auto',bt:c?.bt?1:0});
 const mine=()=>net.peers.find(p=>p.sameTab),hostP=()=>net.peers.filter(p=>p.presence.hs===1).sort((a,b)=>a.peer<b.peer?-1:1)[0];
 const tell=p=>net.rm?.presence(p).catch(()=>{});
 const lobbyTell=()=>net.room?.presence({g:'sr',nm:SET.name,rm:net.rm&&net.host?net.code:null,tr:SET.track,cl:SET.cls,n:net.peers.length,st:net.ph==='lobby'?0:1}).catch(()=>{});
@@ -45,18 +45,18 @@ function hear(p){const c=cars.find(q=>q.peer===p.peer),d=p.presence,now=performa
  const lim=HALF;c.off=c.off===null?now-s[1]:Math.min(now-s[1],c.off+(now-s[1]-c.off)*.02);c.heard=now;c.gone=false;c.buf.push({t:s[1],x:clamp(s[2],-lim,lim),y:clamp(s[3],-60,400),z:clamp(s[4],-lim,lim),yaw:s[5],v:clamp(s[6],-15,90),st:clamp(s[7],-1,1),sl:clamp(s[8],-1.6,1.6),fl:s[9]|0,s:clamp(s[10],-200,L*(LAPS+1)),sn:clamp(s[11],0,1)});if(c.buf.length>24)c.buf.shift()}
 /* play others back a moment late, so their motion is smooth whatever the network does */
 function pick2(buf,t){let i=buf.length-1;while(i>0&&buf[i-1].t>t)i--;return[buf[Math.max(0,i-1)],buf[i]]}
-function netMove(c,dt){const now=performance.now();if(!c.buf.length){fall(c,ground(c.x,c.z,c),dt);if(now-c.heard>9000&&mode==='race')c.gone=true;return}if(now-c.heard>5000&&!c.fin){c.gone=true;return}
+function netMove(c,dt){const now=performance.now();if(!c.buf.length){fall(c,under(c.x,c.z,c),dt);if(now-c.heard>9000&&mode==='race')c.gone=true;return}if(now-c.heard>5000&&!c.fin){c.gone=true;return}
  const t=now-c.off-120,[a,b]=pick2(c.buf,t),h=Math.max(1,b.t-a.t),u=clamp((t-a.t)/h,0,1),ex=clamp((t-b.t)/1000,0,.35),yaw=a.yaw+wrapA(b.yaw-a.yaw)*u,mv=yaw-lerp(a.sl,b.sl,u),v=lerp(a.v,b.v,u),fx0=-Math.sin(mv),fz=-Math.cos(mv);
  let x=lerp(a.x,b.x,u),z=lerp(a.z,b.z,u);if(ex){x+=fx0*v*ex;z+=fz*v*ex}const far=Math.hypot(x-c.x,z-c.z)>9,k=far?1:Math.min(1,dt*22);c.x+=(x-c.x)*k;c.z+=(z-c.z)*k;c.yaw+=wrapA(yaw-c.yaw)*k;
  c.acc+=(clamp((v-c.v)/Math.max(dt,.001),-30,20)-c.acc)*Math.min(1,dt*5);c.v=v;c.vx=fx0*v;c.vz=fz*v;c.steer=lerp(a.st,b.st,u);c.slip=lerp(a.sl,b.sl,u);c.yr=wrapA(b.yaw-a.yaw)/h*1000;c.boost=b.fl&1;c.brk=b.fl&2?1:0;c.hb=b.fl&4;c.snow=b.sn;
- const q=locate(c.x,c.z,far?-1:c.idx);c.idx=q.i;c.l=q.l;c.s=lerp(a.s,b.s,u)+(ex?v*ex:0);const gy=ground(c.x,c.z,c),y=lerp(a.y,b.y,u);c.gy=gy;c.air=!!(b.fl&8);c.y=c.air?Math.max(gy,y):gy;c.vy=0}
+ const q=locate(c.x,c.z,far?-1:c.idx);c.idx=q.i;c.l=q.l;c.s=lerp(a.s,b.s,u)+(ex?v*ex:0);const gy=under(c.x,c.z,c),y=lerp(a.y,b.y,u);c.gy=gy;c.air=!!(b.fl&8);c.y=c.air?Math.max(gy,y):gy;c.vy=0}
 function botMove(c,i,dt){if(!net.bb.length||net.boff===null)return;const t=performance.now()-net.boff-120,[a,b]=pick2(net.bb,t),p=a.l[i],q=b.l[i];if(!Array.isArray(p)||!Array.isArray(q)||!p.every(isNum)||!q.every(isNum))return;const u=clamp((t-a.t)/Math.max(1,b.t-a.t),0,1),ex=clamp((t-b.t)/1000,0,.35),ol=c.l,s=lerp(p[0],q[0],u)+q[2]*ex;
- c.s+=(s-c.s)*(Math.abs(s-c.s)>9?1:Math.min(1,dt*22));c.l=clamp(lerp(p[1],q[1],u),-RW,RW);c.v=lerp(p[2],q[2],u);c.boost=q[3]&1;c.brk=q[3]&2?1:0;if(q[4]>0&&!c.fin)c.fin=q[4];follow(c,dt,ol)}
+ c.s+=(s-c.s)*(Math.abs(s-c.s)>9?1:Math.min(1,dt*22));c.l=clamp(lerp(p[1],q[1],u),-WALL,WALL);c.yo=isNum(p[5])&&isNum(q[5])?p[5]+wrapA(q[5]-p[5])*u:0;c.v=lerp(p[2],q[2],u);c.boost=q[3]&1;c.brk=q[3]&2?1:0;if(q[4]>0&&!c.fin)c.fin=q[4];follow(c,dt,ol)}
 const r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 function netStep(dt){if(!net.rm)return;const now=performance.now();if(!hostP()&&now-net.noHost>2600){const ids=net.peers.map(p=>p.peer).sort(),i=mine();if(i&&ids[0]===i.peer){net.host=true;net.noHost=now;net.cfg=net.cfg||cfgOf();net.ph=net.ph==='load'?'load':'lobby';net.rn=Math.max(net.rn,net.seen);tell({hs:1,cfg:net.cfg,ph:mode==='race'||mode==='count'?'go':'lobby',rn:net.rn});lobbyTell();drawNet()}}
  if(net.host&&net.ph==='load')sync();if(!netRace||!me||!(mode==='race'||mode==='count'||mode==='over'))return;net.tS-=dt;if(net.tS>0)return;net.tS=.066;
  const p={s:[net.loaded,Math.round(now),r2(me.x),r2(me.y),r2(me.z),r3(me.yaw),r2(me.v),r2(me.steer),r3(me.slip),(me.boost?1:0)|(me.brk>.05?2:0)|(me.hb?4:0)|(me.air?8:0),r2(me.s),r2(me.snow)]};
- if(net.host&&cars.some(c=>c.kind==='bot'))p.b=[net.loaded,Math.round(now),cars.filter(c=>c.kind==='bot').map(c=>[r2(c.s),r2(c.l),r2(c.v),(c.boost?1:0)|(c.brk?2:0),r2(c.fin||0)])];tell(p)}
+ if(net.host&&cars.some(c=>c.kind==='bot'))p.b=[net.loaded,Math.round(now),cars.filter(c=>c.kind==='bot').map(c=>[r2(c.s),r2(c.l),r2(c.v),(c.boost?1:0)|(c.brk?2:0),r2(c.fin||0),r3(c.free?wrapA(c.yaw-yawAt(c.s)):c.yo)])];tell(p)}
 /* ---- room screens ---- */
 function drawNet(){const ok=net.st==='ok',i=mine(),h=hostP();$('netHome').hidden=inRoom();$('netRoom').hidden=!inRoom();$('nMk').disabled=$('nJn').disabled=!ok||net.busy;if(document.activeElement!==$('nick'))$('nick').value=SET.name;
  const n=net.lobby.filter(p=>p.kind==='viewer').length;$('netS').textContent=net.note||(net.st==='none'?tx('nonet'):net.st==='wait'?tx('conn'):ok&&!inRoom()?tx('lobby')+Math.max(1,n):'');$('netS').hidden=!$('netS').textContent;
@@ -64,7 +64,7 @@ function drawNet(){const ok=net.st==='ok',i=mine(),h=hostP();$('netHome').hidden
  if(!inRoom()){const box=$('rooms');box.innerHTML='';const seen=new Set;for(const p of net.lobby){const q=p.presence,code=String(q.rm||'');if(q.g!=='sr'||!/^[A-Z0-9]{4}$/.test(code)||p.sameTab||seen.has(code))continue;seen.add(code);const t=track(String(q.tr)),cl=Object.hasOwn(CLASS,q.cl)?CLASS[q.cl]:CLASS.medium;box.append(row(css(lightOf(t,1).sky[1]),`${clean(q.nm)}, ${nm(t)}, ${nm(cl)}`,q.st?tx('running'):`${code} (${clamp(q.n|0,1,99)})`,()=>enter(code,false)))}
   if(!seen.size){const e=document.createElement('p');e.className='note';e.textContent=tx('norooms');box.append(e)}return}
  $('rCode').textContent=net.code;const li=$('rList');li.innerHTML='';for(const p of net.peers){const q=p.presence;li.append(row(PAINT[clamp(q.ci|0,0,PAINT.length-1)][0],(isNo(q.no)?q.no+'  ':'')+(clean(q.nm)||'…'),[h&&p.peer===h.peer?tx('host'):'',p.sameTab?tx('you'):''].filter(Boolean).join(', ')))}
- const c=net.host?cfgOf():net.cfg;$('rCfg').textContent=c?`${nm(track(c.tr))}${c.tr==='world'?' '+c.sd:''}, ${nm(CLASS[c.cl])}, ${c.lp} ${tx('laps')}`:'';$('rNote').textContent=net.host?tx('youh'):h&&(h.presence.ph==='go'||h.presence.ph==='load')?tx('racing'):tx('waith');
+ const c=net.host?cfgOf():net.cfg;$('rCfg').textContent=c?`${nm(track(c.tr))}${c.tr==='world'?' '+c.sd:''}, ${nm(CLASS[c.cl])}, ${c.lp} ${tx('laps')}${whenText(c.td,c.wx)?', '+whenText(c.td,c.wx):''}`:'';$('rNote').textContent=net.host?tx('youh'):h&&(h.presence.ph==='go'||h.presence.ph==='load')?tx('racing'):tx('waith');
  $('rGo').hidden=$('rCh').hidden=$('rBots').hidden=!net.host;seg('oBots',['1','0'],k=>tx(k==='1'?'on':'off'),net.bots?1:0,k=>{net.bots=+k;roomCfg();drawNet()})}
 $('nick').oninput=()=>{const v=clean($('nick').value);if(v){SET.name=v;store();roomMe()}};$('nick').onblur=()=>{$('nick').value=SET.name};
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$('nMk').onclick=()=>enter(Array.from({length:4},()=>AB[Math.floor(Math.random()*AB.length)]).join(''),true);

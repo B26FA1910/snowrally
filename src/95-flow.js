@@ -1,15 +1,17 @@
 /* ================= Loading a world ================= */
 const LAND0={peaks:1,rough:.5,open:104,rw:5.3,bank:1,lump:1,trees:1,mix:[.7,.2,.1],bare:0,grip:1,roll:.75};let worldKey='',busyW=null,wantT=0;
-const soloCfg=()=>({tr:SET.track,sd:SET.world.seed,pk:SET.world.peaks,ro:SET.world.rough,cl:SET.cls,lp:lapsOf(track(SET.track))});
+const soloCfg=()=>({tr:SET.track,sd:SET.world.seed,pk:SET.world.peaks,ro:SET.world.rough,cl:SET.cls,lp:lapsOf(track(SET.track)),td:SET.td,wx:SET.wx});
 const keyOf=c=>c.tr==='world'?`world|${c.sd}|${c.pk}|${c.ro}`:c.tr;
 function genSpeeds(){VT.length=0;for(let i=0;i<N;i++)VT.push(Math.min(VMAX*.97,Math.sqrt(25*GRIP()/Math.max(.001,Math.abs(KA[i])))));for(let i=2*N-1;i>=0;i--){const v=VT[(i+1)%N];VT[i%N]=Math.min(VT[i%N],Math.sqrt(v*v+2*13*GRIP()*DS))}}
 const frame2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0))));
 function buildWorld(c){WG.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose()});WG.clear();wires.length=casters.length=rocks.length=knocks.length=0;
  TR=track(c.tr);LAND={...LAND0,...TR.land};if(TR.id==='world'){LAND.peaks=c.pk;LAND.rough=c.ro}WSEED=c.sd;seed=TR.id==='world'?c.sd:TR.seed;RW=LAND.rw;WALL=RW+(LAND.lake?11:6.6);CLS=CLASS[c.cl];
- U.uLake.value.set(LAND.lake?LAND.lake.y:0,LAND.lake?1:0,0);U.uBare.value.set(LAND.bare,0,0);U.uGlass.value=.55;U.uRLo.value.set(...(LAND.bare>.3?[.16,.118,.08]:[.125,.135,.158]));setLight(lightOf(TR,seed));
- rnd=rng(seed);shuffle();genTrack();genHeight();if(LAND.lake)genCracks();pickSun(LT);genTerrain();genRoad();genScatter();genRoadside();genGate();genLight();genTreeMap();mapBase();worldKey=keyOf(c)}
+ U.uLake.value.set(LAND.lake?LAND.lake.y:0,LAND.lake?1:0,0);U.uBare.value.set(LAND.bare,0,0);U.uGlass.value=.55;U.uRLo.value.set(...(LAND.bare>.3?[.16,.118,.08]:[.125,.135,.158]));litKey=(c.td||'auto')+(c.wx||'auto');setLight(lightFor(TR,seed,c.td,c.wx));
+ rnd=rng(seed);shuffle();genTrack();genHeight();if(LAND.lake)genCracks();pickSun(LT);genTerrain();genRoad();genScatter();genRoadside();genGate();genLight();genTreeMap();nightly();mapBase();worldKey=keyOf(c)}
+/* another hour or other weather over the same land: only the light is worked out again */
+let litKey='';function relight(c){const k=(c.td||'auto')+(c.wx||'auto');if(k===litKey)return;litKey=k;setLight(lightFor(TR,seed,c.td,c.wx));pickSun(LT);genLight();genTreeMap();nightly()}
 /* returns when the asked-for world is standing; quick skips the paper intro */
-async function loadWorld(c,quick){while(busyW)await busyW;if(worldKey===keyOf(c)){if(CLS!==CLASS[c.cl]){CLS=CLASS[c.cl];genSpeeds()}if(quick)settle();return}
+async function loadWorld(c,quick){while(busyW)await busyW;if(worldKey===keyOf(c)){relight(c);if(CLS!==CLASS[c.cl]){CLS=CLASS[c.cl];genSpeeds()}if(quick)settle();return}
  $('load').textContent=tx('load');$('load').hidden=false;$('play').disabled=true;let done;busyW=new Promise(r=>done=r);await frame2();
  try{buildWorld(c);soloCars();toGrid();place(0);U.uC.value.set(me.x,me.z);U.uM.value=0;menuT=0;gate.visible=puffs.visible=marks.visible=false;cars.forEach(k=>k.m.visible=false);if(quick||calm){settle();menuT=9}camera(1,true)}
  finally{busyW=null;$('load').hidden=true;$('play').disabled=false;done()}}
@@ -26,7 +28,7 @@ function finish(){const p=rank(me);me.fin=clock;mode='over';overT=0;if(netRace)t
  $('fA').textContent=netRace?tx('toroom'):tx('again');$('fN').hidden=$('fM').hidden=netRace;standings();[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.35),i*130));clock+=0;show('fin')}
 function toMenu(){mode='menu';paused=false;menuT=9;freeAll();$('msg').style.fontSize='';if(netRace){netRace=false;tell({q:net.loaded,s:null,b:null})}soloCars();toGrid();settle();place(0);camera(1,true);show('menu');drawPick()}
 function backToRoom(){const q=mode==='race'||mode==='count'||mode==='hold';mode='menu';paused=false;menuT=9;freeAll();$('msg').style.fontSize='';netRace=false;tell(q?{q:net.loaded,s:null,b:null}:{s:null,b:null});if(net.host){net.ph='lobby';tell({ph:'lobby'});lobbyTell()}soloCars();toGrid();settle();place(0);camera(1,true);show('net');drawNet()}
-function pause(v){if(mode!=='race'&&mode!=='count'&&mode!=='hold')return;paused=v;freeAll();$('pA').hidden=netRace;$('pM').textContent=netRace?tx('toroom'):tx('menu');show(v?'pau':'hud')}
+function pause(v){if(mode!=='race'&&mode!=='count'&&mode!=='hold')return;paused=v;freeAll();$('pA').hidden=$('pWhen').hidden=netRace;$('pM').textContent=netRace?tx('toroom'):tx('menu');show(v?'pau':'hud')}
 $('play').onclick=()=>{if(inRoom()){show('net');drawNet()}else start()};$('fA').onclick=()=>netRace?backToRoom():start();$('fN').onclick=()=>{SET.track=TRACKS[(TRACKS.findIndex(t=>t.id===SET.track)+1)%TRACKS.length].id;store();drawPicker();start()};
 $('fM').onclick=()=>{toMenu();wantWorld()};$('pM').onclick=()=>{if(netRace)backToRoom();else toMenu()};$('pz').onclick=()=>pause(true);$('pC').onclick=()=>pause(false);$('pA').onclick=start;$('pO').onclick=()=>openSet('pau');
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!netRace)pause(true);else freeAll();if(AC){eg.gain.value=ng.gain.value=wg.gain.value=tg.gain.value=twg.gain.value=0}}});
@@ -40,7 +42,8 @@ function watch(raw){if(lockQ||mode!=='race'||paused||raw>.25)return;slT+=raw;if(
 function mirPlace(){const w=Math.min(300,port?VW-182:VW*.4),h=w/3.5,x=port?114+(VW-182-w)/2:(VW-w)/2;mirRect=[x/VW,1-(port?84:52)/VH-h/VH,w/VW,h/VH]}addEventListener('resize',mirPlace);
 
 /* ================= Loop ================= */
-let simT=0;function step(dt){hitT-=dt;U.uT.value+=dt;padStep(dt);if(!me)return;
+let simT=0;function step(dt){hitT-=dt;if(freeze>0){freeze-=dt;dt*=.35} /* the blink of a hard impact */
+ U.uT.value+=dt;padStep(dt);if(!me)return;
  if(mode==='menu'){menuT+=dt;if(U.uM.value<9){U.uM.value=Math.max(0,menuT-.7)*.95;if(U.uM.value>3.2)settle()}puffStep(dt);camera(dt);return}
  if(paused&&!netRace)return;
  if(mode==='hold'){place(dt);camera(dt);hud(dt);return}
@@ -49,7 +52,7 @@ let simT=0;function step(dt){hitT-=dt;U.uT.value+=dt;padStep(dt);if(!me)return;
   if(netRace&&!net.host&&!net.solo&&performance.now()-net.bT>2600)net.solo=true;let b=0;for(const c of cars){if(c.gone)continue;if(c.kind==='bot'){const i=b++;if(netRace&&!net.host&&!net.solo)botMove(c,i,dt);else{rival(c,dt);if(!c.fin&&c.s>=L*LAPS)c.fin=clock}}else if(c.kind==='net')netMove(c,dt)}
   drive(me,dt);contact();top=Math.max(top,me.v);if(mode==='race'&&me.s>=L*LAPS)finish();if(mode==='over'){overT+=dt;simT+=dt;if(simT>.5){simT=0;standings()}}}
  place(dt);camera(dt);if(mode!=='over')hud(dt)}
-let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CLASS,LODS,rank,start,loadWorld,soloCfg,pickTrack,useQ,QUAL,show,netStep,rp,rc,marks,S,RN,locate,ground,surf,PY,BK,pp,get me(){return me},get cars(){return cars},get L(){return L},get LAPS(){return LAPS},get mode(){return mode},get clock(){return clock},get q(){return[step0,pr,NEAR]},set auto(v){auto=v},set noRand(v){},hold:false,nodraw:false};
+let last=0;const dbg=window.rally={step,draw,R,cam,key,pad,I,net,U,SET,TRACKS,CLASS,LODS,rank,start,loadWorld,soloCfg,pickTrack,useQ,QUAL,show,netStep,rp,rc,marks,S,RN,locate,ground,surf,PY,BK,pp,get me(){return me},get cars(){return cars},get L(){return L},get LAPS(){return LAPS},get mode(){return mode},get clock(){return clock},get q(){return[step0,pr,NEAR]},set auto(v){auto=v},set noRand(v){},lane:0,get RW(){return RW},hold:false,nodraw:false};
 function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;netStep(Math.min(raw,.2));if(dbg.hold||document.hidden)return;let d=Math.min(raw,netRace?.3:.1);while(d>1e-4){const h=Math.min(d,1/60);step(h);d-=h}
  engine();if(dbg.nodraw)return;draw();watch(raw)}
 applyLang();padMode();setQuality();$('load').hidden=false;$('tracks').querySelector('[aria-checked=true]')?.scrollIntoView({inline:'center',block:'nearest'});

@@ -23,6 +23,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <canvas id="c"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8A7 7 0 0 1 12 3.2z"/><path d="M18.5 2.5v4M16.5 4.5h4"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
 <symbol id="i-look" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10h-4"/><path d="M8 5L4 9l4 4"/></symbol>
@@ -62,6 +64,12 @@ h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:800}h3{font-
 .go{flex:1.7;min-height:56px;padding:0 18px;border-radius:14px;background:var(--or);color:#160a00;font-weight:800;font-size:19px}
 .go.alt{flex:1;background:#ffffff29;color:#fff;font-size:17px}.go:disabled{opacity:.45}
 #wBox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;font-weight:600;font-size:15px;margin-top:6px}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pk{position:relative;display:flex;align-items:center;gap:8px;height:48px;padding:0 34px 0 12px;border-radius:14px;background:#0f1a27cc;font-weight:600;font-size:15px;cursor:pointer}
+.pk svg{width:20px;height:20px;flex:none}
+.pk select{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px;background:none;color:#fff;font:inherit;font-weight:700;padding:0 30px 0 42px;text-overflow:ellipsis;cursor:pointer;touch-action:manipulation}
+.pk select:focus-visible{outline:3px solid #fff;outline-offset:2px}.pk option{background:#0f1a27;color:#fff}
+.pk::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 input[type=range]{height:36px;width:100%;margin:0;accent-color:var(--or)}
 .pl{background:#f6f8f9;color:#10161d;box-shadow:inset 0 0 0 2px #f6f8f9,inset 0 0 0 4px #10161d;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 #bCar{display:flex;align-items:center;gap:8px;padding:0 12px 0 6px;font-size:15px}#bNum{min-width:40px;height:32px;line-height:32px;border-radius:7px;padding:0 7px;font-size:16px}
@@ -72,7 +80,9 @@ input[type=range]{height:36px;width:100%;margin:0;accent-color:var(--or)}
 #load{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:9;padding:10px 18px;border-radius:12px;background:#0f1a27e6;font-weight:700;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .nv{display:none}
 @media(hover:hover) and (pointer:fine){.nv{display:grid;position:absolute;z-index:2;top:36px}.wrap{position:relative;margin-inline:0!important}#nL{left:8px}#nR{right:8px}}
-@media(max-height:520px){#menu header{padding-top:10px}h1{font-size:30px}h1 span{display:inline}.tk{height:84px;width:104px}.tk svg{height:46px;inset:4px 10px auto}.pick{max-height:82vh}#cDesc{display:none}.cta{margin-top:8px}.go{min-height:48px}.seg button{min-height:40px}.nv{top:22px}#menu{background:linear-gradient(#070c1399,#070c1300 22%,#070c13a6 40%,#070c13e6 62%,#070c13f5)}#wBox{grid-template-columns:auto auto auto minmax(60px,1fr) auto minmax(60px,1fr);margin-top:0}#wBox .st span{min-width:44px}}
+@media(max-height:520px){#menu header{padding-top:10px}h1{font-size:30px}h1 span{display:inline}.tk{height:72px;width:100px}.tk svg{height:40px;inset:3px 8px auto}#tracks{margin:4px 0}.pick{max-height:calc(100vh - 44px);padding-bottom:10px}#cDesc{display:none}.when{margin-top:6px}.pk{height:40px}.cta{margin-top:7px}.go{min-height:44px}.seg button{min-height:40px}.nv{top:22px}#menu{background:linear-gradient(#070c1399,#070c1300 22%,#070c13a6 40%,#070c13e6 62%,#070c13f5)}#wBox{grid-template-columns:auto auto auto minmax(60px,1fr) auto minmax(60px,1fr);margin-top:0}#wBox .st span{min-width:44px}}
+#menu .pick{padding-bottom:0}#menu .cta{position:sticky;bottom:0;z-index:2;margin-top:4px;padding-block:8px max(18px,env(safe-area-inset-bottom));background:linear-gradient(#070c1300,#070c13f0 12px)}
+@media(max-height:520px){#menu .cta{padding-block:5px 9px}}@media(max-height:520px) and (max-width:720px){#bCar span{display:none}#bCar{padding-right:6px}h1{font-size:26px}}
 @media(min-width:900px){.pick{width:min(880px,100%)}#tracks{padding-inline:56px}}
 </style>
 <div id="load">…</div>
@@ -84,6 +94,7 @@ input[type=range]{height:36px;width:100%;margin:0;accent-color:var(--or)}
   <div id="wBox" hidden><label for="wS" data-t="wnum"></label><div class="st"><span id="wS" style="text-align:left"></span><button id="wNew" style="width:auto;padding:0 14px;font-size:15px" data-t="wnew"></button></div><label for="pk" data-t="peaks"></label><input id="pk" type="range" min=".4" max="1.7" step=".05"><label for="ro" data-t="rough"></label><input id="ro" type="range" min=".25" max=".72" step=".01"></div>
   <div class="wrap"><button id="nL" class="ib nv" data-l="prev"><svg class="i"><use href="#i-back"/></svg></button><div id="tracks" role="radiogroup" data-l="tracks"></div><button id="nR" class="ib nv" data-l="nextt"><svg class="i"><use href="#i-fwd"/></svg></button></div>
   <div id="classes" class="seg"></div><p id="cDesc" class="sub" style="margin-top:6px"></p>
+  <div class="when"><label class="pk"><svg class="i"><use href="#i-sun"/></svg><select data-w="td" data-l="hour"></select></label><label class="pk"><svg class="i"><use href="#i-snow"/></svg><select data-w="wx" data-l="wx"></select></label></div>
   <div class="cta"><button id="play" class="go" disabled></button><button id="bOn" class="go alt" data-t="online"></button></div>
  </div>
 </div>
@@ -121,7 +132,6 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
   <div class="opt" style="margin-top:8px"><span data-t="mirror"></span><div class="seg" id="oMirror"></div></div>
   <div class="opt"><span data-t="unit"></span><div class="seg" id="oUnit"></div></div>
   <div class="opt"><span data-t="sound"></span><div class="seg" id="oSound"></div></div>
-  <p class="note" id="keys" style="margin-top:22px"></p>
  </div>
 </div>
 <div id="net" class="scr sheet" hidden>
@@ -160,7 +170,12 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
 #pz{position:absolute;right:12px;top:78px;pointer-events:auto;text-shadow:none}
 #msg{position:absolute;left:0;right:0;top:21vh;text-align:center;font-weight:800;font-size:clamp(40px,12vw,92px);line-height:1;letter-spacing:-.03em}
 #hint{position:absolute;left:0;right:0;top:calc(21vh + clamp(44px,13vw,98px));text-align:center;font-weight:700;font-size:17px}
-#tbar{position:absolute;right:20px;bottom:22px;width:220px;font-weight:800;font-size:15px}#tbar div{height:12px;border-radius:6px;background:#0f1a2799;overflow:hidden;margin-top:4px}#tbar b{display:block;height:100%;background:var(--or);transform-origin:left;transform:scaleX(0)}
+#ctl{position:absolute;right:16px;bottom:16px;width:316px;max-width:calc(100vw - 32px);padding:11px 13px 12px;border-radius:14px;background:#0c1622a6;text-shadow:none}
+#tbar{font-weight:800;font-size:14px;display:flex;align-items:center;gap:10px}#tbar div{flex:1;height:12px;border-radius:6px;background:#0f1a2799;overflow:hidden}#tbar b{display:block;height:100%;background:var(--or);transform-origin:left;transform:scaleX(0)}
+#kl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:10px;font-size:13px;font-weight:600;line-height:1.15}
+#kl div{display:flex;align-items:center;gap:7px;min-height:24px}#kl span{display:flex;gap:3px;flex:none}
+#kl kbd{font:inherit;font-weight:800;font-size:12px;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#ffffff26;box-shadow:inset 0 -2px 0 #0006;display:grid;place-items:center}#kl kbd svg{width:15px;height:18px;stroke-width:1.8}
+#kl .on kbd{background:var(--or);color:#160a00}#kl .wide{grid-column:1/-1}
 #pads{position:absolute;inset:0;touch-action:none}
 .p{position:absolute;pointer-events:auto;background:#0f1a2766;border:2px solid #ffffff73;display:grid;place-items:center;font-weight:800;font-size:14px;text-shadow:none;touch-action:none;overflow:hidden}
 .p.on{background:#0f1a27cc;border-color:#fff}.p span,.p svg{position:relative;pointer-events:none}
@@ -178,8 +193,9 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
 #pH{right:12px;bottom:20px;width:76px;height:214px;border-radius:20px}#pH u{position:absolute;left:5px;right:5px;height:46px;bottom:3px;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums;pointer-events:none}
 [data-gas=lever] #pB{right:98px}[data-gas=lever] #pN{right:98px;bottom:122px}[data-gas=lever] #pD{right:12px;bottom:244px}
 [data-gas=auto] #pB{right:12px;width:96px;height:96px}[data-gas=auto] #pD{right:118px;bottom:24px}[data-gas=auto] #pN{right:16px;bottom:128px;width:88px;height:88px}
-@media(hover:hover) and (pointer:fine){#pads{display:none}}@media(pointer:coarse){#tbar{display:none}}
+@media(hover:hover) and (pointer:fine){#pads{display:none}}@media(pointer:coarse){#ctl{display:none}}
 @media(max-height:520px){#map{width:72px;height:72px}#msg{top:18vh}#hint{top:calc(18vh + 74px)}#hud{padding-top:8px}#pz{top:68px}#pads #pV{left:210px;bottom:90px}#pads #pX{left:210px;bottom:22px}[data-gas=lever] #pD{right:182px;bottom:22px}#pH{height:min(214px,calc(100vh - 134px))}}
+@media(max-height:520px){#ctl{width:290px;padding:8px 10px}#kl{gap:3px 10px;margin-top:6px;font-size:12px}}
 @media(max-height:350px){#pG{height:110px}[data-gas=pedals] #pN{width:70px;height:70px;bottom:134px}#pH{height:180px}[data-gas=auto] #pN{width:78px;height:78px;bottom:122px}}
 @media(max-width:350px){#pL,#pR{width:76px}#pR{left:94px}#pS{width:160px}#pB{right:98px;width:62px}}
 </style>
@@ -188,7 +204,7 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
  <div id="sub"><span id="lap"></span><span id="clk">0:00.0</span></div>
  <canvas id="map" width="176" height="176"></canvas><button id="pz" class="ib" data-l="pause"><svg class="i"><use href="#i-pause"/></svg></button>
  <div id="msg" aria-live="polite"></div><div id="hint"></div>
- <div id="tbar"><span data-t="turbo"></span><div><b id="tb"></b></div></div>
+ <div id="ctl"><div id="tbar"><span data-t="turbo"></span><div><b id="tb"></b></div></div><div id="kl"></div></div>
  <div id="pads" data-steer="buttons" data-gas="pedals">
   <div id="pL" class="p" data-k="l"><svg class="i"><use href="#i-back"/></svg></div><div id="pR" class="p" data-k="r"><svg class="i"><use href="#i-fwd"/></svg></div>
   <div id="pW" class="p" data-k="wheel"><svg viewBox="0 0 176 176" fill="none"><circle cx="88" cy="88" r="74" stroke="#10181f" stroke-width="22" opacity=".82"/><circle cx="88" cy="88" r="84" stroke="#ffffff80" stroke-width="2"/><circle cx="88" cy="88" r="63" stroke="#ffffff66" stroke-width="2"/><path d="M26 80l44 4v14l-42 6M150 80l-44 4v14l42 6M80 108l-4 42h24l-4-42" fill="#10181f" opacity=".86"/><circle cx="88" cy="90" r="22" fill="#10181f" stroke="#ffffff80" stroke-width="2"/><path d="M80 5h16v18H80z" fill="#ff7a1a"/></svg></div>
@@ -216,6 +232,7 @@ claude-share{display:block;margin-top:10px}claude-share[hidden]{display:none}cla
 </div>
 <div id="pau" class="scr end" hidden>
  <h2 data-t="paused" style="font-size:40px"></h2>
+ <div class="cta" id="pWhen"><div class="when" style="flex:1;margin:0"><label class="pk"><svg class="i"><use href="#i-sun"/></svg><select data-w="td" data-l="hour"></select></label><label class="pk"><svg class="i"><use href="#i-snow"/></svg><select data-w="wx" data-l="wx"></select></label></div></div>
  <div class="cta"><button id="pC" class="go" data-t="cont"></button></div><div class="cta"><button id="pA" class="go alt" data-t="again"></button><button id="pO" class="go alt" data-t="set"></button><button id="pM" class="go alt" data-t="menu"></button></div>
 </div>
 

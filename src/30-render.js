@@ -119,7 +119,7 @@ const sx=new T.Vector3(),sy=new T.Vector3();
 function setLight(l){LT=l;SUN.set(...l.sv).normalize();sx.crossVectors(new T.Vector3(0,1,0),SUN).normalize();sy.crossVectors(SUN,sx);
  sun.color.set(l.sun[0]);sun.intensity=l.sun[1];hemi.color.set(l.hemi[0]);hemi.groundColor.set(l.hemi[1]);hemi.intensity=l.hemi[2];S.fog.density=l.fog;
  U.uSD.value.copy(SUN);l.sky.forEach((c,i)=>U['uS'+i].value.set(...c));U.uSK.value.set(...l.gk,0,0);U.uMist.value.set(...l.mist);U.uX.value=l.exp;U.uCl.value=l.cloud;U.uNight.value=l.night||0;U.uAur.value=l.aurora||0;
- const a=l.night?.17:.8;U.uAmb.value.set(a*lerp(1,l.sky[0][0],.5),a*lerp(1,l.sky[0][1],.5),a*lerp(1,l.sky[0][2],.4));U.uWind.value.set(.8,.6,l.wind);
+ const a=l.night?.46:.8;U.uAmb.value.set(a*lerp(1,l.sky[0][0],.5),a*lerp(1,l.sky[0][1],.5),a*lerp(1,l.sky[0][2],.4));U.uWind.value.set(.8,.6,l.wind);
  if(l.night){if(!beam.parent)S.add(beam,beam.target);beam.intensity=125}else S.remove(beam,beam.target);
  GU.sat.value=l.sat;GU.ts.value.set(...l.ts);GU.th.value.set(...l.th)}
 /* sky: two layers of drifting cloud, sun or moon, stars and northern lights at night */
@@ -161,7 +161,7 @@ addEventListener('resize',size);
 function full(m,to){quad.material=m;R.setRenderTarget(to);R.render(PS,PC)}
 function draw(){R.info.reset();GU.k.value=(GU.k.value+.618)%1;
  if(mirOn&&(mirT^=1)){const v=me&&me.m.visible;if(v)me.m.visible=false;R.shadowMap.autoUpdate=false;R.setRenderTarget(RM);R.render(S,camM);R.shadowMap.autoUpdate=true;if(v)me.m.visible=true}
- R.setRenderTarget(RT);R.render(S,cam);rutFull=false;
+ R.setRenderTarget(RT);R.render(S,cam);rutFull=false;for(const b of banks)b.full=false;
  if(QL.fx){/* sun on screen? shafts only when it is */sv.copy(cam.position).addScaledVector(SUN,400).project(cam);const on=sv.z<1&&Math.abs(sv.x)<1.4&&Math.abs(sv.y)<1.5;GU.sp.value.set(sv.x*.5+.5,sv.y*.5+.5,on&&!LT.night?glare.material.opacity*1.3*(1-sm(1,1.45,Math.max(Math.abs(sv.x),Math.abs(sv.y)))):0);
   full(PB,RA);PH.uniforms.t.value=RA.texture;PH.uniforms.d.value.set(1.4/RA.width,0);full(PH,RB);PH.uniforms.t.value=RB.texture;PH.uniforms.d.value.set(0,1.4/RA.height);full(PH,RA);GU.g.value=RA.texture;GU.bo.value=LT.night?1.25:.62}else GU.bo.value=0;
  full(PF,null)}

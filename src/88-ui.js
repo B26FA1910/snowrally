@@ -4,7 +4,8 @@ const TXT={mn:{load:'Ертөнцийг үүсгэж байна…',play:'Ура
  nbuttons:'Зүүн, баруун сумыг дарж эргэнэ.',nwheel:'Жолооны хүрдийг хуруугаараа эргүүлнэ. Бага эргүүлбэл бага эргэнэ.',nslide:'Хуруугаа хажуу тийш гулсуулна. Хол гулсуулах тусам хурц эргэнэ.',ntilt:'Утсаа зүүн, баруун тийш хазайлгана.',
  gas:'Хурд',pedals:'Дөрөө',lever:'Хөшүүрэг',auto:'Автомат',npedals:'Газ, тоормосоо өөрөө гишгэнэ. Дөрөөний дээд хэсэгт дарвал газ ихэснэ.',nlever:'Хөшүүргээр хурдаа тогтооно. Машин тэр хурдаа өөрөө барина.',nauto:'Машин үргэлж хурдална. Та зөвхөн тоормослоно.',
  sens:'Жолооны мэдрэмж',assist:'Замаа барихад туслах',gfx:'График',gauto:'Автомат',high:'Өндөр',mid:'Дунд',low:'Хөнгөн',gfxn:'Тоглоом гацвал «Хөнгөн» гэснийг сонгоорой.',mirror:'Арын толь',unit:'Хурдны нэгж',kmh:'км/ц',mph:'mph',sound:'Дуу',on:'Асаах',off:'Унтраах',color:'Машины өнгө',car:'Машин',num:'Машины дугаар',numn:'Дугаар дээр дарж шууд бичиж болно.',numm:'Дугаарыг багасгах',nump:'Дугаарыг нэмэх',
- keys:'Гар дээр: сум эсвэл WASD жолоодно, Space дрифт, Shift турбо, C арагш харна, R замд буцна, Esc түр зогсооно.',turbo:'Турбо',gasb:'Газ',brake:'Тоормос',drift:'Дрифт',look:'Арагш харах',reset:'Замд буцах',pause:'Түр зогсоох',go:'Яв!',final:'Сүүлийн тойрог',wrong:'Буруу тийш!',draft:'Ар салхинд орлоо',
+ turbo:'Турбо',gasb:'Газ',brake:'Тоормос',drift:'Дрифт',look:'Арагш харах',reset:'Замд буцах',pause:'Түр зогсоох',go:'Яв!',final:'Сүүлийн тойрог',wrong:'Буруу тийш!',draft:'Ар салхинд орлоо',hour:'Цаг',wx:'Агаар',td_auto:'Цаг: авто',td_dawn:'Өглөө',td_day:'Өдөр',td_dusk:'Орой',td_night:'Шөнө',wx_auto:'Агаар: авто',wx_clear:'Цэлмэг',wx_cloudy:'Үүлэрхэг',wx_snow:'Цастай',wx_fog:'Манантай',wx_storm:'Шуурга',
+ steerk:'Жолоо',free:'Чөлөөт харах (дараад чирнэ)',faster:'Хурд нэмэх',slower:'Хурд хасах',space:'Space',mouse:'Хулганы баруун товч',
  paused:'Түр зогссон',cont:'Үргэлжлүүлэх',again:'Дахин уралдах',menu:'Цэс',next:'Дараагийн зам',place:'-р байр',total:'Нийт хугацаа',blap:'Шилдэг тойрог',tsp:'Дээд хурд',record:'Шинэ дээд амжилт!',w1:'Ялалт! Гайхалтай жолоодлоо.',w3:'Тавцанд гарлаа.',w9:'Дахиад оролдоод үзээрэй.',
  netT:'Онлайн уралдаан',nick:'Таны нэр',mk:'Өрөө нээх',jn:'Нэгдэх',code:'Өрөөний код',rooms:'Нээлттэй өрөөнүүд',norooms:'Одоогоор нээлттэй өрөө алга. Өрөө нээгээд найздаа кодоо хэлээрэй.',invite:'Найзаа урих',players:'Уралдагчид',host:'эзэн',you:'та',start:'Эхлүүлэх',change:'Зам солих',done:'Болсон',bots:'Сул байранд компьютер жолооч',leave:'Өрөөнөөс гарах',toroom:'Өрөөнд буцах',
  conn:'Холбогдож байна…',nonet:'Онлайн горим зөвхөн claude.ai дээрх энэ хуудсанд, нэвтэрсэн бөгөөд урилга авсан хүмүүст ажиллана. Энд холбогдож чадсангүй.',lobby:'Холбогдлоо. Хуудсан дээр байгаа хүн: ',waith:'Өрөөний эзэн уралдааныг эхлүүлэхийг хүлээж байна.',youh:'Та өрөөний эзэн. Бүгд ирмэгц эхлүүлээрэй.',racing:'Уралдаж байна',waitp:'Бусдыг ачаалахыг хүлээж байна…',left:'гарлаа',full:'Өрөө дүүрсэн байна.',lost:'Холболт тасарлаа.',nerr:'Өрөөнд орж чадсангүй. Дахин оролдоно уу.',running:'уралдаж байна'},
@@ -13,7 +14,8 @@ en:{load:'Growing the world…',play:'Race',online:'Online',set:'Settings',back:
  nbuttons:'Press the left and right arrows.',nwheel:'Turn the steering wheel with your thumb. A small turn is a small steer.',nslide:'Slide your thumb sideways. The further it goes, the sharper you turn.',ntilt:'Lean the phone left and right.',
  gas:'Speed',pedals:'Pedals',lever:'Speed lever',auto:'Automatic',npedals:'You work the gas and the brake. Pressing higher on the pedal gives more gas.',nlever:'Set your speed with the lever and the car holds it.',nauto:'The car always accelerates. You only brake.',
  sens:'Steering sensitivity',assist:'Lane assist',gfx:'Graphics',gauto:'Auto',high:'High',mid:'Medium',low:'Light',gfxn:'If the game stutters, choose Light.',mirror:'Rear mirror',unit:'Speed unit',kmh:'km/h',mph:'mph',sound:'Sound',on:'On',off:'Off',color:'Car colour',car:'Car',num:'Car number',numn:'Tap the number to type your own.',numm:'Lower number',nump:'Higher number',
- keys:'Keyboard: arrows or WASD to drive, Space to drift, Shift for turbo, C to look back, R to reset, Esc to pause.',turbo:'Turbo',gasb:'Gas',brake:'Brake',drift:'Drift',look:'Look back',reset:'Back to the road',pause:'Pause',go:'Go!',final:'Final lap',wrong:'Wrong way!',draft:'Slipstream',
+ turbo:'Turbo',gasb:'Gas',brake:'Brake',drift:'Drift',look:'Look back',reset:'Back to the road',pause:'Pause',go:'Go!',final:'Final lap',wrong:'Wrong way!',draft:'Slipstream',hour:'Time',wx:'Weather',td_auto:'Time: auto',td_dawn:'Morning',td_day:'Day',td_dusk:'Evening',td_night:'Night',wx_auto:'Weather: auto',wx_clear:'Clear',wx_cloudy:'Cloudy',wx_snow:'Snowfall',wx_fog:'Fog',wx_storm:'Blizzard',
+ steerk:'Steer',free:'Free look (hold and drag)',faster:'Speed up',slower:'Slow down',space:'Space',mouse:'Right mouse button',
  paused:'Paused',cont:'Continue',again:'Race again',menu:'Menu',next:'Next track',place:'',total:'Race time',blap:'Best lap',tsp:'Top speed',record:'New best time!',w1:'You won. Superb driving.',w3:'On the podium.',w9:'Have another go.',
  netT:'Online race',nick:'Your name',mk:'Open a room',jn:'Join',code:'Room code',rooms:'Open rooms',norooms:'No open rooms right now. Open one and tell a friend the code.',invite:'Invite a friend',players:'Drivers',host:'host',you:'you',start:'Start',change:'Change track',done:'Done',bots:'Computer drivers in empty places',leave:'Leave room',toroom:'Back to the room',
  conn:'Connecting…',nonet:'Online play works on this page at claude.ai for people who are signed in and invited. It could not connect here.',lobby:'Connected. People on this page: ',waith:'Waiting for the host to start the race.',youh:'You are the host. Start when everyone is here.',racing:'Racing',waitp:'Waiting for the others to load…',left:'left',full:'That room is full.',lost:'Connection lost.',nerr:'Could not enter the room. Please try again.',running:'racing'}};
@@ -28,11 +30,12 @@ const ic=(n,box)=>`<svg class="i"${box?` viewBox="${box}"`:''}><use href="#i-${n
 const lapsOf=t=>SET.laps[t.id]||t.laps,bestKey=()=>`${TR.id}${TR.id==='world'?SET.world.seed:''}|${SET.cls}|${LAPS}`;
 const css=c=>`rgb(${c.map(v=>Math.round(v*255)).join()})`;
 function miniPath(t,w,h){const p=route(t).mini;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,z]of p){a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z)}const k=Math.min(w/(c-a),h/(d-b));return'M'+p.map(([x,z])=>((x-(a+c)/2)*k+w/2).toFixed(1)+' '+((z-(b+d)/2)*k+h/2).toFixed(1)).join('L')+'Z'}
+const skyOf=q=>lightFor(q,q.id==='world'?SET.world.seed:q.seed,SET.td,SET.wx).sky;
 function drawPicker(){const t=track(SET.track),n=lapsOf(t),r=route(t),w=t.id==='world';
- $('tracks').innerHTML=TRACKS.map(q=>{const l=lightOf(q,q.id==='world'?SET.world.seed:q.seed).sky;return`<button class="tk" role="radio" data-id="${q.id}" aria-checked="${q.id===SET.track}" style="background:linear-gradient(${css(l[2])},${css(l[1])} 45%,${css(l[0])})"><svg viewBox="0 0 92 70"><path d="${miniPath(q,80,58)}" transform="translate(6 6)"/></svg><b>${nm(q)}</b></button>`}).join('');
+ $('tracks').innerHTML=TRACKS.map(q=>{const l=skyOf(q);return`<button class="tk" role="radio" data-id="${q.id}" aria-checked="${q.id===SET.track}" style="background:linear-gradient(${css(l[2])},${css(l[1])} 45%,${css(l[0])})"><svg viewBox="0 0 92 70"><path d="${miniPath(q,80,58)}" transform="translate(6 6)"/></svg><b>${nm(q)}</b></button>`}).join('');
  drawPick()}
 function drawPick(){const t=track(SET.track),n=lapsOf(t),r=route(t),w=t.id==='world';for(const b of $('tracks').children)b.setAttribute('aria-checked',b.dataset.id===SET.track);
- $('tName').textContent=nm(t);const bk=SET.best[`${t.id}${w?SET.world.seed:''}|${SET.cls}|${n}`];$('tDesc').textContent=`${(r.L/1000).toFixed(1)} ${tx('km')}. ${SET.lang==='mn'?t.tmn:t.ten}.${bk?` ${tx('best')} ${time(bk)}`:''}`;
+ $('tName').textContent=nm(t);const bk=SET.best[`${t.id}${w?SET.world.seed:''}|${SET.cls}|${n}`];$('tDesc').textContent=`${(r.L/1000).toFixed(1)} ${tx('km')}.${SET.td==='auto'&&SET.wx==='auto'?` ${SET.lang==='mn'?t.tmn:t.ten}.`:''}${bk?` ${tx('best')} ${time(bk)}`:''}`;
  $('lN').textContent=`${n} ${SET.lang==='en'&&n===1?'lap':tx('laps')}`;$('wBox').hidden=!w;$('wS').textContent=SET.world.seed;$('pk').value=SET.world.peaks;$('ro').value=SET.world.rough;
  seg('classes',Object.keys(CLASS),k=>nm(CLASS[k]),SET.cls,k=>{SET.cls=k;store();CLS=CLASS[k];drawPick();roomCfg()});$('cDesc').textContent=SET.lang==='mn'?CLASS[SET.cls].dmn:CLASS[SET.cls].den;
  $('play').textContent=inRoom()?tx('done'):tx('play');$('bOn').hidden=inRoom()}
@@ -44,6 +47,12 @@ const stepTrack=d=>pickTrack(TRACKS[(TRACKS.findIndex(t=>t.id===SET.track)+d+TRA
 const stepLaps=d=>{const t=track(SET.track);SET.laps[t.id]=clamp(lapsOf(t)+d,1,9);store();drawPick();roomCfg()};$('lM').onclick=()=>stepLaps(-1);$('lP').onclick=()=>stepLaps(1);
 $('wNew').onclick=()=>{let n;do n=1+Math.floor(Math.random()*9999);while(n===SET.world.seed);SET.world.seed=n;store();drawPicker();roomCfg();wantWorld()};
 $('pk').onchange=e=>{SET.world.peaks=+e.target.value;store();roomCfg();wantWorld()};$('ro').onchange=e=>{SET.world.rough=+e.target.value;store();roomCfg();wantWorld()};
+
+/* ================= Time of day and weather ================= */
+const whenText=(td,wx)=>[td,wx].map((v,i)=>v==='auto'?'':tx((i?'wx_':'td_')+v).toLowerCase()).filter(Boolean).join(', ');
+function drawWhen(){for(const e of document.querySelectorAll('select[data-w]')){const w=e.dataset.w,list=w==='td'?TODS:WXS;if(e.dataset.l!==SET.lang){e.dataset.l=SET.lang;e.replaceChildren(...list.map(k=>new Option(tx(w+'_'+k),k)))}e.value=SET[w]}}
+document.addEventListener('change',e=>{const w=e.target.dataset?.w;if(!w)return;SET[w]=e.target.value;store();drawWhen();for(const b of $('tracks').children){const l=skyOf(track(b.dataset.id));b.style.background=`linear-gradient(${css(l[2])},${css(l[1])} 45%,${css(l[0])})`}drawPick();roomCfg();
+ if(!netRace&&!busyW&&worldKey===keyOf(soloCfg()))relight(soloCfg());else wantWorld()});
 
 /* ================= Settings ================= */
 let setFrom='menu';const tiltOK=touch&&'DeviceOrientationEvent'in window&&window.top===window.self&&window.isSecureContext;
@@ -68,12 +77,12 @@ const openGar=from=>{garFrom=from;drawGar();show('gar')},closeGar=()=>{clearTime
 $('bCar').onclick=()=>openGar('menu');$('rCar').onclick=()=>openGar('net');$('garX').onclick=$('garOk').onclick=closeGar;
 $('sens').oninput=e=>{SET.sens=+e.target.value;store()};
 const openSet=from=>{setFrom=from;drawSet();show('set')};$('bSet').onclick=()=>openSet('menu');$('setX').onclick=()=>{show(setFrom);if(setFrom==='pau')pause(true)};
-function applyLang(){document.documentElement.lang=SET.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx(e.dataset.t));document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.l)));$('bLang').textContent=SET.lang==='mn'?'EN':'MN';$('keys').hidden=touch;$('keys').textContent=tx('keys');$('load').textContent=tx('load');drawPicker();drawSet();drawGar();drawNet();if(worldKey)genGate()}
+function applyLang(){document.documentElement.lang=SET.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx(e.dataset.t));document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.l)));$('bLang').textContent=SET.lang==='mn'?'EN':'MN';$('load').textContent=tx('load');drawPicker();drawWhen();drawSet();drawGar();drawNet();if(worldKey)genGate()}
 $('bLang').onclick=()=>{SET.lang=SET.lang==='mn'?'en':'mn';if(SET.unit!=='mph'||SET.lang==='mn')SET.unit='kmh';store();applyLang()};
 
 /* ================= Touch controls ================= */
 const ptr=new Map(),pads=$('pads');let wheelA=0,wheelV=0;
-function padMode(){pads.dataset.steer=SET.steer;pads.dataset.gas=SET.gas;const v={pL:'buttons',pR:'buttons',pW:'wheel',pS:'slide',pT:'tilt'};for(const k in v)$(k).hidden=SET.steer!==v[k];$('pG').hidden=SET.gas!=='pedals';$('pH').hidden=SET.gas!=='lever';ptr.clear();padRead()}
+function padMode(){pads.dataset.steer=SET.steer;pads.dataset.gas=SET.gas;const v={pL:'buttons',pR:'buttons',pW:'wheel',pS:'slide',pT:'tilt'};for(const k in v)$(k).hidden=SET.steer!==v[k];$('pG').hidden=SET.gas!=='pedals';$('pH').hidden=SET.gas!=='lever';ptr.clear();padRead();legend()}
 const rel=(id,e)=>{const b=$(id).getBoundingClientRect();return[(e.x-b.left)/b.width,(e.y-b.top)/b.height,b]};
 /* every finger is read together, so a thumb can roll from gas onto turbo or drift without letting go of the throttle */
 function padRead(){Object.assign(pad,{st:0,on:0,gas:0,brk:0,hb:0,tb:0,back:0});const on={};
@@ -105,6 +114,21 @@ addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)&&e.target.type!
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)key[k]=0});
 const freeAll=()=>{for(const k in key)key[k]=0;ptr.clear();padRead()};addEventListener('blur',freeAll);
 
+/* the keys stay on screen at the bottom right for anyone with a keyboard; a pressed key lights up */
+const KEYS=[['u',['W','↑'],()=>tx(SET.gas==='lever'?'faster':'gasb')],['h',['space'],()=>tx('drift')],['d',['S','↓'],()=>tx(SET.gas==='lever'?'slower':'brake')],['t',['Shift'],()=>tx('turbo')],['lr',['A','D'],()=>tx('steerk')],['b',['C'],()=>tx('look')],['x',['R'],()=>tx('reset')],['p',['Esc'],()=>tx('pause')],['m',['mouse'],()=>tx('free')]];
+function legend(){$('kl').replaceChildren(...KEYS.filter(k=>k[0]!=='u'||SET.gas!=='auto').map(([id,caps,label])=>{const d=document.createElement('div'),s=document.createElement('span');d.dataset.k=id;if(id==='m')d.className='wide';for(const c of caps){const b=document.createElement('kbd');if(c==='mouse'){b.innerHTML='<svg class="i" viewBox="0 0 20 24"><rect x="3" y="2" width="14" height="20" rx="7"/><path d="M10 2v8M3 10h14"/><path d="M10.8 3.2h1.4A4 4 0 0 1 16.2 7v2.2h-5.4z" fill="currentColor"/></svg>';b.setAttribute('aria-label',tx('mouse'))}else b.textContent=c==='space'?tx('space'):c;s.append(b)}d.append(s,label());return d}))}
+function legendLit(){for(const d of $('kl').children){const k=d.dataset.k;d.classList.toggle('on',k==='lr'?!!(key.l||key.r):k==='m'?!!look.on:!!key[k])}}
+
+/* ================= Free look: hold the right mouse button and drag; the wheel moves closer or further ================= */
+const look={on:0,a:0,p:0,z:0,k:0};
+addEventListener('mousedown',e=>{if(e.button!==2||!['race','count','hold','over'].includes(mode)||paused||e.target.closest?.('button,select,input'))return;look.on=1;$('c').style.cursor=document.body.style.cursor='grabbing';e.preventDefault()});
+addEventListener('pointerdown',e=>{if(e.button===2&&e.pointerType==='mouse')try{document.body.setPointerCapture(e.pointerId)}catch(x){}}); /* keeps turning when the pointer leaves the window */
+addEventListener('mousemove',e=>{if(!look.on)return;if(!(e.buttons&2)){lookEnd();return}look.a=wrapA(look.a-e.movementX*.0056);look.p=clamp(look.p+e.movementY*.0042,-.32,1.15)});
+const lookEnd=()=>{look.on=0;document.body.style.cursor=$('c').style.cursor=''};addEventListener('mouseup',e=>{if(e.button===2)lookEnd()});addEventListener('blur',lookEnd);
+addEventListener('wheel',e=>{if(look.on)look.z=clamp(look.z+Math.sign(e.deltaY)*.8,-2.6,9)},{passive:true});
+/* swings back behind the car when the button is let go */
+function lookStep(dt){look.k+=((look.on?1:0)-look.k)*Math.min(1,dt*(look.on?14:5));if(!look.on){const f=Math.exp(-dt*5.5);look.a*=f;look.p*=f;look.z*=f;if(look.k<.002)look.k=look.a=look.p=look.z=0}}
+
 /* ================= Race display ================= */
 const mapC=$('map').getContext('2d');let mapB=null,mapK=1,mapX=0,mapY=0,dots=[],hudT=0,lastR=0;
 function mapBase(){const c=document.createElement('canvas');c.width=c.height=176;const g=c.getContext('2d');let a=1e9,b=1e9,p=-1e9,q=-1e9;for(let i=0;i<N;i++){a=Math.min(a,PX[i]);b=Math.min(b,PZ[i]);p=Math.max(p,PX[i]);q=Math.max(q,PZ[i])}mapK=150/Math.max(p-a,q-b);mapX=88-(a+p)/2*mapK;mapY=88-(b+q)/2*mapK;
@@ -116,7 +140,7 @@ function hud(dt){if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent=''}hudT-=dt
  const f=c=>clamp(clamp(me.s/(L*LAPS),0,1)+clamp((c.s-me.s)/420,-.3,.3),0,1)*100; /* gaps magnified so rivals stay readable */
  cars.forEach((c,i)=>{dots[i].style.left=f(c)+'%';dots[i].hidden=!!c.gone});$('trk').firstElementChild.style.width=f(me)+'%';
  $('lap').textContent=`${tx('lap')} ${clamp(Math.floor(me.s/L)+1,1,LAPS)}/${LAPS}`;$('clk').textContent=time(mode==='count'?0:clock);$('hint').textContent=me.draft&&!me.boost&&mode==='race'&&!msgT?tx('draft'):'';
- $('pN').style.setProperty('--n',me.nos.toFixed(3));$('pN').classList.toggle('full',me.nos>.97);$('tb').style.transform=`scaleX(${me.nos})`;
+ $('pN').style.setProperty('--n',me.nos.toFixed(3));$('pN').classList.toggle('full',me.nos>.97);$('tb').style.transform=`scaleX(${me.nos})`;if(!touch)legendLit();
  $('pG').firstElementChild.style.height=(I.gas*100).toFixed(0)+'%';$('pB').firstElementChild.style.height=(I.brk*100).toFixed(0)+'%';if(SET.gas==='lever'){$('pH').firstElementChild.style.height=(pad.set*100).toFixed(0)+'%';const e=$('pH').lastElementChild;e.style.bottom=`calc(3px + ${pad.set.toFixed(3)}*(100% - 52px))`;e.textContent=Math.round(pad.set*VMAX*k)}
  if(mapB){mapC.clearRect(0,0,176,176);mapC.drawImage(mapB,0,0);for(const c of cars.filter(c=>c!==me).concat(me)){if(c.gone)continue;mapC.beginPath();mapC.arc(c.x*mapK+mapX,c.z*mapK+mapY,c===me?9:6.5,0,7);mapC.fillStyle=c.k;mapC.fill();mapC.lineWidth=c===me?3.5:2;mapC.strokeStyle='#fff';mapC.stroke()}}}
 /* standings, shared by solo and online */
